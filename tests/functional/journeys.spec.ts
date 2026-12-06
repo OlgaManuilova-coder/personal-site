@@ -15,7 +15,8 @@ test.describe('visitor journeys', () => {
   test('A: executive identity comes before areas of expertise', async ({ page }) => {
     await page.goto('');
     await expect(page.locator('h1')).toHaveText('Olga Manuilova');
-    await expect(page.locator('.hero .kicker')).toContainText('VP-Level Technology Executive');
+    await expect(page.locator('.hero .focus')).toHaveText('VP-Level Quality Engineering & AI Transformation');
+    await expect(page.locator('.hero')).toContainText('Freedom Broker');
     await expect(page.locator('.hero')).toContainText('Former VP of QA Engineering');
     await expect(page.getByRole('link', { name: 'Explore Executive Profile' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Discover My Frameworks' })).toBeVisible();

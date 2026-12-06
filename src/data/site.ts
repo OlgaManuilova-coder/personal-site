@@ -8,11 +8,11 @@ export const site = {
   // Until the owner approves the identity for publication, the public build shows a neutral holding page without it.
   identityStatus: 'VERIFIED' as Status,
   location: 'Dubai · Global',
-  positioning: 'VP-Level Technology Executive | Quality Engineering & AI Transformation',
+  positioning: 'VP-Level Quality Engineering & AI Transformation', // owner decision, 6 Dec 2026
   supporting: 'Banking & FinTech · AI-Native Engineering · Agentic Transformation · AI Assurance',
   authorLine: 'Author of Agentic QA, Agentic SDLC and Assured Autonomy',
   description:
-    'Olga Manuilova: VP-level technology executive in Quality Engineering and AI transformation for banking and financial technology. Former VP of QA Engineering in regulated financial services. Author of Agentic QA, Agentic SDLC and Assured Autonomy.',
+    'Olga Manuilova: VP-level Quality Engineering and AI Transformation leader for banking and financial technology. Former VP of QA Engineering at Freedom Broker (Freedom Holding Corp., Nasdaq). Author of Agentic QA, Agentic SDLC and Assured Autonomy.',
   contact: {
     // Owner-approved public contact routes only. No e-mail or phone is published.
     linkedin: 'https://www.linkedin.com/in/olga-manuylova/',

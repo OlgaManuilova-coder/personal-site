@@ -22,5 +22,5 @@ test('home JSON-LD describes a professional identity, not a current job', async 
   expect(ld['@type']).toBe('Person');
   expect(ld.jobTitle).toBeUndefined();
   expect(ld.worksFor).toBeUndefined();
-  expect(ld.hasOccupation.name).toMatch(/executive/i);
+  expect(ld.hasOccupation.name).toBe('VP-Level Quality Engineering & AI Transformation'); // owner wording, D-024
 });

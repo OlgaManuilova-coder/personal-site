@@ -7,7 +7,7 @@ import { PREVIEW, isVisible } from '../utilities/publish';
 interface Props { title: string; description: string; section?: string; jsonLd?: object; ogType?: string; noindex?: boolean }
 const { title, description, section = '', jsonLd, ogType = 'website', noindex = false } = Astro.props;
 const showId = isVisible(site.identityStatus);
-const full = !showId ? title : section === 'home' ? `${site.name} | Technology Executive, Quality Engineering & AI Transformation` : `${title} | ${site.name}`;
+const full = !showId ? title : section === 'home' ? `${site.name} | ${site.positioning}` : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 const ogImage = showId ? new URL(`${b}/media/brand/og.png`, Astro.site).href : undefined;

@@ -3,7 +3,6 @@ title: Assured Autonomy
 order: 3
 status: VERIFIED
 source: Owner deck and video of 4 Dec 2026 (public deck PDF); CV v4
-nameNote: 'Owner materials (CV v4, deck, video) use "Assured Autonomy"; earlier briefs used "Assurance Autonomy". Name kept pending owner confirmation (D-002).'
 tagline: An assurance and governance layer for AI and agentic systems in production.
 summary: Assured Autonomy answers one question for the people who carry the risk. Can this AI system be trusted with sensitive data, delegated authority and consequential actions? The answer comes from evidence an auditor can re-check, and ends in one recommendation that a named person decides on.
 executiveProblem: A demonstration shows that an agent works. It does not show that the agent stays within its limits, or who signed off on how much autonomy it has.
@@ -38,6 +37,4 @@ proprietary: Method, toolkit and engine are private and not open source.
 enquiry: An assessment or demonstration, on request.
 video: aa-teaser
 related: [agentic-sdlc, agentic-qa]
-gaps:
-  - { need: "Official framework name", evidence: "Assured Autonomy in CV v4, deck, video", missing: "Owner confirmation", owner: "Confirm (D-002)" }
 ---

@@ -31,7 +31,7 @@ const hero = defineCollection({
   loader: file('./src/content/hero.yaml'),
   schema: z.object({
     ...base,
-    identity: z.string(), focus: z.string(), credentials: z.string(), statement: z.string(), supporting: z.string(),
+    identity: z.string(), focus: z.string().optional(), credentials: z.string(), statement: z.string(), supporting: z.string(),
   }),
 });
 

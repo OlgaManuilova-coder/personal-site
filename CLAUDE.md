@@ -10,8 +10,8 @@ Personal professional platform of Olga Manuilova (Astro static site, GitHub Page
 - Never publish proprietary detail of the private editions (Agentic QA Enterprise, Agentic SDLC Enterprise, Assured
   Autonomy method and toolkit), private repository names or links, e-mail addresses, phone numbers or client names.
 - Never claim certification or regulatory compliance; UAE mappings are "desk mapping".
-- Framework name on the site is **Assured Autonomy**; the spec says "Assurance Autonomy". Decision D-002 waits for
-  the owner and blocks the first public release.
+- Framework name is **Assured Autonomy** (owner decision D-002). Positioning: "VP-Level Quality Engineering & AI
+  Transformation" (D-024); never "technology executive".
 - Never push to main, never merge, never run the deploy workflow, never make the repository public, never buy a domain
   or change DNS. Changes go as pull requests; the owner merges.
 - Tests are never weakened. Run `npm run verify` after the last edit and before pushing; it regenerates `docs/CONTENT_INVENTORY.md`.

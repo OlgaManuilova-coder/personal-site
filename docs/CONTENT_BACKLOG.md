@@ -6,16 +6,16 @@ owner decisions that unblock publication, in order.
 ## A. Decisions before any public release
 | # | Decision | Where |
 |---|---|---|
-| A1 | Approve the site identity for publication: name, "VP-Level Technology Executive \| Quality Engineering & AI Transformation", "Dubai · Global" | `src/data/site.ts` |
+| A1 | Approve the site identity for publication: name, "VP-Level Quality Engineering & AI Transformation" (wording set by the owner 6 Dec), "Dubai · Global" | `src/data/site.ts` |
 | A2 | Approve or edit the hero copy (owner-proposed, now DRAFT), including the exact Freedom line and "Former Deutsche Bank" | `hero.yaml` |
-| A3 | Official framework name: Assured Autonomy (CV v4, deck, video) or Assurance Autonomy (earlier briefs) | D-002 |
+| A3 | ~~Official framework name~~ Decided 6 Dec: **Assured Autonomy** | D-002 |
 | A4 | Which contact routes to publish (LinkedIn, GitHub) | `site.contact` |
 | A5 | Privacy and Terms text | `src/data/legal-text.ts` |
 
 ## B. Facts to confirm (source verified, approval needed)
 | # | Item | Evidence | Missing |
 |---|---|---|---|
-| B1 | Freedom employer name in public copy | CV: Freedom Broker Global Markets LTD; LinkedIn: Freedom Finance Global | One form |
+| B1 | ~~Freedom employer name~~ Decided 6 Dec: **Freedom Broker** (Freedom Holding Corp., Nasdaq) | — | — |
 | B2 | Freedom location | CV: Dubai; licence: ADGM (Abu Dhabi) | Confirmation |
 | B3 | Freedom: payments and distributed organization | Not in CV | Scope |
 | B4 | Deutsche Bank: dates, Moscow and London stages, form of engagement (LinkedIn: "via Luxoft") | CV: London, Global FX | Dates, form |

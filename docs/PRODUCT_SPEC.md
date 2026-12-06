@@ -27,7 +27,7 @@ Photograph, personal story, playbooks, CV download, e-mail contact, paid product
 
 ## v2.0: Executive repositioning (Dec 2026)
 Source: owner brief "Executive Repositioning & Content Architecture Upgrade v2.0".
-- Positioning: VP-level technology executive (Quality Engineering & AI Transformation), Banking & FinTech, AI-native
+- Positioning (owner decision 6 Dec): VP-Level Quality Engineering & AI Transformation; Banking & FinTech, AI-native
   engineering, agentic transformation, AI assurance; Dubai · Global. No implied current employment.
 - Four pillars: Executive Leadership & Transformation; AI-Native Banking & Regulated Technology; Engineering Frameworks &
   Intellectual Property; Research, Thought Leadership & Education.

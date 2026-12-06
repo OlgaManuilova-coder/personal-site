@@ -8,7 +8,7 @@ gaps:
   - { need: "Biography in the owner's voice", evidence: "Drafted from CV v4", missing: "Owner edits", owner: "Review and edit" }
   - { need: "CFT as a career entry", evidence: "Named in brief v2.0 §11; not in CV v4", missing: "Role, dates, scope", owner: "Confirm whether to add" }
 ---
-Olga Manuilova is a technology executive with twenty years in software quality and engineering and fourteen years
+Olga Manuilova is a VP-level Quality Engineering and AI Transformation leader with twenty years in software quality and engineering and fourteen years
 building and leading quality organizations, most of them in banking and financial technology.
 
 Her career runs from engineering in London on Deutsche Bank's Global FX trade lifecycle to executive responsibility as
