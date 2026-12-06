@@ -1,11 +1,18 @@
-# Deploys the PUBLIC build to GitHub Pages. Manual only: the owner runs it after approving the release
-# and making the repository public (or enabling Pages on a plan that allows private Pages).
+# Deploys the site to GitHub Pages. Manual only: the owner runs it from the Actions tab.
+#   clean-preview: the full site as a visitor would see it, including content not yet approved, with noindex on
+#                  every page (owner decision 6 Dec 2026: online preview for her own reading, link not shared).
+#   public:        approved content only (the final release).
 name: Deploy to GitHub Pages
 on:
   workflow_dispatch:
     inputs:
+      build:
+        description: 'What to publish'
+        type: choice
+        options: [clean-preview, public]
+        default: clean-preview
       confirm:
-        description: 'Type PUBLISH to confirm the release was approved'
+        description: 'Type PUBLISH to confirm'
         required: true
 permissions:
   contents: read
@@ -14,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.event.inputs.confirm == 'PUBLISH' && github.ref == 'refs/heads/main'
+    if: github.event.inputs.confirm == 'PUBLISH' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     env:
       PRIVATE_DENYLIST: ${{ secrets.PRIVATE_DENYLIST }}
@@ -25,11 +32,15 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run verify
+      - name: Clean preview build (noindex) and checks
+        if: github.event.inputs.build == 'clean-preview'
+        run: npm run build:clean && npm run check:clean && mkdir -p out && cp -r dist-clean/. out/
+      - name: Public build, checks and tests
+        if: github.event.inputs.build == 'public'
+        run: npx playwright install --with-deps chromium && npm run verify && mkdir -p out && cp -r dist/. out/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
-        with: { path: dist }
+        with: { path: out }
   deploy:
     needs: build
     runs-on: ubuntu-latest
