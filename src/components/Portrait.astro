@@ -1,8 +1,14 @@
 ---
-// Approved portrait only. Without one, nothing is rendered: no empty frame, no placeholder.
+// Owner portrait (cut-out). Rendered only when the 'portrait' media entry is visible in this build and the file
+// exists; otherwise nothing: no empty frame, no placeholder.
+import { existsSync } from 'node:fs';
 import { site } from '../data/site';
+import { mediaById } from '../data/media';
+import { isVisible } from '../utilities/publish';
 import { u } from '../utilities/url';
 const { className = '' } = Astro.props as { className?: string };
+const m = mediaById('portrait');
+const show = site.features.portrait && m && isVisible(m.status) && existsSync(`media/${m.file}`);
 ---
-{site.features.portrait && <img class:list={['portrait', className]} src={u('/images/portrait.jpg')} alt={`Portrait of ${site.name}`} width="900" height="1125" loading="eager" />}
-<style>.portrait { display: block; width: 100%; height: auto; object-fit: cover; }</style>
+{show && m && <img class:list={['portrait', className]} src={u(`/media/${m.file}`)} alt={`Portrait of ${site.name}`} width="868" height="972" />}
+<style>.portrait { display: block; width: 100%; height: auto; }</style>

@@ -24,7 +24,7 @@ export const site = {
   heroImage: { desktop: 'hero-desktop', mobile: 'hero-mobile', alt: 'Downtown Dubai skyline at sunrise', positionDesktop: '55% 60%', positionMobile: '50% 40%' },
   features: {
     cvDownload: false, // an executive CV file is published only after the owner approves a public version
-    portrait: false, // set true and add public/images/portrait.jpg once a photograph is approved
+    portrait: false, // owner decision 6 Dec 2026: no portrait in the hero banner (file kept locally, not in git)
   },
 };
 

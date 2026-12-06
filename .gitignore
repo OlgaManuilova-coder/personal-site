@@ -14,3 +14,4 @@ media/hero/*.webp
 dist-clean/
 .pv-tmp/
 .concept-*/
+media/portrait/

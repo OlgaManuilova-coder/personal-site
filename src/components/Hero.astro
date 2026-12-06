@@ -19,13 +19,15 @@ const img = (id: string) => { const m = mediaById(id); return m && isVisible(m.s
 const desktop = img(site.heroImage.desktop);
 const mobile = img(site.heroImage.mobile) ?? desktop;
 const photo = !!desktop;
-const portrait = site.features.portrait;
+import { existsSync as ex } from 'node:fs';
+const pm = mediaById('portrait');
+const portrait = !!(site.features.portrait && pm && isVisible(pm.status) && ex(`media/${pm.file}`));
 const concept = typeof __HERO__ !== 'undefined' ? __HERO__ : 'a';
 ---
-<section class:list={['hero', `c-${concept}`, { photo, portrait }]} aria-labelledby="hero-name">
+<section class:list={['hero', `c-${concept}`, { photo, portrait, pp: photo && portrait }]} aria-labelledby="hero-name">
   {photo && (
     <picture class="bg">
-      <source media="(max-width: 760px)" srcset={mobile} />
+      <source media="(max-width: 860px)" srcset={mobile} />
       <img src={desktop} alt={site.heroImage.alt} style={`--pos-d: ${site.heroImage.positionDesktop}; --pos-m: ${site.heroImage.positionMobile}`} width="2400" height="1350" fetchpriority="high" />
     </picture>
   )}
@@ -47,8 +49,9 @@ const concept = typeof __HERO__ !== 'undefined' ? __HERO__ : 'a';
       </div>
       <Gaps gaps={d.gaps} />
     </div>
-    {portrait && <div class="pt"><Portrait /></div>}
+    {portrait && !photo && <div class="pt"><Portrait /></div>}
   </div>
+  {photo && portrait && <div class="pt-photo"><Portrait /></div>}
 </section>
 <style>
   /* Composition follows the owner's LinkedIn banner: Dubai photograph on the left fading into the light background,
@@ -86,12 +89,21 @@ const concept = typeof __HERO__ !== 'undefined' ? __HERO__ : 'a';
   .photo::after { content: ''; position: absolute; right: 0; bottom: 0; width: 140px; height: 160px; z-index: 0;
     background: linear-gradient(135deg, transparent 58%, var(--c-navy) 58%); }
   @media (max-width: 1100px) { .photo .copy { margin-left: 34%; } .bg { width: 40%; } }
+  /* Concept A with the portrait: she stands where the Dubai photograph fades into white; text on the right. */
+  .pt-photo { position: absolute; z-index: 1; bottom: 0; left: 17%; width: min(31%, 440px); pointer-events: none; }
+  .pp .inner { grid-template-columns: minmax(0, 1fr); }
+  .pp .copy { margin-left: 47%; max-width: 640px; }
+  @media (min-width: 861px) { .pp h1 { font-size: clamp(2.2rem, 1.2rem + 2.4vw, 3.4rem); } .pp .title { font-size: clamp(1.3rem, 0.95rem + 1.1vw, 1.9rem); } }
+  .pp.photo::before { right: 24px; }
+  @media (max-width: 1100px) { .pp .copy { margin-left: 48%; } .pt-photo { left: 12%; width: 36%; } }
   @media (max-width: 900px) { .hero:not(.photo):not(.portrait) .copy { grid-template-columns: 1fr; } }
   @media (max-width: 860px) {
     .bg { position: relative; inset: auto; width: 100%; display: block; aspect-ratio: 4 / 3; }
     .bg img { object-position: var(--pos-m); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
     .photo .inner { min-height: 0; padding-top: var(--space-4); }
     .photo .copy { margin-left: 0; }
+    .pp .copy { margin-left: 0; max-width: none; }
+    .pt-photo { top: 10vw; bottom: auto; left: auto; right: 4%; width: 58%; }
     .photo::before { display: none; }
     .photo::after { width: 80px; height: 90px; }
     .portrait .inner { grid-template-columns: 1fr; }

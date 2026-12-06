@@ -38,3 +38,4 @@
 | D-035 | No decorative gold anywhere (former gold accents use steel blue) | Owner, 6 Dec 2026 | Owner, in chat |
 | D-036 | Home hero: **Concept A**, continuity with the LinkedIn banner (Dubai photo on the left fading into white, name in uppercase, blue rule with a dot, dotted pattern, navy corner) | Owner chose A from three concepts, 6 Dec 2026 | Owner, in chat |
 | D-037 | Headings in Poppins (matched to the banner lettering), body in Inter; cool white and pale-blue backgrounds from the brand guide | Brand guide; banner | Provisional until the full page is reviewed |
+| D-038 | No portrait in the home hero; the banner keeps the Dubai photograph only | Owner, 6 Dec 2026 | Owner, in chat |
