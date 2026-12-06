@@ -1,7 +1,7 @@
 # Deployment
 
 ## Where it runs
-GitHub Pages, from the repository `olga-manuilova`. Address: `https://olgamanuilova-coder.github.io/olga-manuilova/`.
+GitHub Pages, from the repository `personal-site`. Address: `https://olgamanuilova-coder.github.io/personal-site/`.
 The repository is **private**. On a free plan GitHub Pages needs a public repository; making it public is the owner's
 decision (it contains no private material: `npm run check:content` scans the build).
 

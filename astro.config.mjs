@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 const site = process.env.SITE_URL || 'https://olgamanuilova-coder.github.io';
-const base = process.env.BASE_PATH ?? '/olga-manuilova';
+const base = process.env.BASE_PATH ?? '/personal-site';
 // PREVIEW=review (or 1): private editorial review build, with status labels and open questions.
 // PREVIEW=clean: private visual preview of the intended visitor experience; same unapproved content, no review notes.
 // Neither is ever deployed; the public build (no PREVIEW) shows only approved content.

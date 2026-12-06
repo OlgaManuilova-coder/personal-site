@@ -1,6 +1,6 @@
 // Routes. The preview build holds every template and is where layout, journeys and accessibility are tested.
 // The public build holds only approved content; while nothing is approved it is a neutral holding page.
-export const base = (process.env.BASE_PATH ?? '/olga-manuilova').replace(/\/$/, '');
+export const base = (process.env.BASE_PATH ?? '/personal-site').replace(/\/$/, '');
 export const previewRoutes = [
   '', 'about/', 'career/', 'career/freedom/', 'career/virto/', 'career/arkadium/', 'career/ocrv/', 'career/ifc-honest-word/',
   'career/deutsche-bank/', 'career/ruru/', 'career/grape-city/', 'career/lime-trading/', 'ai-native-banking/',

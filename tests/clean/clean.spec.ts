@@ -15,3 +15,11 @@ test('no review labels, open questions or placeholder text on any page', async (
 test('placeholder-only sections are not built in the clean preview', async ({ page }) => {
   for (const r of ['my-journey/', 'books/']) expect((await page.goto(r))?.status(), r).toBe(404);
 });
+test('roles without verified dates show no dates and no review flag', async ({ page }) => {
+  await page.goto('career/deutsche-bank/');
+  const meta = (await page.locator('.meta').textContent()) ?? '';
+  expect(meta).not.toMatch(/\b(19|20)\d\d\b/);
+  expect(meta).not.toMatch(/confirm/i);
+  await expect(page.locator('h1')).toContainText('Deutsche Bank');
+  expect(await page.content()).not.toMatch(/Luxoft/);
+});

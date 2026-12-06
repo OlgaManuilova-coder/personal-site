@@ -19,7 +19,7 @@ jobs:
     env:
       PRIVATE_DENYLIST: ${{ secrets.PRIVATE_DENYLIST }}
       SITE_URL: ${{ vars.SITE_URL || 'https://olgamanuilova-coder.github.io' }}
-      BASE_PATH: ${{ vars.BASE_PATH != '' && vars.BASE_PATH || '/olga-manuilova' }}
+      BASE_PATH: ${{ vars.BASE_PATH != '' && vars.BASE_PATH || '/personal-site' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -6,7 +6,7 @@ import { loadContent, publishable } from './content-index.mjs';
 const dir = process.argv[2] || 'dist';
 const preview = process.argv.includes('--preview');
 const clean = process.argv.includes('--clean'); // private visual preview: unapproved content, but no review notes
-const base = (process.env.BASE_PATH ?? '/olga-manuilova').replace(/\/$/, '');
+const base = (process.env.BASE_PATH ?? '/personal-site').replace(/\/$/, '');
 const files = [];
 (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : files.push(p); } })(dir);
 const problems = [];

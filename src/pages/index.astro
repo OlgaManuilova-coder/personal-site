@@ -69,7 +69,7 @@ const jsonLd = live ? {
         <div class="row-head"><h2 id="impact">Career and transformation impact</h2>{on.has('career') && <a href={u('/career/')}>Career & Impact →</a>}</div>
         <article class="feature">
           <div class="f-meta">
-            <p class="kicker">{period(freedom.data)} · {freedom.data.location}</p>
+            <p class="kicker">{[period(freedom.data), freedom.data.location].filter(Boolean).join(' · ')}</p>
             <h3><a href={u('/career/freedom/')}>{freedom.data.role}, {freedom.data.organization}</a> <DraftFlag status={freedom.data.status} /></h3>
             <p>{freedom.data.summary}</p>
             <p><a href={u('/career/freedom/')}>Read the transformation case →</a></p>

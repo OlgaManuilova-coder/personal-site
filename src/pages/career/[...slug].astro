@@ -36,7 +36,7 @@ const fwTitle = (id: string) => frameworks.find((f) => f.id === id)?.data.title;
         <p class="kicker">{stageLabel[d.stage]}</p>
         <h1>{d.organization} <DraftFlag status={d.status} /></h1>
         <p class="role">{d.role}</p>
-        <p class="meta">{period(d)}{d.location ? ` · ${d.location}` : ''}{d.engagement ? ` · ${d.engagement}` : ''} · {d.industry}</p>
+        <p class="meta">{[period(d), d.location, d.engagement, d.industry].filter(Boolean).join(' · ')}</p>
         <p class="lede">{d.summary}</p>
       </div>
     </section>
@@ -96,7 +96,7 @@ const fwTitle = (id: string) => frameworks.find((f) => f.id === id)?.data.title;
           <div class="sec-head"><span class="rule"></span><h2 id={`st-${s}`}>{stageLabel[s]}</h2></div>
           <ol class="tl">{list.map((c) => (
             <li>
-              <div class="when"><p>{period(c.data)}</p>{c.data.location && <p class="muted">{c.data.location}</p>}</div>
+              <div class="when">{period(c.data) && <p>{period(c.data)}</p>}{c.data.location && <p class="muted">{c.data.location}</p>}</div>
               <div class="what">
                 <h3><a href={u(`/career/${c.id}/`)}>{c.data.organization}</a> <DraftFlag status={c.data.status} /></h3>
                 <p class="role">{c.data.role}{c.data.engagement ? ` · ${c.data.engagement}` : ''}</p>

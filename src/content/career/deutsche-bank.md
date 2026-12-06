@@ -15,7 +15,6 @@ initiatives:
 domains: [Investment banking, Global FX, Trade lifecycle, Reconciliation]
 gaps:
   - { need: "Dates and sequence of this role within 2005–2016", evidence: "CV v4 groups it under Earlier career, Aug 2005 – Nov 2016", missing: "Start and end dates", owner: "Supply dates" }
-  - { need: "Form of engagement", evidence: "LinkedIn About mentions \"via Luxoft\"", missing: "Direct employment or consultancy", owner: "Confirm" }
   - { need: "Moscow and London stages", evidence: "CV v4 says London only", missing: "Whether there was a Moscow stage and when", owner: "Confirm" }
   - { need: "Systems, standards and responsibilities beyond the CV line", evidence: "CV v4 one bullet", missing: "Detail that may be published", owner: "Describe" }
 

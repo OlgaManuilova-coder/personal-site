@@ -52,7 +52,7 @@ test.describe('visitor journeys', () => {
     await expect(page.getByRole('link', { name: 'Deutsche Bank', exact: true })).toBeVisible();
     await expect(page.getByText('Earlier career', { exact: true })).toHaveCount(0);
     await page.goto('career/deutsche-bank/');
-    await expect(page.locator('.meta')).toContainText('dates to be confirmed');
+    await expect(page.locator('.meta')).toContainText('Dates to be confirmed'); // review build flags undated roles
   });
   test('D: no founder role is presented as employment', async ({ page }) => {
     await page.goto('career/');

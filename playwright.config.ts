@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-const base = (process.env.BASE_PATH ?? '/olga-manuilova').replace(/\/$/, '');
+const base = (process.env.BASE_PATH ?? '/personal-site').replace(/\/$/, '');
 const launchOptions = process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {};
 const PUBLIC = 4321, PREVIEW = 4322, CLEAN = 4323;
 export default defineConfig({
