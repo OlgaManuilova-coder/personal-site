@@ -11,7 +11,7 @@ caseStudy: true
 status: VERIFIED
 source: CV v4, Freedom Broker Global Markets LTD (company description and all bullets)
 summary: Enterprise-wide QA strategy and quality governance for regulated banking, brokerage and trading platforms, as the final quality authority for go/no-go decisions on major releases.
-context: Freedom Holding Corp. is a Nasdaq-listed financial services group providing brokerage, capital markets, investment and consumer banking services (per CV v4, 11,800+ employees, $2.2B revenue and 8M+ clients across 22 countries). Its UAE subsidiary operates under ADGM FSRA licensing, with platforms used in CBUAE-, DFSA- and ADGM-regulated environments.
+context: Freedom Holding Corp. is a Nasdaq-listed financial services group providing brokerage, capital markets, investment and consumer banking services, with 11,800+ employees, $2.2B revenue and 8M+ clients across 22 countries. Its UAE subsidiary operates under ADGM FSRA licensing, with platforms used in CBUAE-, DFSA- and ADGM-regulated environments.
 mandate: Own enterprise-wide QA strategy and quality governance at Freedom Broker Global Markets for regulated banking, brokerage and trading platforms, and act as the final quality authority for go/no-go on major releases.
 scale:
   - 35 → 75 engineers across manual, automation and performance testing

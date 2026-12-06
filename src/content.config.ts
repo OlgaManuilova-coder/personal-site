@@ -9,7 +9,8 @@ const status = z.enum(STATUSES);
 const isoDate = z.coerce.date();
 // An open content gap: what is missing, what evidence exists, what the owner must supply.
 const gap = z.object({ need: z.string(), evidence: z.string().optional(), missing: z.string().optional(), owner: z.string() });
-const base = { status, source: z.string(), gaps: z.array(gap).default([]) };
+// placeholder: a template entry with no real content yet; shown only in the editorial review build.
+const base = { status, source: z.string(), gaps: z.array(gap).default([]), placeholder: z.boolean().default(false) };
 const md = (dir: string) => glob({ pattern: '*.md', base: `./src/content/${dir}` });
 
 // Narrative sections of the home page, Executive Profile and Work With Me.
@@ -31,7 +32,8 @@ const hero = defineCollection({
   loader: file('./src/content/hero.yaml'),
   schema: z.object({
     ...base,
-    identity: z.string(), focus: z.string().optional(), credentials: z.string(), statement: z.string(), supporting: z.string(),
+    identity: z.string(), specialization: z.string(), credentials: z.string(), author: z.string(), statement: z.string(),
+    ctaPrimary: z.string(), ctaSecondary: z.string(),
   }),
 });
 

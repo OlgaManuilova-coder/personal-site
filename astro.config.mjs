@@ -3,7 +3,11 @@ import sitemap from '@astrojs/sitemap';
 
 const site = process.env.SITE_URL || 'https://olgamanuilova-coder.github.io';
 const base = process.env.BASE_PATH ?? '/olga-manuilova';
-const preview = process.env.PREVIEW === '1';
+// PREVIEW=review (or 1): private editorial review build, with status labels and open questions.
+// PREVIEW=clean: private visual preview of the intended visitor experience; same unapproved content, no review notes.
+// Neither is ever deployed; the public build (no PREVIEW) shows only approved content.
+const mode = process.env.PREVIEW === 'clean' ? 'clean' : process.env.PREVIEW ? 'review' : 'public';
+const preview = mode !== 'public';
 const prefix = base.replace(/\/$/, '');
 
 // Internal links written in Markdown content ("/career/") get the base path, like links made with u().
@@ -26,5 +30,5 @@ export default defineConfig({
   build: { format: 'directory' },
   markdown: { rehypePlugins: [rehypeBaseLinks] },
   integrations: preview ? [] : [sitemap()],
-  vite: { define: { __PREVIEW__: JSON.stringify(preview) } },
+  vite: { define: { __PREVIEW__: JSON.stringify(preview), __PREVIEW_MODE__: JSON.stringify(mode) } },
 });

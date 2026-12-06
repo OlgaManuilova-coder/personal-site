@@ -16,11 +16,6 @@ const items = stages.map((s) => { const [t, d] = s.split('|'); return { t, d }; 
   .evo strong { font-size: var(--fs-sm); color: var(--ink); line-height: 1.3; }
   .evo .d { font-size: var(--fs-xs); color: var(--ink-soft); line-height: 1.5; }
   .evo li.last { background: var(--c-navy); border-color: var(--c-navy); } .evo li.last strong { color: #fff; } .evo li.last .d { color: var(--c-mist); }
-  :global(.band.dark) .evo li { background: rgb(255 255 255 / .06); border-color: rgb(255 255 255 / .14); }
-  .evo li.last .n { color: var(--c-gold); }
-  :global(.band.dark) .evo .n { color: var(--c-gold); }
-  :global(.band.dark) .evo li.last .n { color: var(--c-navy); }
-  :global(.band.dark) .evo strong { color: #fff; } :global(.band.dark) .evo .d { color: var(--c-mist); }
-  :global(.band.dark) .evo li.last { background: var(--c-gold); border-color: var(--c-gold); } :global(.band.dark) .evo li.last strong { color: var(--c-navy); }
+  .evo li.last .n { color: var(--c-mist); }
   @media (max-width: 900px) { .evo { grid-template-columns: 1fr; } .evo li:not(.last)::after { content: '↓'; right: auto; left: 22px; top: auto; bottom: -15px; } }
 </style>

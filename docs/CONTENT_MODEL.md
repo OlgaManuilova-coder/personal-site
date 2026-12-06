@@ -10,6 +10,11 @@
 | `PUBLISHED` | Approved and live | Shown | — |
 | `ARCHIVED` | Withdrawn | Never | — |
 
+Builds: **public** (APPROVED and PUBLISHED only), **review** preview (`PREVIEW=review`: everything except ARCHIVED, with
+status labels, open questions and sources) and **clean** preview (`PREVIEW=clean`: the same content as the visitor would
+see it, no review notes; entries marked `placeholder: true` are left out). Both previews are private and never deployed;
+review notes are not rendered in clean or public builds (not hidden with CSS).
+
 A statement taken from the CV or LinkedIn is `VERIFIED`, not `APPROVED`. Only the owner's explicit approval, recorded in
 the pull request that changes the status, makes content public. The site identity (`identityStatus` in
 `src/data/site.ts`) is approved separately: until it is, the public build is a neutral holding page without the name.

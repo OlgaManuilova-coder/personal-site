@@ -6,6 +6,6 @@ kicker: Intellectual property
 status: DRAFT
 source: Owner brief v2.0 §3; framework facts from public repositories and CV v4
 ---
-Alongside her executive career, Olga designs and builds original frameworks for the age of AI agents. Two put agents to
-work on software delivery and testing under enforced control; the third assesses whether that control can be trusted.
-This is independent research and development, not an employer's product.
+Alongside my executive career, I design and build frameworks for software delivery and testing with AI agents. Two
+put agents to work under enforced control; the third assesses whether that control can be trusted. This is my own
+independent work, separate from any employer.

@@ -9,7 +9,7 @@ import Gaps from '../../components/Gaps.astro';
 import { visibleEntries, enabledSections } from '../../utilities/sections';
 import { u } from '../../utilities/url';
 import { site } from '../../data/site';
-import { PREVIEW } from '../../utilities/publish';
+import { REVIEW } from '../../utilities/publish';
 import { render } from 'astro:content';
 export async function getStaticPaths() {
   if (!(await enabledSections()).has('frameworks')) return [];
@@ -33,7 +33,7 @@ const jsonLd = d ? { '@context': 'https://schema.org', '@type': 'CreativeWork', 
       <h1>{d.title} <DraftFlag status={d.status} /></h1>
       <p class="lede">{d.tagline}</p>
       <Identity variant="byline" />
-      {PREVIEW && d.nameNote && <p class="note">{d.nameNote}</p>}
+      {REVIEW && d.nameNote && <p class="note">{d.nameNote}</p>}
     </div></section>
     {d.evidence.length > 0 && <section class="band facts-band" aria-label="Verification evidence"><div class="wrap"><ul class="facts-row">{d.evidence.map((x) => <li><strong>{x.value}</strong><span>{x.label}</span></li>)}</ul></div></section>}
     <section class="band"><div class="wrap split">
@@ -82,15 +82,15 @@ const jsonLd = d ? { '@context': 'https://schema.org', '@type': 'CreativeWork', 
   </Base>
 )}
 <style>
-  .crumb { font-size: var(--fs-sm); } .crumb a { color: var(--c-mist) !important; }
-  .band.dark .lede { color: var(--c-mist); }
-  .band.dark :global(.id-byline) { color: var(--c-mist); }
-  .note { color: var(--c-gold) !important; font-size: var(--fs-sm); }
+  .crumb { font-size: var(--fs-sm); } .crumb a { color: var(--band-soft) !important; }
+  .band.dark .lede { color: var(--band-soft); }
+  .band.dark :global(.id-byline) { color: var(--band-soft); }
+  .note { color: var(--c-mute) !important; font-size: var(--fs-sm); }
   .facts-band { padding-block: var(--space-6); border-bottom: var(--border); }
   .big { font-size: var(--fs-lg); color: var(--ink); font-weight: 500; }
   .h3 { font-size: var(--fs-lg); margin-bottom: var(--space-3); } .mt { margin-top: var(--space-6); }
-  .band.dark .h3 { color: #fff; }
-  .band.dark .list li { color: var(--c-mist); }
+  .band.dark .h3 { color: var(--band-ink); }
+  .band.dark .list li { color: var(--band-soft); }
   .arch { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; counter-reset: a; }
   .arch li { display: grid; gap: 4px; padding: 16px; border-radius: var(--radius); background: var(--c-pale); color: var(--c-body); font-size: var(--fs-sm); }
   .arch strong { color: var(--c-navy); font-size: var(--fs-md); }

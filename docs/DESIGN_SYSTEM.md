@@ -1,30 +1,41 @@
-# Design system (provisional until the brand direction is approved)
+# Design system (v3, PROVISIONAL)
+
+Light-first editorial direction (brief v3 §8). **Not an approved brand palette**: to be reviewed against the owner's
+LinkedIn banner and photography. Automatic dark mode is disabled. Gold is no longer a default accent.
 
 ## Tokens (`src/styles/tokens.css`)
 | Token | Value | Use |
 |---|---|---|
-| `--c-navy` | #082B59 | Hero and dark bands, monogram |
-| `--c-blue` | #174D86 | Links, accents |
-| `--c-steel` | #6E94C3 | Secondary accents |
-| `--c-pale` | #E8F0F8 | Soft panels, architecture blocks |
-| `--c-paper` | #F8FAFC | Alternate sections |
-| `--c-gold` | #D6A24A | Primary button, rules, accents on dark |
-| `--c-gold-ink` | #8A5A0F | Small gold text on light backgrounds (AA) |
-| `--c-mist` | #B9CCE3 | Text on navy |
-Inter variable, self-hosted; type scale 13px to clamp(32–68px); spacing 4px to 96px; container 1200px.
+| `--c-paper` | #FAF8F5 | Page background (warm off-white) |
+| `--c-white` | #FFFFFF | Cards, raised surfaces |
+| `--c-stone` | #F1EEE8 | Quiet feature band (replaces solid navy bands) |
+| `--c-line` | #E2DDD5 | Hairlines |
+| `--c-ink` | #1D2126 | Headings, primary button, section rules |
+| `--c-body` | #474C54 | Body text |
+| `--c-mute` | #5D626A | Labels, meta (AA on paper and stone) |
+| `--c-blue` | #2B4766 | Restrained structural accent (links, specialization line) |
+Legacy names (`--c-navy`, `--c-gold`, `--c-mist` …) are remapped to these values so components did not need rewriting.
 
-## Identity component (`src/components/Identity.astro`)
-One source for the personal identity: name, OM monogram (with a gold rule), "Dubai · Global", executive positioning,
-portrait (or monogram placeholder) and author line. Variants: `header`, `hero`, `footer`, `byline` (frameworks,
-publications, books). No employer name. The social preview image uses the same identity (`media/brand/og.png`).
+## Typography
+- Headings and the name: **Source Serif 4** (variable, self-hosted via `@fontsource-variable/source-serif-4`; added in v3
+  for an editorial voice, no third-party requests).
+- Body and interface: **Inter** (variable, self-hosted).
+- Scale: 13 px labels (tracked uppercase), 17 px body, serif display up to 68 px for the name.
+
+## Personal mark (PROPOSAL, D-028)
+A fine-line **O** and **M** on one baseline (`src/components/Mark.astro`, `public/favicon.svg`). No QA, AI, employer or
+landmark symbols; works at favicon size and on covers. Used in header, footer, framework and publication bylines and
+book pages through `Identity.astro`. Not final until the owner approves it.
+
+## Photographic hero (`src/components/Hero.astro`)
+- Configured in `site.heroImage` (desktop and mobile crops, `object-position`); files in `media/hero/`, listed in
+  `src/data/media.ts` with their own status, copied only when visible. Not committed until approved.
+- Desktop: photograph full-bleed; a light scrim covers only the text side (≈ 0–60 %), the architecture stays visible.
+- Mobile: the photograph sits above the text in its own crop; no text is placed over the image.
+- Without a photograph or portrait: a two-column typographic composition; no frame, no placeholder.
+- Portrait (when approved): right column, bottom-aligned, no card or frame.
 
 ## Editorial layouts
-- **Split**: sticky section heading left, narrative right (profile, cases, banking).
-- **Facts row**: executive metrics with gold top rule.
-- **Pillars**: numbered columns.
-- **Timeline**: period and place left, organization, role, industry, summary, scale chips right.
-- **Case page**: dark header, scale strip, context, transformation narrative, numbered initiatives, operating model band,
-  outcomes, domains and technology chips, confidentiality.
-- **Evolution**: five-step sequence (horizontal on desktop, vertical on mobile).
-- **Framework map**, **architecture blocks**, **chapters** (My Journey), **book** (cover and text).
-- Preview-only: status labels (draft, verified, reviewed) and "Owner input needed" boxes.
+Section heads with a fine ink rule and a right-aligned link; metrics with hairline tops; ruled lists instead of card
+grids (areas of work, frameworks, publications, resources); one stone band for AI-Native Banking and one for
+engagement; career case pages and banking pages keep the v2 structure on the new tokens.

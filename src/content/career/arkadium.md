@@ -1,6 +1,6 @@
 ---
 organization: Arkadium
-orgNote: Digital entertainment and browser games company serving 15M+ monthly players through media partners (per CV v4)
+orgNote: Digital entertainment and browser games company serving 15M+ monthly players through media partners
 industry: Digital entertainment and AdTech
 role: Director of QA Engineering
 start: '2021-04'

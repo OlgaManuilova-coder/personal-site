@@ -7,18 +7,21 @@ export const site = {
   locale: 'en',
   // Until the owner approves the identity for publication, the public build shows a neutral holding page without it.
   identityStatus: 'VERIFIED' as Status,
-  location: 'Dubai · Global',
-  positioning: 'VP-Level Quality Engineering & AI Transformation', // owner decision, 6 Dec 2026
-  supporting: 'Banking & FinTech · AI-Native Engineering · Agentic Transformation · AI Assurance',
+  location: 'Dubai, UAE · Global',
+  positioning: 'VP-Level Quality Engineering & AI Transformation Executive', // owner brief v3.0 §5
+  supporting: 'AI-Native Banking · Agentic Engineering · AI Assurance',
   authorLine: 'Author of Agentic QA, Agentic SDLC and Assured Autonomy',
   description:
-    'Olga Manuilova: VP-level Quality Engineering and AI Transformation leader for banking and financial technology. Former VP of QA Engineering at Freedom Broker (Freedom Holding Corp., Nasdaq). Author of Agentic QA, Agentic SDLC and Assured Autonomy.',
+    'Olga Manuilova: VP-Level Quality Engineering & AI Transformation Executive. AI-Native Banking, Agentic Engineering, AI Assurance. Former VP of QA Engineering at Freedom Broker Global Markets, part of Nasdaq-listed Freedom Holding Corp. Author of Agentic QA, Agentic SDLC and Assured Autonomy.',
   contact: {
     // Owner-approved public contact routes only. No e-mail or phone is published.
     linkedin: 'https://www.linkedin.com/in/olga-manuylova/',
     github: 'https://github.com/OlgaManuilova-coder',
     contactStatus: 'VERIFIED' as Status,
   },
+  // Photographic hero (brief v3 §3). Files go in media/hero/ and are listed in src/data/media.ts with their own
+  // status; nothing is shown until the owner supplies an authorised photograph. Separate crops for desktop and mobile.
+  heroImage: { desktop: 'hero-desktop', mobile: 'hero-mobile', alt: '', positionDesktop: '70% 50%', positionMobile: '50% 50%' },
   features: {
     cvDownload: false, // an executive CV file is published only after the owner approves a public version
     portrait: false, // set true and add public/images/portrait.jpg once a photograph is approved

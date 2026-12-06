@@ -1,14 +1,13 @@
 ---
+// Home, in the order of brief v3 §10: hero, track record, career impact, AI-Native Banking, frameworks,
+// publications, resources and education, engagement. Executive credentials come before the framework portfolio.
 import Base from '../layouts/Base.astro';
-import Identity from '../components/Identity.astro';
-import DubaiSkyline from '../components/DubaiSkyline.astro';
+import Hero from '../components/Hero.astro';
 import Metrics from '../components/Metrics.astro';
 import Achievements from '../components/Achievements.astro';
 import Evolution from '../components/Evolution.astro';
 import FrameworkMap from '../components/FrameworkMap.astro';
-import FrameworkCard from '../components/FrameworkCard.astro';
 import DraftFlag from '../components/DraftFlag.astro';
-import Gaps from '../components/Gaps.astro';
 import { site } from '../data/site';
 import { isVisible } from '../utilities/publish';
 import { visibleEntries, enabledSections } from '../utilities/sections';
@@ -19,25 +18,24 @@ import { render } from 'astro:content';
 const on = await enabledSections();
 const hero = (await visibleEntries('hero'))[0];
 const live = isVisible(site.identityStatus) && !!hero;
-const sections = (await visibleEntries('profile')).filter((p) => p.data.page === 'home').sort((a, b) => a.data.order - b.data.order);
-const pillars = sections.find((s) => s.data.layout === 'pillars');
-const ip = sections.find((s) => s.id === 'home-ip');
-const IpBody = ip ? (await render(ip)).Content : null;
+const sections = (await visibleEntries('profile')).filter((p) => p.data.page === 'home');
+const get = async (id: string) => { const e = sections.find((s) => s.id === id); return e ? { e, Body: (await render(e)).Content } : null; };
+const areas = await get('home-pillars');
+const ip = await get('home-ip');
+const banking = await get('home-banking');
+const cta = await get('home-cta');
 const evolution = (await visibleEntries('banking')).find((b) => b.data.kind === 'evolution');
-const bankingTeaser = sections.find((s) => s.id === 'home-banking');
-const BankingBody = bankingTeaser ? (await render(bankingTeaser)).Content : null;
-const cta = sections.find((s) => s.id === 'home-cta');
-const CtaBody = cta ? (await render(cta)).Content : null;
 const freedom = (await visibleEntries('career')).find((c) => c.id === 'freedom');
 const frameworks = (await visibleEntries('frameworks')).sort((a, b) => a.data.order - b.data.order);
-const insights = (await visibleEntries('insights')).filter((i) => i.data.featured);
+const insights = (await visibleEntries('insights')).filter((i) => i.data.featured).sort((a, b) => +b.data.publishedDate - +a.data.publishedDate);
+const resources = (await visibleEntries('resources')).filter((r) => r.data.featured);
+const academy = await visibleEntries('academy');
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const jsonLd = live ? {
-  '@context': 'https://schema.org', '@type': 'Person', name: site.name,
-  description: site.description,
-  // Professional identity, not a current employment claim.
-  hasOccupation: { '@type': 'Occupation', name: site.positioning },
+  '@context': 'https://schema.org', '@type': 'Person', name: site.name, description: site.description,
+  hasOccupation: { '@type': 'Occupation', name: site.positioning }, // professional identity, not a current job
   homeLocation: { '@type': 'Place', name: 'Dubai, United Arab Emirates' },
-  knowsAbout: ['Engineering leadership', 'Quality Engineering', 'AI transformation', 'AI-native banking', 'Agentic engineering', 'AI assurance and governance', 'Banking and financial technology'],
+  knowsAbout: ['Quality Engineering', 'AI transformation', 'AI-native banking', 'Agentic engineering', 'AI assurance', 'Banking and financial technology'],
   url: new URL(import.meta.env.BASE_URL, Astro.site).href,
   ...(isVisible(site.contact.contactStatus) ? { sameAs: [site.contact.linkedin, site.contact.github] } : {}),
 } : undefined;
@@ -48,37 +46,38 @@ const jsonLd = live ? {
   </Base>
 ) : (
 <Base title="Home" description={site.description} section="home" jsonLd={jsonLd}>
-  <section class="band dark hero">
-    <DubaiSkyline />
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="kicker">{site.location} <DraftFlag status={hero!.data.status} /></p>
-        <h1>{site.name}</h1>
-        <p class="focus">{hero!.data.identity}</p>
-        <p class="cred">{hero!.data.credentials}</p>
-        <p class="lede">{hero!.data.statement}</p>
-        <p class="sup">{hero!.data.supporting}</p>
-        <div class="btn-row">
-          {on.has('profile') && <a class="btn primary" href={u('/about/')}>Explore Executive Profile</a>}
-          {on.has('frameworks') && <a class="btn ghost" href={u('/frameworks/')}>Discover My Frameworks</a>}
+  <Hero hero={hero} />
+
+  <section class="band" aria-labelledby="track">
+    <div class="wrap">
+      <div class="row-head"><h2 id="track">Track record</h2></div>
+      <Metrics />
+      {areas && (
+        <div class="areas">
+          <h3 class="sub">{areas.e.data.title} <DraftFlag status={areas.e.data.status} /></h3>
+          <ol>{areas.e.data.items.map((p) => (
+            <li><a href={p.href ? u(p.href) : undefined}><span class="t">{p.title}</span><span class="x">{p.text}</span></a></li>
+          ))}</ol>
         </div>
-        <Gaps gaps={hero!.data.gaps} />
-      </div>
-      <div class="hero-id"><Identity variant="hero" /></div>
+      )}
     </div>
   </section>
 
-  <section class="band metrics-band" aria-label="Career at a glance"><div class="wrap"><Metrics /></div></section>
-
-  {pillars && (
-    <section class="band" aria-labelledby="pil">
+  {freedom && (
+    <section class="band" aria-labelledby="impact">
       <div class="wrap">
-        <div class="sec-head"><span class="rule"></span><h2 id="pil">{pillars.data.title} <DraftFlag status={pillars.data.status} /></h2></div>
-        <ol class="pillars">
-          {pillars.data.items.map((p, i) => (
-            <li><span class="pn">{String(i + 1).padStart(2, '0')}</span><h3>{p.href ? <a href={u(p.href)}>{p.title}</a> : p.title}</h3><p>{p.text}</p></li>
-          ))}
-        </ol>
+        <div class="row-head"><h2 id="impact">Career and transformation impact</h2>{on.has('career') && <a href={u('/career/')}>Career & Impact →</a>}</div>
+        <article class="feature">
+          <div class="f-meta">
+            <p class="kicker">{period(freedom.data)} · {freedom.data.location}</p>
+            <h3><a href={u('/career/freedom/')}>{freedom.data.role}, {freedom.data.organization}</a> <DraftFlag status={freedom.data.status} /></h3>
+            <p>{freedom.data.summary}</p>
+            <p><a href={u('/career/freedom/')}>Read the transformation case →</a></p>
+          </div>
+          <div class="f-ach"><Achievements career="freedom" featured /></div>
+        </article>
+        <h3 class="sub">Across the career</h3>
+        <Achievements featured showOrg exclude="freedom" />
       </div>
     </section>
   )}
@@ -86,59 +85,59 @@ const jsonLd = live ? {
   {evolution && on.has('banking') && (
     <section class="band dark" aria-labelledby="anb">
       <div class="wrap">
-        <div class="sec-head"><p class="kicker">Strategic direction</p><h2 id="anb">AI-Native Banking {bankingTeaser && <DraftFlag status={bankingTeaser.data.status} />}</h2>
-          {BankingBody && <div class="md"><BankingBody /></div>}</div>
+        <div class="row-head"><h2 id="anb">AI-Native Banking {banking && <DraftFlag status={banking.e.data.status} />}</h2><a href={u('/ai-native-banking/')}>Read more →</a></div>
+        {banking && <div class="md lead-in"><banking.Body /></div>}
         <Evolution stages={evolution.data.topics} compact />
-        <div class="btn-row more"><a class="btn primary" href={u('/ai-native-banking/')}>Read AI-Native Banking</a></div>
-      </div>
-    </section>
-  )}
-
-  {freedom && (
-    <section class="band" aria-labelledby="case">
-      <div class="wrap split">
-        <div class="sec-head"><p class="kicker">Executive case · {freedom.data.role}</p><h2 id="case">{freedom.data.organization} <DraftFlag status={freedom.data.status} /></h2>
-          <p>{period(freedom.data)} · {freedom.data.location}</p>
-          <p>{freedom.data.summary}</p>
-          <p><a href={u('/career/freedom/')}>Read the transformation case →</a></p></div>
-        <div><Achievements career="freedom" featured /><p class="more"><a href={u('/career/')}>Career & Impact →</a></p></div>
       </div>
     </section>
   )}
 
   {frameworks.length > 0 && (
-    <section class="band alt" aria-labelledby="fw">
+    <section class="band" aria-labelledby="fw">
       <div class="wrap">
-        <div class="sec-head"><p class="kicker">{ip?.data.kicker ?? 'Intellectual property'}</p><h2 id="fw">{ip?.data.title ?? 'Frameworks'} {ip && <DraftFlag status={ip.data.status} />}</h2>
-          {IpBody && <div class="md"><IpBody /></div>}</div>
-        <div class="fw-grid">{frameworks.length === 3 && <FrameworkMap />}<div class="grid">{frameworks.map((f) => <FrameworkCard entry={f} />)}</div></div>
+        <div class="row-head"><h2 id="fw">{ip?.e.data.title ?? 'Frameworks'} {ip && <DraftFlag status={ip.e.data.status} />}</h2><a href={u('/frameworks/')}>All frameworks →</a></div>
+        {ip && <div class="md lead-in"><ip.Body /></div>}
+        <div class="fw">
+          {frameworks.length === 3 && <FrameworkMap />}
+          <ol class="fw-list">{frameworks.map((f) => (
+            <li><h3><a href={u(`/frameworks/${f.id}/`)}>{f.data.title}</a> <DraftFlag status={f.data.status} /></h3><p>{f.data.tagline}</p><p class="m">{f.data.maturity}</p></li>
+          ))}</ol>
+        </div>
       </div>
     </section>
   )}
-
-  <section class="band" aria-labelledby="res">
-    <div class="wrap">
-      <div class="sec-head"><span class="rule"></span><h2 id="res">Selected results across the career</h2></div>
-      <Achievements featured showOrg />
-    </div>
-  </section>
 
   {insights.length > 0 && (
-    <section class="band alt" aria-labelledby="ins">
+    <section class="band" aria-labelledby="pub">
       <div class="wrap">
-        <div class="sec-head"><span class="rule"></span><h2 id="ins">Featured insights</h2></div>
-        <div class="grid g2">{insights.map((i) => (
-          <article class="card"><span class="tag">{i.data.contentType}</span><h3><a href={u(`/insights/${i.id}/`)}>{i.data.title}</a> <DraftFlag status={i.data.status} /></h3><p>{i.data.summary}</p></article>
-        ))}</div>
+        <div class="row-head"><h2 id="pub">Publications and research</h2>{on.has('insights') && <a href={u('/insights/')}>All publications →</a>}</div>
+        <ol class="pubs">{insights.map((i) => (
+          <li><p class="kicker">{i.data.contentType} · {fmt(i.data.publishedDate)}</p><h3><a href={u(`/insights/${i.id}/`)}>{i.data.title}</a> <DraftFlag status={i.data.status} /></h3><p>{i.data.summary}</p></li>
+        ))}</ol>
       </div>
     </section>
   )}
 
-  {on.has('work') && cta && CtaBody && (
-    <section class="band dark" aria-labelledby="cta">
+  {(resources.length > 0 || academy.length > 0) && (
+    <section class="band" aria-labelledby="edu">
       <div class="wrap">
-        <div class="sec-head"><h2 id="cta">{cta.data.title} <DraftFlag status={cta.data.status} /></h2><div class="md"><CtaBody /></div></div>
-        <div class="btn-row"><a class="btn primary" href={u('/work-with-me/')}>Work with me</a>{on.has('profile') && <a class="btn ghost" href={u('/about/')}>Executive Profile</a>}</div>
+        <div class="row-head"><h2 id="edu">Resources and education</h2></div>
+        <ul class="res">
+          {resources.map((r) => (
+            <li><p class="kicker">{r.data.category}</p><h3>{r.data.externalUrl ? <a href={r.data.externalUrl} rel="noopener">{r.data.title}</a> : r.data.title} <DraftFlag status={r.data.status} /></h3><p>{r.data.summary}</p></li>
+          ))}
+          {academy.length > 0 && <li><p class="kicker">Academy</p><h3><a href={u('/academy/')}>Programmes in preparation</a></h3><p>{academy.length} planned programmes for engineering leaders and senior specialists. No dates or enrolment yet.</p></li>}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {on.has('work') && cta && (
+    <section class="band dark" aria-labelledby="cta">
+      <div class="wrap engage">
+        <div><h2 id="cta">{cta.e.data.title} <DraftFlag status={cta.e.data.status} /></h2></div>
+        <div><div class="md"><cta.Body /></div>
+          <div class="btn-row"><a class="btn primary" href={u('/work-with-me/')}>Work with me</a>{on.has('profile') && <a class="btn ghost" href={u('/about/')}>Executive Profile</a>}</div></div>
       </div>
     </section>
   )}
@@ -146,29 +145,37 @@ const jsonLd = live ? {
 )}
 <style>
   .holding { min-height: 50vh; display: grid; align-items: center; }
-  .hero { padding-block: clamp(56px, 8vw, 112px) clamp(120px, 16vw, 220px); position: relative; overflow: hidden; }
-  .hero-grid { position: relative; z-index: 1; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .hero-copy { display: grid; gap: var(--space-4); }
-  .hero h1 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem); }
-  .focus { font-size: var(--fs-xl); color: #fff !important; font-weight: 600; line-height: var(--lh-snug); max-width: 34ch; }
-  .cred { color: var(--c-mist) !important; font-size: var(--fs-md); max-width: 62ch; border-left: 3px solid var(--c-gold); padding-left: var(--space-4); }
-  .hero .lede { color: var(--c-mist); font-size: var(--fs-md); }
-  .sup { font-size: var(--fs-sm); color: var(--c-mist) !important; font-weight: 600; letter-spacing: .01em; }
-  .loc-m { display: none; font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--c-gold) !important; font-weight: 600; }
-  .hero-id :global(.loc) { display: none; }
-  .hero-id { max-width: 360px; justify-self: end; width: 100%; }
-  .metrics-band { padding-block: var(--space-6); border-bottom: var(--border); }
-  .pillars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
-  .pillars li { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-4); border-top: 3px solid var(--c-navy); }
-  .pn { font-size: var(--fs-sm); font-weight: 700; color: var(--c-gold-ink); }
-  .pillars h3 a { color: var(--ink); text-decoration: none; } .pillars h3 a:hover { color: var(--accent); }
-  .pillars p { color: var(--ink-soft); font-size: var(--fs-sm); }
-  .fw-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-6); align-items: start; }
-  .fw-grid > :global(.map) { position: sticky; top: 92px; }
-  .more { margin-top: var(--space-5); }
-  @media (prefers-color-scheme: dark) { .pillars li { border-top-color: var(--accent); } }
-  @media (max-width: 1000px) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 900px) { .hero-grid, .fw-grid { grid-template-columns: 1fr; } .hero-id { display: none; } .loc-m { display: block; } .fw-grid > :global(.map) { position: static; } }
-  @media (max-width: 560px) { .pillars { grid-template-columns: 1fr; } }
+  .row-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-5); flex-wrap: wrap; margin-bottom: var(--space-6); padding-bottom: var(--space-4); border-bottom: 1px solid var(--ink); }
+  .row-head a { font-size: var(--fs-sm); font-weight: 600; text-decoration: none; color: var(--ink); }
+  .row-head a:hover { text-decoration: underline; }
+  .sub { font-family: var(--font-sans); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--c-mute); margin: var(--space-8) 0 var(--space-3); }
+  .lead-in { max-width: 64ch; margin-bottom: var(--space-6); font-size: var(--fs-lg); }
+  .lead-in :global(p) { color: var(--ink-soft); }
+  .areas ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--space-5); }
+  .areas li a { display: grid; gap: var(--space-2); padding: var(--space-4) 0; border-top: var(--border); text-decoration: none; color: inherit; height: 100%; align-content: start; }
+  .areas .t { font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 600; color: var(--ink); line-height: 1.25; }
+  .areas .x { font-size: var(--fs-sm); color: var(--ink-soft); }
+  .areas li a:hover .t { text-decoration: underline; text-underline-offset: 4px; }
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+  .f-meta { display: grid; gap: var(--space-3); position: sticky; top: 96px; }
+  .f-meta h3 { font-family: var(--font-serif); font-size: var(--fs-xl); font-weight: 600; }
+  .f-meta h3 a { color: var(--ink); text-decoration: none; }
+  .f-meta p { color: var(--ink-soft); }
+  .fw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+  .fw-list, .pubs, .res { list-style: none; margin: 0; padding: 0; }
+  .fw-list li { padding: var(--space-5) 0; border-top: var(--border); display: grid; gap: var(--space-2); }
+  .fw-list li:first-child { border-top: 0; padding-top: 0; }
+  .fw-list h3, .pubs h3, .res h3 { font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 600; }
+  .fw-list h3 a, .pubs h3 a, .res h3 a { color: var(--ink); text-decoration: none; }
+  .fw-list h3 a:hover, .pubs h3 a:hover, .res h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .fw-list p { color: var(--ink-soft); } .fw-list .m { font-size: var(--fs-sm); color: var(--c-mute); }
+  .pubs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-6); }
+  .pubs li, .res li { display: grid; gap: var(--space-2); padding: var(--space-5) 0; border-top: var(--border); align-content: start; }
+  .pubs p:last-child, .res p:last-child { color: var(--ink-soft); }
+  .res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-6); }
+  .engage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+  .engage .btn-row { margin-top: var(--space-5); }
+  @media (max-width: 1000px) { .areas ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } .res { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 900px) { .feature, .fw, .engage { grid-template-columns: 1fr; } .f-meta { position: static; } }
+  @media (max-width: 640px) { .areas ol, .pubs, .res { grid-template-columns: 1fr; } }
 </style>

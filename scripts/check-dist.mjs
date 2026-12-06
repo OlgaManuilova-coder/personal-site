@@ -5,6 +5,7 @@ import { join, extname } from 'node:path';
 import { loadContent, publishable } from './content-index.mjs';
 const dir = process.argv[2] || 'dist';
 const preview = process.argv.includes('--preview');
+const clean = process.argv.includes('--clean'); // private visual preview: unapproved content, but no review notes
 const base = (process.env.BASE_PATH ?? '/olga-manuilova').replace(/\/$/, '');
 const files = [];
 (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : files.push(p); } })(dir);
@@ -23,7 +24,7 @@ const privateTerms = [
 ].map((t) => t.trim()).filter((t) => t && !t.startsWith('#'));
 for (const t of privateTerms) banned.push([new RegExp(`\\b${esc(t)}\\b`, 'i'), 'private term from the deny-list']);
 if (!privateTerms.length) console.warn('check-dist: no private deny-list found (.denylist.local or PRIVATE_DENYLIST); only generic checks ran');
-if (!preview) banned.push([/draft-flag|Needs approval|Private preview/, 'draft label in public build']);
+if (!preview || clean) banned.push([/draft-flag|Editorial draft|Source verified|Owner reviewed|Owner input needed|Owner text to come|Editorial review|Private preview/, 'review label or note outside the review build']);
 const html = files.filter((f) => extname(f) === '.html');
 for (const f of [...html, ...files.filter((f) => ['.xml', '.txt', '.json', '.js', '.mjs', '.css', '.map', '.svg', '.webmanifest'].includes(extname(f)))]) {
   const text = readFileSync(f, 'utf8').replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, (m) => m.replace(/"datePublished":"[^"]*"/g, ''));
@@ -31,7 +32,7 @@ for (const f of [...html, ...files.filter((f) => ['.xml', '.txt', '.json', '.js'
   const isCode = ['.js', '.mjs', '.css', '.map'].includes(extname(f));
   for (const [re, what] of banned) {
     // In style and script bundles, digit runs (unicode ranges) and the draft-flag class name are not content.
-    if (isCode && (what === 'phone-like number' || what === 'draft label in public build')) continue;
+    if (isCode && (what === 'phone-like number' || what === 'review label or note outside the review build')) continue;
     const m = visibleText.match(re); if (m) problems.push(`${f}: ${what}: "${m[0].slice(0, 60)}"`); }
 }
 // Content integrity (public build): no text from an unapproved entry, and no personal identity unless it is approved.

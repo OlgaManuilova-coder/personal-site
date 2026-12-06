@@ -10,6 +10,6 @@ AI makes or shapes decisions. The next step is a bank in which AI agents act ins
 data, carry delegated authority and change financial outcomes. Trust in such a bank cannot rest on demonstrations. It
 has to be engineered and evidenced.
 
-This page connects twenty years of engineering quality in banking and trading with original work on governed AI agents.
-Each section says what kind of statement it is: past experience, a capability that exists in the frameworks today,
-original research, a proposed adaptation for banks, or a possible future offering.
+Here I connect my work in banking and trading engineering with my own work on governed AI agents. Each section says
+what kind of statement it is: past experience, a capability that exists in the frameworks today, research, a proposed
+adaptation for banks, or a possible future offering.

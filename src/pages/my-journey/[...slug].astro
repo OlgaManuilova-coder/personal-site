@@ -4,25 +4,26 @@
 import Base from '../../layouts/Base.astro';
 import DraftFlag from '../../components/DraftFlag.astro';
 import Gaps from '../../components/Gaps.astro';
-import Identity from '../../components/Identity.astro';
+import Portrait from '../../components/Portrait.astro';
+import { site as cfg } from '../../data/site';
 import { single } from '../../utilities/gate';
 import { visibleEntries } from '../../utilities/sections';
 import { render } from 'astro:content';
-import { PREVIEW } from '../../utilities/publish';
+import { REVIEW } from '../../utilities/publish';
 export const getStaticPaths = () => single('journey');
 const chapters = (await visibleEntries('journey')).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(chapters.map(async (c) => ({ c, Body: (await render(c)).Content })));
 ---
 <Base title="My Journey" description="Olga Manuilova's personal journey: from Western Siberia to international technology leadership." section="journey">
-  <section class="band dark"><div class="wrap intro"><div class="sec-head"><p class="kicker">My Journey</p><h1>My Journey</h1>
-    <p class="lede">The personal story behind the career, in my own words.</p></div><Identity variant="hero" /></div></section>
+  <section class="band dark"><div class:list={["wrap", "intro", { "has-pt": cfg.features.portrait }]}><div class="sec-head"><p class="kicker">My Journey</p><h1>My Journey</h1>
+    <p class="lede">The personal story behind the career, in my own words.</p></div><Portrait /></div></section>
   <section class="band"><div class="wrap">
     <nav class="toc" aria-label="Chapters"><ol>{rendered.map(({ c }) => <li><a href={`#${c.id}`}>{c.data.title}</a></li>)}</ol></nav>
     <ol class="chapters">
       {rendered.map(({ c, Body }, i) => (
         <li id={c.id}>
           <p class="num">{String(i + 1).padStart(2, '0')}{c.data.period ? ` · ${c.data.period}` : ''}</p>
-          <h2>{c.data.title} <DraftFlag status={c.data.status} />{PREVIEW && c.data.sensitive && <span class="sens">Sensitive: explicit approval needed</span>}</h2>
+          <h2>{c.data.title} <DraftFlag status={c.data.status} />{REVIEW && c.data.sensitive && <span class="sens">Sensitive: explicit approval needed</span>}</h2>
           <div class="md prose"><Body /></div>
           <Gaps gaps={c.data.gaps} />
         </li>
@@ -31,14 +32,14 @@ const rendered = await Promise.all(chapters.map(async (c) => ({ c, Body: (await 
   </div></section>
 </Base>
 <style>
-  .intro { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-7); align-items: center; }
-  .intro :global(.id-hero) { max-width: 260px; justify-self: end; width: 100%; }
-  .band.dark .lede { color: var(--c-mist); }
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr); } .intro.has-pt { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-7); align-items: center; }
+  .intro :global(.portrait) { max-width: 260px; justify-self: end; width: 100%; }
+  .band.dark .lede { color: var(--band-soft); }
   .toc ol { list-style: none; margin: 0 0 var(--space-7); padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .toc a { display: inline-block; padding: 8px 14px; border: var(--border); border-radius: 999px; font-size: var(--fs-sm); text-decoration: none; color: var(--ink-soft); }
   .chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-8); max-width: 780px; }
   .chapters li { display: grid; gap: var(--space-3); padding-left: var(--space-5); border-left: 2px solid var(--line); }
   .num { font-size: var(--fs-xs); font-weight: 700; color: var(--c-gold-ink); letter-spacing: .08em; }
   .sens { display: inline-block; margin-left: 8px; font-size: var(--fs-xs); font-weight: 700; color: #8a1c1c; background: #fde2e2; border-radius: 4px; padding: 1px 8px; vertical-align: middle; }
-  @media (max-width: 900px) { .intro { grid-template-columns: 1fr; } .intro :global(.id-hero) { display: none; } }
+  @media (max-width: 900px) { .intro { grid-template-columns: 1fr; } .intro :global(.portrait) { display: none; } }
 </style>

@@ -1,46 +1,34 @@
 ---
-// Personal identity: name, OM monogram, Dubai · Global, executive positioning, portrait and author line.
-// One component for header, hero, footer and publications, so the identity stays consistent. No employer name.
+// Personal identity in one place: mark, name, positioning, "Dubai, UAE · Global", author attribution.
+// Used in header, footer, framework and publication bylines and book pages. No employer name.
 import { site } from '../data/site';
 import { u } from '../utilities/url';
-import Portrait from './Portrait.astro';
-type Variant = 'header' | 'hero' | 'footer' | 'byline';
+import Mark from './Mark.astro';
+type Variant = 'header' | 'footer' | 'byline';
 const { variant = 'header', show = true } = Astro.props as { variant?: Variant; show?: boolean };
 ---
 {variant === 'header' && (
   <a class="id-header" href={u('/')}>
-    <span class="mono" aria-hidden="true">{site.monogram}</span>
-    {show && <span class="nm">{site.name}</span>}
-    {!show && <span class="nm">Website in preparation</span>}
+    <Mark size={20} />
+    <span class="nm">{show ? site.name : 'Website in preparation'}</span>
   </a>
-)}
-{variant === 'hero' && (
-  <div class="id-hero">
-    <Portrait />
-    <p class="loc">{site.location}</p>
-  </div>
 )}
 {variant === 'footer' && (
   <div class="id-footer">
-    <p class="n"><span class="mono sm" aria-hidden="true">{site.monogram}</span>{site.name}</p>
+    <p class="n"><Mark size={20} /><span>{site.name}</span></p>
     <p>{site.positioning}</p>
     <p class="loc">{site.location}</p>
   </div>
 )}
 {variant === 'byline' && (
-  <p class="id-byline"><span class="mono xs" aria-hidden="true">{site.monogram}</span> By {site.name} · {site.authorLine}</p>
+  <p class="id-byline"><Mark size={14} /> <span>By {site.name}</span></p>
 )}
 <style>
-  .mono { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: var(--c-navy); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .02em; position: relative; flex: none; }
-  .mono::after { content: ''; position: absolute; bottom: 6px; left: 12px; right: 12px; height: 2px; background: var(--c-gold); border-radius: 1px; }
-  .mono.sm { width: 30px; height: 30px; font-size: 12px; margin-right: 10px; background: rgb(255 255 255 / .1); }
-  .mono.xs { width: 22px; height: 22px; font-size: 9px; border-radius: 5px; } .mono.xs::after { bottom: 4px; left: 7px; right: 7px; height: 1.5px; }
-  .id-header { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; color: var(--ink); font-weight: var(--fw-bold); min-height: 44px; }
-  .nm { font-size: var(--fs-md); white-space: nowrap; }
-  .id-hero { display: grid; gap: var(--space-3); }
-  .loc { font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--c-gold); font-weight: var(--fw-semibold); }
+  .id-header { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-height: 44px; }
+  .nm { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; letter-spacing: -.005em; white-space: nowrap; }
   .id-footer { display: grid; gap: 6px; }
-  .id-footer .n { display: flex; align-items: center; color: #fff; font-weight: 700; font-size: var(--fs-lg); }
-  .id-footer p { color: var(--band-soft); font-size: var(--fs-sm); max-width: 40ch; }
+  .id-footer .n { display: flex; align-items: center; gap: 12px; color: var(--ink); font-family: var(--font-serif); font-weight: 600; font-size: var(--fs-lg); }
+  .id-footer p { color: var(--ink-soft); font-size: var(--fs-sm); max-width: 40ch; }
+  .loc { font-size: var(--fs-xs) !important; letter-spacing: .16em; text-transform: uppercase; color: var(--c-mute) !important; }
   .id-byline { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--ink-soft); }
 </style>

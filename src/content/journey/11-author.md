@@ -1,6 +1,7 @@
 ---
 title: Author and book journey
 order: 11
+placeholder: true
 status: DRAFT
 sensitive: false
 source: Owner brief v2.0 §14 (chapter list); text to be supplied by the owner

@@ -1,6 +1,7 @@
 ---
 title: Relocation and international life
 order: 8
+placeholder: true
 status: DRAFT
 sensitive: true
 source: Owner brief v2.0 §14 (chapter list); text to be supplied by the owner

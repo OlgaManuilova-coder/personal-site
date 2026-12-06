@@ -9,7 +9,7 @@ import { visibleEntries, enabledSections } from '../../utilities/sections';
 import { render } from 'astro:content';
 import { u } from '../../utilities/url';
 import { period, stageLabel } from '../../utilities/dates';
-import { PREVIEW } from '../../utilities/publish';
+import { REVIEW } from '../../utilities/publish';
 export async function getStaticPaths() {
   if (!(await enabledSections()).has('career')) return [];
   const items = (await visibleEntries('career')).sort((a, b) => (b.data.datesVerified ? 1 : 0) - (a.data.datesVerified ? 1 : 0) || b.data.start.localeCompare(a.data.start));
@@ -82,7 +82,7 @@ const fwTitle = (id: string) => frameworks.find((f) => f.id === id)?.data.title;
       {d.domains.length > 0 && <div><h2 class="h3">Domain expertise</h2><ul class="chips">{d.domains.map((x) => <li>{x}</li>)}</ul></div>}
       {d.technology.length > 0 && <div><h2 class="h3">Technology</h2><ul class="chips">{d.technology.map((x) => <li>{x}</li>)}</ul></div>}
       {d.frameworks.filter(fwTitle).length > 0 && <div><h2 class="h3">Related frameworks</h2><p>{d.frameworks.filter(fwTitle).map((f, i) => <>{i > 0 && ', '}<a href={u(`/frameworks/${f}/`)}>{fwTitle(f)}</a></>)}</p></div>}
-      <div><h2 class="h3">Confidentiality</h2><p class="muted">{d.confidentiality}</p>{PREVIEW && <p class="muted small">Source: {d.source}</p>}</div>
+      <div><h2 class="h3">Confidentiality</h2><p class="muted">{d.confidentiality}</p>{REVIEW && <p class="muted small">Source: {d.source}</p>}</div>
     </div>
     <div class="wrap"><Gaps gaps={d.gaps} /></div></section>
   </Base>
@@ -120,18 +120,18 @@ const fwTitle = (id: string) => frameworks.find((f) => f.id === id)?.data.title;
   </Base>
 )}
 <style>
-  .crumb { font-size: var(--fs-sm); } .crumb a { color: var(--c-mist) !important; }
-  .role { font-size: var(--fs-lg); font-weight: 600; color: #fff !important; }
-  .meta { color: var(--c-gold) !important; font-weight: 600; font-size: var(--fs-sm); }
-  .band.dark .lede { color: var(--c-mist); }
+  .crumb { font-size: var(--fs-sm); } .crumb a { color: var(--band-soft) !important; }
+  .role { font-size: var(--fs-lg); font-weight: 600; color: var(--band-ink) !important; }
+  .meta { color: var(--c-mute) !important; font-weight: 600; font-size: var(--fs-sm); }
+  .band.dark .lede { color: var(--band-soft); }
   .scale { padding-block: var(--space-5); border-bottom: var(--border); }
   .scale-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-4); }
-  .scale-list li { border-left: 3px solid var(--c-gold); padding-left: var(--space-3); font-weight: 600; color: var(--ink); }
+  .scale-list li { border-left: 1px solid var(--c-ink); padding-left: var(--space-3); font-weight: 600; color: var(--ink); }
   .init { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-6) var(--space-5); }
   .init li { display: grid; gap: var(--space-2); align-content: start; }
   .init .n { color: var(--c-gold-ink); font-weight: 700; font-size: var(--fs-sm); }
   .init p { color: var(--ink-soft); }
-  .om h2 { color: #fff; margin-bottom: var(--space-3); }
+  .om h2 { color: var(--band-ink); margin-bottom: var(--space-3); }
   .h3 { font-size: var(--fs-lg); margin-bottom: var(--space-3); }
   .small { font-size: var(--fs-xs); margin-top: 6px; }
   .tl { list-style: none; margin: 0; padding: 0; }

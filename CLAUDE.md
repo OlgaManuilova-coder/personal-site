@@ -11,7 +11,9 @@ Personal professional platform of Olga Manuilova (Astro static site, GitHub Page
   Autonomy method and toolkit), private repository names or links, e-mail addresses, phone numbers or client names.
 - Never claim certification or regulatory compliance; UAE mappings are "desk mapping".
 - Framework name is **Assured Autonomy** (owner decision D-002). Positioning: "VP-Level Quality Engineering & AI
-  Transformation" (D-024); never "technology executive".
+  Transformation Executive" (brief v3, D-031); never "technology executive" or generic leader titles.
+- Two private previews: `npm run build:preview` (review notes) and `npm run build:clean` (visitor view). Review notes are
+  rendered only in review mode, never hidden with CSS. Palette and mark are provisional (D-027, D-028).
 - Never push to main, never merge, never run the deploy workflow, never make the repository public, never buy a domain
   or change DNS. Changes go as pull requests; the owner merges.
 - Tests are never weakened. Run `npm run verify` after the last edit and before pushing; it regenerates `docs/CONTENT_INVENTORY.md`.

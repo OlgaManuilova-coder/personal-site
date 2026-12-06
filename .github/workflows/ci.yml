@@ -25,8 +25,8 @@ jobs:
         run: npm run build
       - name: Content and link checks, public
         run: npm run check:content
-      - name: Preview build and checks (never deployed)
-        run: npm run build:preview && npm run check:preview
+      - name: Private preview builds and checks (never deployed)
+        run: npm run build:preview && npm run check:preview && npm run build:clean && npm run check:clean
       - name: Public safety, templates, journeys, responsive and accessibility tests
         run: npm test
       - name: Content inventory is up to date

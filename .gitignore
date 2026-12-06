@@ -8,3 +8,8 @@ playwright-report/
 .DS_Store
 media/videos/
 .denylist.local
+media/hero/*.jpg
+media/hero/*.png
+media/hero/*.webp
+dist-clean/
+.pv-tmp/

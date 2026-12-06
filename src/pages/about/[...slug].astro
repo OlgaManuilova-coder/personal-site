@@ -1,7 +1,8 @@
 ---
 // Executive Profile (route /about/ kept from Phase 1).
 import Base from '../../layouts/Base.astro';
-import Identity from '../../components/Identity.astro';
+import Portrait from '../../components/Portrait.astro';
+import { site as cfg } from '../../data/site';
 import Metrics from '../../components/Metrics.astro';
 import Achievements from '../../components/Achievements.astro';
 import DraftFlag from '../../components/DraftFlag.astro';
@@ -20,9 +21,9 @@ const career = (await visibleEntries('career')).filter((c) => c.data.stage !== '
 ---
 <Base title="Executive Profile" description={`Executive profile of ${site.name}: technology leadership, banking and FinTech, engineering transformation, AI-native operating models and framework authorship.`} section="profile">
   <section class="band dark">
-    <div class="wrap intro">
+    <div class:list={["wrap", "intro", { "has-pt": cfg.features.portrait }]}>
       <div class="sec-head"><p class="kicker">Executive Profile</p><h1>{site.name}</h1><p class="lede">{site.positioning}</p><p class="sup">{site.supporting}</p></div>
-      <Identity variant="hero" />
+      <Portrait />
     </div>
   </section>
   <section class="band metrics-band" aria-label="Career at a glance"><div class="wrap"><Metrics /></div></section>
@@ -58,12 +59,12 @@ const career = (await visibleEntries('career')).filter((c) => c.data.stage !== '
   </div></section>
 </Base>
 <style>
-  .intro { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-7); align-items: center; }
-  .intro .lede { color: #fff; font-weight: 600; }
-  .intro .sup { color: var(--c-mist); font-size: var(--fs-sm); }
-  .intro :global(.id-hero) { max-width: 300px; justify-self: end; width: 100%; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr); } .intro.has-pt { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-7); align-items: center; }
+  .intro .lede { color: var(--band-ink); font-weight: 600; }
+  .intro .sup { color: var(--band-soft); font-size: var(--fs-sm); }
+  .intro :global(.portrait) { max-width: 300px; justify-self: end; width: 100%; }
   .metrics-band { padding-block: var(--space-6); border-bottom: var(--border); }
-  .q { margin: 0; border-left: 4px solid var(--c-gold); padding-left: var(--space-5); }
+  .q { margin: 0; border-left: 2px solid var(--c-ink); padding-left: var(--space-5); }
   .q :global(p) { font-size: var(--fs-xl); line-height: var(--lh-snug); font-weight: 600; color: var(--ink); }
   .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-5); margin: var(--space-5) 0 0; }
   .items dt { font-weight: 700; color: var(--ink); } .items dd { margin: 4px 0 0; color: var(--ink-soft); font-size: var(--fs-sm); }
@@ -72,6 +73,6 @@ const career = (await visibleEntries('career')).filter((c) => c.data.stage !== '
   .roles .p { font-size: var(--fs-sm); font-weight: 600; color: var(--accent); }
   .roles h3 a { color: var(--ink); text-decoration: none; } .roles h3 a:hover { color: var(--accent); }
   .roles .o { font-weight: 500; margin: 2px 0 4px; }
-  @media (max-width: 900px) { .intro { grid-template-columns: 1fr; } .intro :global(.id-hero) { display: none; } }
+  @media (max-width: 900px) { .intro { grid-template-columns: 1fr; } .intro :global(.portrait) { display: none; } }
   @media (max-width: 640px) { .roles li { grid-template-columns: 1fr; gap: 4px; } }
 </style>

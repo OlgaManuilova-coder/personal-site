@@ -1,3 +1,44 @@
+# Release report: v3.0 (visual identity and editorial refinement)
+
+**Date:** 6 Dec 2026 · **Branch:** `phase-3` · **Status:** for owner review. **Not published.**
+
+## Changes
+- Light-first provisional tokens (warm off-white, graphite, restrained blue); no solid navy bands, no gold by default,
+  automatic dark mode disabled; Source Serif 4 for headings (self-hosted).
+- Photographic hero implemented and configured (separate desktop and mobile crops and focal points; light scrim on the
+  text side only; on mobile the photo sits above the text). No photograph is shown until an authorised one is supplied;
+  meanwhile a two-column typographic hero, with no empty frame or OM placeholder. Fictional skyline removed.
+- Hero copy exactly per brief §6; positioning "VP-Level Quality Engineering & AI Transformation Executive" everywhere.
+- Personal mark proposal (fine-line O + M) for header, footer, favicon, bylines; social image redrawn to match.
+- Home order per brief §10; "Four pillars" replaced by "Areas of work"; ruled lists instead of card grids.
+- Two private previews: review (labels, open questions) and clean (visitor view, placeholders excluded).
+- Editorial pass: first person in personal statements; source notes ("per CV v4") removed from visitor text.
+
+## Verification
+| Gate | Result |
+|---|---|
+| `astro check` | 0 errors |
+| Public build | Holding page only; no name, media or unapproved text |
+| Review preview | 28 pages, no leaks or broken links |
+| Clean preview | 26 pages; no review labels or notes in HTML |
+| Playwright | 165 passed (public, clean, desktop, mobile projects), 10 skipped by design |
+| Visual baselines | 18 refreshed (9 pages × desktop, mobile) |
+| Independent review | SHIP WITH FIXES: R1 social image, R2 source notes in visitor text, R3 "twenty years in banking" overstated, R4–R9 layout and wording; all fixed |
+
+## Remaining image requirements
+1. Hero photograph: the original background of the LinkedIn banner (Sheikh Zayed Road, DIFC, Emirates Towers), at
+   least 2400×1350 px, plus confirmation that it may be used (own photo or licence). A separate mobile crop is optional.
+2. Approved professional portrait (at least 900×1125 px).
+3. Owner's brand references (LinkedIn banner) to settle the palette.
+
+## Known limitations
+- Palette and mark are proposals, not approved.
+- The "Visual Precision QA & Layout Alignment" skill named in the brief is not available in this environment; its
+  checklist (§13) was applied manually and by the independent reviewer.
+- The hero composition with a real photograph has only been checked with a labelled test image, not the final photo.
+
+---
+
 # Release report: v2.0 (executive repositioning)
 
 **Date:** 6 Dec 2026 · **Branch:** `phase-2` (on top of `phase-1`) · **Status:** for owner review. **Not published.**

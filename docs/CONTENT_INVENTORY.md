@@ -38,27 +38,28 @@ Only APPROVED and PUBLISHED appear in the public build.
 | 26 | Ticket verification and independent verification of AI-generated code as part of the case (career/virto) | /career/virto/ | Named in brief v2.0 §10; not in CV v4 | Whether and how they were in scope | Confirm or leave out | career entry: front matter (context, mandate, scale, initiatives, governance) and narrative body | VERIFIED |
 | 27 | Client adoption of the toolkit (career/virto) | /career/virto/ | CV v4: adopted by Virto clients for self-service issue resolution | Consent to mention clients | Confirm | career entry: front matter (context, mandate, scale, initiatives, governance) and narrative body | VERIFIED |
 | 28 | Permission to name the client and its customers (career/virto) | /career/virto/ | CV v4 names Virto Commerce | Client consent for a website case | Confirm | career entry: front matter (context, mandate, scale, initiatives, governance) and narrative body | VERIFIED |
-| 29 | "Former Deutsche Bank" attribution (hero/executive) | / | CV v4: Senior Software QA Engineer at Deutsche Bank (London), Global FX. LinkedIn About mentions "via Luxoft" | Employment form (direct or through a consultancy) and dates | Confirm the form of engagement and dates | hero.yaml fields | DRAFT |
-| 30 | Approval of the hero for publication (hero/executive) | / | — | Owner approval | Approve or edit | hero.yaml fields | DRAFT |
-| 31 | Where she was born and grew up, and what shaped her (journey/01-siberia) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
-| 32 | Applied Mathematics and Systems Programming at Altai State Technical University, and what came of it (journey/02-education) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
-| 33 | How she came into software and quality (journey/03-into-technology) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
-| 34 | The first engineering years, up to Deutsche Bank in London (journey/04-early-career) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
-| 35 | Working across Moscow, London, New York and Dubai (journey/05-international) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
-| 36 | The move from engineer to head of a function (journey/06-leadership) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
-| 37 | Turning points she chooses to share (journey/07-reinvention) | /my-journey/ | — | Owner text | Write or dictate; approve before any publication | journey chapter body (owner text) | DRAFT |
-| 38 | Moving countries and building a life in Dubai (journey/08-relocation) | /my-journey/ | — | Owner text | Write or dictate; approve before any publication | journey chapter body (owner text) | DRAFT |
-| 39 | Her view and experience as a woman leading engineering organizations (journey/09-women-in-tech) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
-| 40 | Why AI agents caught her attention and how the frameworks began (journey/10-ai-native) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
-| 41 | Writing, the memoir and its essays (complementing, not repeating, the book) (journey/11-author) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
-| 42 | Biography in the owner's voice (profile/profile-bio) | /about/ | Drafted from CV v4 | Owner edits | Review and edit | profile section: narrative body or items | DRAFT |
-| 43 | CFT as a career entry (profile/profile-bio) | /about/ | Named in brief v2.0 §11; not in CV v4 | Role, dates, scope | Confirm whether to add | profile section: narrative body or items | DRAFT |
-| 44 | Order and dates of the London period (profile/profile-international) | /about/ | CV v4 Earlier career | Dates | Supply | profile section: narrative body or items | VERIFIED |
-| 45 | Confirm this wording for the website (profile/profile-philosophy) | /about/ | LinkedIn About | Owner confirmation | Confirm | profile section: narrative body or items | VERIFIED |
-| 46 | Leadership philosophy beyond the principle (profile/profile-philosophy) | /about/ | One sentence on LinkedIn | How she builds teams, decides, develops leaders | Notes or interview | profile section: narrative body or items | VERIFIED |
-| 47 | List of publications, talks and interviews (profile/profile-publications) | /about/ | One LinkedIn post scheduled 8 Dec 2026 | Titles and links | Supply | profile section: narrative body or items | DRAFT |
-| 48 | Public executive CV (PDF) (profile/profile-publications) | /about/ | CV v4 contains contact details and a different surname | A website version | Approve a version without contact details | profile section: narrative body or items | DRAFT |
-| 49 | Which engagement types are actually offered (profile/work-ways) | /work-with-me/ | Brief lists them as options | Owner confirmation | Confirm list | profile section: narrative body or items | DRAFT |
+| 29 | Hero photograph (Dubai financial district: Sheikh Zayed Road, DIFC, Emirates Towers) (hero/executive) | / | LinkedIn banner background | Original file, desktop and mobile crops, licence or ownership | Supply the original image | hero.yaml fields | DRAFT |
+| 30 | Approved professional portrait (hero/executive) | / | — | File and approval | Supply | hero.yaml fields | DRAFT |
+| 31 | Approval of the hero copy for publication (hero/executive) | / | — | Owner approval | Approve or edit | hero.yaml fields | DRAFT |
+| 32 | Where she was born and grew up, and what shaped her (journey/01-siberia) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
+| 33 | Applied Mathematics and Systems Programming at Altai State Technical University, and what came of it (journey/02-education) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
+| 34 | How she came into software and quality (journey/03-into-technology) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
+| 35 | The first engineering years, up to Deutsche Bank in London (journey/04-early-career) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
+| 36 | Working across Moscow, London, New York and Dubai (journey/05-international) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
+| 37 | The move from engineer to head of a function (journey/06-leadership) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
+| 38 | Turning points she chooses to share (journey/07-reinvention) | /my-journey/ | — | Owner text | Write or dictate; approve before any publication | journey chapter body (owner text) | DRAFT |
+| 39 | Moving countries and building a life in Dubai (journey/08-relocation) | /my-journey/ | — | Owner text | Write or dictate; approve before any publication | journey chapter body (owner text) | DRAFT |
+| 40 | Her view and experience as a woman leading engineering organizations (journey/09-women-in-tech) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
+| 41 | Why AI agents caught her attention and how the frameworks began (journey/10-ai-native) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
+| 42 | Writing, the memoir and its essays (complementing, not repeating, the book) (journey/11-author) | /my-journey/ | — | Owner text | Write or dictate | journey chapter body (owner text) | DRAFT |
+| 43 | Biography in the owner's voice (profile/profile-bio) | /about/ | Drafted from CV v4 | Owner edits | Review and edit | profile section: narrative body or items | DRAFT |
+| 44 | CFT as a career entry (profile/profile-bio) | /about/ | Named in brief v2.0 §11; not in CV v4 | Role, dates, scope | Confirm whether to add | profile section: narrative body or items | DRAFT |
+| 45 | Order and dates of the London period (profile/profile-international) | /about/ | CV v4 Earlier career | Dates | Supply | profile section: narrative body or items | VERIFIED |
+| 46 | Confirm this wording for the website (profile/profile-philosophy) | /about/ | LinkedIn About | Owner confirmation | Confirm | profile section: narrative body or items | VERIFIED |
+| 47 | Leadership philosophy beyond the principle (profile/profile-philosophy) | /about/ | One sentence on LinkedIn | How she builds teams, decides, develops leaders | Notes or interview | profile section: narrative body or items | VERIFIED |
+| 48 | List of publications, talks and interviews (profile/profile-publications) | /about/ | One LinkedIn post scheduled 8 Dec 2026 | Titles and links | Supply | profile section: narrative body or items | DRAFT |
+| 49 | Public executive CV (PDF) (profile/profile-publications) | /about/ | CV v4 contains contact details and a different surname | A website version | Approve a version without contact details | profile section: narrative body or items | DRAFT |
+| 50 | Which engagement types are actually offered (profile/work-ways) | /work-with-me/ | Brief lists them as options | Owner confirmation | Confirm list | profile section: narrative body or items | DRAFT |
 
 ## All entries
 
@@ -105,7 +106,7 @@ Only APPROVED and PUBLISHED appear in the public build.
 | frameworks | Agentic QA | /frameworks/agentic-qa/ | VERIFIED | Public Learn repository README; owner LinkedIn Projects text; CV v4 (enterprise edition counts) |
 | frameworks | Agentic SDLC | /frameworks/agentic-sdlc/ | VERIFIED | Owner LinkedIn Projects text of 4 Dec 2026; public Learn repository; CV v4 |
 | frameworks | Assured Autonomy | /frameworks/assured-autonomy/ | VERIFIED | Owner deck and video of 4 Dec 2026 (public deck PDF); CV v4 |
-| hero | VP-Level Quality Engineering & AI Transformation | / | DRAFT | Owner brief v2.0 §2 (provisional copy); positioning and employer wording set by the owner 6 Dec 2026; facts per CV v4. |
+| hero | VP-Level Quality Engineering & AI Transformation Executive | / | DRAFT | Owner brief v3.0 §5–6; facts per CV v4 (20 years, 14 years of leadership, VP of QA Engineering at Freedom Broker Global Markets). |
 | insights | Agentic SDLC, Learn edition, in two minutes | /insights/agentic-sdlc-in-two-minutes/ | DRAFT | Owner-requested video of 4 Dec 2026 |
 | insights | Can you prove how much autonomy your AI system deserves? | /insights/assured-autonomy-launch/ | DRAFT | Owner LinkedIn post scheduled for 8 Dec 2026 (future-dated; publish only after it is live) |
 | journey | Childhood in Siberia | /my-journey/ | DRAFT | Owner brief v2.0 §14 (chapter list); text to be supplied by the owner |
@@ -126,9 +127,9 @@ Only APPROVED and PUBLISHED appear in the public build.
 | metrics | original engineering frameworks | /, /about/ | VERIFIED | CV v4; public repositories |
 | profile | From engineering foundations to executive leadership | /career/ | DRAFT | Written from CV v4 (industries and locations per role) |
 | profile | AI-Native Banking | / | DRAFT | Editorial, from CV v4 (banking and trading roles) and owner brief v2.0 §12 |
-| profile | Leading engineering and quality through the AI shift? | / | DRAFT | Owner brief v1/v2 (engagement types); no offering confirmed |
+| profile | Working together | / | DRAFT | Owner brief v1/v2 (engagement types); no offering confirmed |
 | profile | Author & Architect of AI-Native Engineering Frameworks | / | DRAFT | Owner brief v2.0 §3; framework facts from public repositories and CV v4 |
-| profile | Four pillars of the work | / | DRAFT | Owner brief v2.0 §4 (pillar names); descriptions written from CV v4 |
+| profile | Areas of work | / | DRAFT | Owner brief v2.0 §4 (pillar names); descriptions written from CV v4 |
 | profile | Banking and financial technology | /about/ | VERIFIED | CV v4 (Freedom, Deutsche Bank, IFC Honest Word, RURU, Lime Trading) |
 | profile | Executive biography | /about/ | DRAFT | Written from CV v4 (roles, dates, scale, outcomes); positioning from owner brief v2.0 |
 | profile | Education and certification | /about/ | VERIFIED | CV v4, Education |

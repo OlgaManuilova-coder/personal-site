@@ -1,5 +1,5 @@
 ---
-title: Four pillars of the work
+title: Areas of work
 page: home
 order: 1
 layout: pillars

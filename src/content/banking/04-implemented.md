@@ -13,5 +13,5 @@ frameworks: [agentic-sdlc, agentic-qa, assured-autonomy]
   business-rule oracle, with evidence for every finding.
 - **Evidence-driven assurance** (Assured Autonomy): 50 controls in nine modules, an engine that re-checks evidence
   against its source, and a recommendation that a named person decides on.
-- **A synthetic AI-native bank as a test bed**: per CV v4, 20 of 20 adversarial scenarios passed and an unsafe agent
+- **A synthetic AI-native bank as a test bed**: 20 of 20 adversarial scenarios passed and an unsafe agent
   release was blocked. The bank is synthetic; no real customer, bank or money was involved.

@@ -11,9 +11,10 @@ tested. The **public** build has only approved content and is tested for publica
 | Links | `check-dist.mjs` + crawl | Every internal link resolves; Markdown links carry the base path |
 | Public safety | `tests/public` | Holding page without the name, no JSON-LD or social image; every other route 404; no videos |
 | Templates | `tests/functional/routes` | 27 preview routes: one `h1`, title, description, canonical, `noindex`; JSON-LD without job title |
-| Journeys A–I | `journeys.spec.ts` | Executive identity first; Profile → Career → Freedom; Deutsche Bank separate; no founder role; banking labels; framework structure; journey and books templates; keyboard; grouped navigation |
+| Journeys A–I | `journeys.spec.ts` | Hero copy per brief v3 §6, title prominence, no empty frame, executive record before frameworks; Profile → Career → Freedom; Deutsche Bank separate; no founder role; banking labels; framework structure; journey and books templates; keyboard; grouped navigation |
 | Responsive | `responsive.spec.ts` | No overflow at 320–1920 px on all 27 templates; mobile menu; 44px targets |
-| Accessibility | axe, WCAG 2.2 AA | All 27 templates, light; key pages dark |
+| Accessibility | axe, WCAG 2.2 AA | All 27 templates; dark system preference does not switch the design |
+| Clean preview | `tests/clean` | No review labels or notes in HTML, placeholders absent, `noindex` |
 | Visual | `tests/visual` | 9 key pages, desktop and mobile baselines (Linux Chrome; CI only with `VISUAL=1`) |
 | Inventory | `npm run inventory` | Every entry and gap listed |
 

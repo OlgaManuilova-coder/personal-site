@@ -1,10 +1,10 @@
 ---
 // Preview only: what the owner still needs to supply for this item. Never in the public build.
-import { PREVIEW } from '../utilities/publish';
+import { REVIEW } from '../utilities/publish';
 type Gap = { need: string; evidence?: string; missing?: string; owner: string };
 const { gaps = [] } = Astro.props as { gaps?: Gap[] };
 ---
-{PREVIEW && gaps.length > 0 && (
+{REVIEW && gaps.length > 0 && (
   <aside class="gaps" aria-label="Owner input needed">
     <p class="gh">Owner input needed</p>
     <ul>{gaps.map((g) => <li><strong>{g.need}.</strong>{" "}{g.evidence && <span>Have: {g.evidence.replace(/\.$/, '')}. </span>}{g.missing && <span>Missing: {g.missing.replace(/\.$/, '')}. </span>}<em>{g.owner}.</em></li>)}</ul>

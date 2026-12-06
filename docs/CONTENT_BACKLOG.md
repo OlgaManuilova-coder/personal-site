@@ -6,7 +6,10 @@ owner decisions that unblock publication, in order.
 ## A. Decisions before any public release
 | # | Decision | Where |
 |---|---|---|
-| A1 | Approve the site identity for publication: name, "VP-Level Quality Engineering & AI Transformation" (wording set by the owner 6 Dec), "Dubai · Global" | `src/data/site.ts` |
+| A1 | Approve the site identity for publication: name, "VP-Level Quality Engineering & AI Transformation Executive" (brief v3), "Dubai, UAE · Global" | `src/data/site.ts` |
+| A1b | Approve or replace the personal mark (fine-line O + M proposal) | `Mark.astro`, favicon |
+| A1c | Supply the hero photograph (original LinkedIn banner background: Sheikh Zayed Road, DIFC, Emirates Towers), desktop and mobile crops, with licence or ownership | `media/hero/` |
+| A1d | Supply the approved portrait | `public/images/portrait.jpg` |
 | A2 | Approve or edit the hero copy (owner-proposed, now DRAFT), including the exact Freedom line and "Former Deutsche Bank" | `hero.yaml` |
 | A3 | ~~Official framework name~~ Decided 6 Dec: **Assured Autonomy** | D-002 |
 | A4 | Which contact routes to publish (LinkedIn, GitHub) | `site.contact` |

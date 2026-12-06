@@ -1,13 +1,8 @@
 ---
+// Approved portrait only. Without one, nothing is rendered: no empty frame, no placeholder.
 import { site } from '../data/site';
 import { u } from '../utilities/url';
+const { className = '' } = Astro.props as { className?: string };
 ---
-{site.features.portrait
-  ? <img class="portrait" src={u('/images/portrait.jpg')} alt={`Portrait of ${site.name}`} width="560" height="680" />
-  : <div class="portrait ph" role="img" aria-label={`${site.name}, portrait to be added`}><span>{site.monogram}</span></div>}
-<style>
-  .portrait { width: 100%; aspect-ratio: 14 / 17; object-fit: cover; border-radius: var(--radius); }
-  .ph { display: grid; place-items: center; background: linear-gradient(160deg, #123a6e, #0a2c58); border: 1px solid rgb(255 255 255 / .12); }
-  .ph span { font-size: clamp(3rem, 8vw, 6rem); font-weight: 700; color: rgb(255 255 255 / .9); letter-spacing: .02em; }
-  @media (max-width: 900px) { .ph { display: none; } }
-</style>
+{site.features.portrait && <img class:list={['portrait', className]} src={u('/images/portrait.jpg')} alt={`Portrait of ${site.name}`} width="900" height="1125" loading="eager" />}
+<style>.portrait { display: block; width: 100%; height: auto; object-fit: cover; }</style>

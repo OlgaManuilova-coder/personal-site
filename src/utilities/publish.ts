@@ -9,6 +9,9 @@
 export const STATUSES = ['DRAFT', 'VERIFIED', 'REVIEWED', 'APPROVED', 'PUBLISHED', 'ARCHIVED'] as const;
 export type Status = (typeof STATUSES)[number];
 export const PREVIEW: boolean = typeof __PREVIEW__ !== 'undefined' && __PREVIEW__;
+/** Editorial review mode: status labels, open questions and sources are rendered. Never in clean or public builds. */
+export const REVIEW: boolean = PREVIEW && typeof __PREVIEW_MODE__ !== 'undefined' && __PREVIEW_MODE__ === 'review';
+export const CLEAN: boolean = PREVIEW && !REVIEW;
 
 export const isPublishable = (s: Status) => s === 'APPROVED' || s === 'PUBLISHED';
 export function isVisible(status: Status): boolean {

@@ -1,5 +1,5 @@
 ---
-title: Leading engineering and quality through the AI shift?
+title: Working together
 page: home
 order: 9
 status: DRAFT

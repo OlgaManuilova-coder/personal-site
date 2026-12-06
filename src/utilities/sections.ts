@@ -1,11 +1,13 @@
 // Which sections exist in this build: a section with no visible content is not built and not linked.
 import { getCollection, type CollectionKey } from 'astro:content';
-import { visible, isVisible } from './publish';
+import { visible, isVisible, REVIEW, PREVIEW } from './publish';
 import { site } from '../data/site';
 
 export async function visibleEntries<C extends CollectionKey>(c: C) {
   const all = await getCollection(c);
-  return visible(all.map((e: any) => ({ ...e, status: e.data.status }))).map(({ status: _s, ...e }: any) => e) as typeof all;
+  // Placeholder templates (no real content) appear only in the editorial review build.
+  const real = all.filter((e: any) => !e.data.placeholder || (PREVIEW && REVIEW));
+  return visible(real.map((e: any) => ({ ...e, status: e.data.status }))).map(({ status: _s, ...e }: any) => e) as typeof all;
 }
 
 const has = async (c: CollectionKey, filter: (e: any) => boolean = () => true) => (await visibleEntries(c)).filter(filter).length > 0;

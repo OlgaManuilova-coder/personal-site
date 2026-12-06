@@ -1,12 +1,15 @@
-# Home hero. Positioning line and employer name decided by the owner on 6 Dec 2026 (D-024, D-025).
-# Still DRAFT as a whole: the owner has not yet approved the hero for website publication.
+# Home hero, copy from owner brief v3.0 §6 (editorial review material). DRAFT until the owner approves it for publication.
 - id: executive
   status: DRAFT
-  identity: VP-Level Quality Engineering & AI Transformation
-  credentials: Former VP of QA Engineering at Freedom Broker (Freedom Holding Corp., Nasdaq). Former Deutsche Bank. Author of Agentic QA, Agentic SDLC and Assured Autonomy.
-  statement: I build and transform engineering quality organizations for banking, financial technology and AI-native enterprises, connecting engineering strategy, governed autonomy and business risk.
-  supporting: Banking & FinTech · AI-Native Engineering · Agentic Transformation · AI Assurance
-  source: Owner brief v2.0 §2 (provisional copy); positioning and employer wording set by the owner 6 Dec 2026; facts per CV v4.
+  identity: VP-Level Quality Engineering & AI Transformation Executive
+  specialization: AI-Native Banking · Agentic Engineering · AI Assurance
+  credentials: Former VP of QA Engineering at Freedom Broker Global Markets, part of Nasdaq-listed Freedom Holding Corp.
+  author: Author of Agentic QA, Agentic SDLC and Assured Autonomy.
+  statement: Two decades in software engineering and quality, fourteen years of organizational leadership, and a career spanning international banking, financial technology and AI-native engineering transformation.
+  ctaPrimary: Executive Profile
+  ctaSecondary: Explore Frameworks
+  source: Owner brief v3.0 §5–6; facts per CV v4 (20 years, 14 years of leadership, VP of QA Engineering at Freedom Broker Global Markets).
   gaps:
-    - { need: "\"Former Deutsche Bank\" attribution", evidence: "CV v4: Senior Software QA Engineer at Deutsche Bank (London), Global FX. LinkedIn About mentions \"via Luxoft\"", missing: "Employment form (direct or through a consultancy) and dates", owner: "Confirm the form of engagement and dates" }
-    - { need: "Approval of the hero for publication", missing: "Owner approval", owner: "Approve or edit" }
+    - { need: "Hero photograph (Dubai financial district: Sheikh Zayed Road, DIFC, Emirates Towers)", evidence: "LinkedIn banner background", missing: "Original file, desktop and mobile crops, licence or ownership", owner: "Supply the original image" }
+    - { need: "Approved professional portrait", missing: "File and approval", owner: "Supply" }
+    - { need: "Approval of the hero copy for publication", missing: "Owner approval", owner: "Approve or edit" }

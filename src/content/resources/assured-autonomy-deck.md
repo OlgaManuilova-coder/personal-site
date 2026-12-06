@@ -11,4 +11,4 @@ relatedFrameworks: [assured-autonomy]
 featured: true
 source: Owner deck of 4 Dec 2026; the PDF file is to be supplied by the owner
 ---
-The PDF will be added once the owner exports and approves it.
+The PDF is in preparation.

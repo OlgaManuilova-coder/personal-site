@@ -13,7 +13,8 @@ holding page; the full site is in the preview build. See `docs/CONTENT_BACKLOG.m
 | `npm ci` | Install exact dependencies |
 | `npm run dev` | Local development server |
 | `npm run build` | Type check, public build into `dist/`, copy approved media only |
-| `npm run build:preview` | Private preview into `dist-preview/`: also shows Draft and Review items, labelled, `noindex`. Never deployed |
+| `npm run build:preview` | Private **editorial review** preview into `dist-preview/`: unapproved items with status labels and open questions, `noindex`. Never deployed |
+| `npm run build:clean` | Private **clean** preview into `dist-clean/`: the visitor experience without review notes, `noindex`. Never deployed |
 | `npm run check:content` / `check:preview` | Leakage scan (e-mail, phone, private names, unfinished markers) and internal link check on the built site |
 | `npm test` | Playwright: routes, journeys, responsive, accessibility (axe), publication rules, visual |
 | `npm run inventory` | Regenerate `docs/CONTENT_INVENTORY.md` (every entry and open gap) |

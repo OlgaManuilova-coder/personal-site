@@ -34,11 +34,11 @@ const rendered = await Promise.all(books.map(async (b) => ({ b, Body: (await ren
   ))}
 </Base>
 <style>
-  .band.dark :global(.id-byline) { color: var(--c-mist); }
+  .band.dark :global(.id-byline) { color: var(--band-soft); }
   .book { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--space-7); align-items: start; }
   .cover { aspect-ratio: 2 / 3; border-radius: 6px; background: linear-gradient(160deg, #123a6e, #082b59); display: grid; place-items: center; box-shadow: 0 12px 30px rgb(8 43 89 / .25); overflow: hidden; }
   .cover span { color: rgb(255 255 255 / .85); font-size: 3rem; font-weight: 700; }
   .txt { display: grid; gap: var(--space-4); max-width: 720px; }
-  .as { margin: 0; border-left: 3px solid var(--c-gold); padding-left: var(--space-4); font-style: italic; }
+  .as { margin: 0; border-left: 2px solid var(--c-ink); padding-left: var(--space-4); font-style: italic; }
   @media (max-width: 700px) { .book { grid-template-columns: 1fr; } .cover { max-width: 200px; } }
 </style>

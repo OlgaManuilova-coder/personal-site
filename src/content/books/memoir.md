@@ -1,6 +1,7 @@
 ---
 title: Book (working title to be supplied)
 description: The owner's memoir, in preparation. Title, description and status will come from the owner.
+placeholder: true
 status: DRAFT
 source: Owner brief v2.0 §14–15 (a future memoir and associated essays are mentioned)
 gaps:

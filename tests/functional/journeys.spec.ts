@@ -15,13 +15,26 @@ test.describe('visitor journeys', () => {
   test('A: executive identity comes before areas of expertise', async ({ page }) => {
     await page.goto('');
     await expect(page.locator('h1')).toHaveText('Olga Manuilova');
-    await expect(page.locator('.hero .focus')).toHaveText('VP-Level Quality Engineering & AI Transformation');
-    await expect(page.locator('.hero')).toContainText('Freedom Broker');
-    await expect(page.locator('.hero')).toContainText('Former VP of QA Engineering');
-    await expect(page.getByRole('link', { name: 'Explore Executive Profile' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Discover My Frameworks' })).toBeVisible();
+    await expect(page.locator('.hero .title')).toHaveText('VP-Level Quality Engineering & AI Transformation Executive');
+    expect((await page.locator('.hero .spec').innerText()).replace(/\u00a0/g, ' ')).toBe('AI-Native Banking · Agentic Engineering · AI Assurance');
+    // Rendered with non-breaking hyphen and spaces for clean line breaks; the words must match brief v3 §6 exactly.
+    const heroText = (await page.locator('.hero').innerText()).replace(/\u2011/g, '-').replace(/\u00a0/g, ' ');
+    expect(heroText).toContain('Former VP of QA Engineering at Freedom Broker Global Markets, part of Nasdaq-listed Freedom Holding Corp.');
+    await expect(page.locator('.hero .loc')).toContainText('Dubai, UAE · Global');
+    await expect(page.locator('.hero').getByRole('link', { name: 'Executive Profile' })).toBeVisible();
+    await expect(page.locator('.hero').getByRole('link', { name: 'Explore Frameworks' })).toBeVisible();
+    // Brief v3 §5: the VP-level title is the large line under the name, not a small label
+    const size = async (sel: string) => parseFloat(await page.locator(sel).evaluate((e) => getComputedStyle(e).fontSize));
+    expect(await size('.hero .title')).toBeGreaterThan(1.6 * (await size('.hero .spec')));
+    // No empty photo frame or monogram placeholder without an approved portrait or photograph
+    await expect(page.locator('.hero .ph, .hero .bg')).toHaveCount(0);
+    // Executive record before the framework portfolio (brief v3 §10)
+    const ids = await page.locator('main h2').evaluateAll((hs) => hs.map((h) => h.id));
+    expect(ids.indexOf('track')).toBeLessThan(ids.indexOf('impact'));
+    expect(ids.indexOf('impact')).toBeLessThan(ids.indexOf('fw'));
     for (const p of ['Executive Leadership & Transformation', 'AI-Native Banking & Regulated Technology', 'Engineering Frameworks & Intellectual Property', 'Research, Thought Leadership & Education'])
-      await expect(page.getByRole('heading', { name: p })).toBeVisible();
+      await expect(page.locator('.areas')).toContainText(p);
+    await expect(page.getByText('Four pillars')).toHaveCount(0);
   });
   test('B: recruiter goes Profile → Career → Freedom case', async ({ page, isMobile }) => {
     await page.goto('');
