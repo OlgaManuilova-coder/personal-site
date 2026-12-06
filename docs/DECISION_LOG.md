@@ -27,10 +27,14 @@
 | D-024 | Positioning line is **VP-Level Quality Engineering & AI Transformation**; "technology executive" removed everywhere | Owner decision, 6 Dec 2026 | Owner, in chat |
 | D-025 | Employer in the hero: **Freedom Broker** (Freedom Holding Corp., Nasdaq) | Owner decision, 6 Dec 2026 | Owner, in chat |
 | D-026 | ~~Dubai skyline line art in the hero~~ Withdrawn in v3: brief forbids fictional buildings; real photograph only | Brief v3 §3 | — |
-| D-027 | Light-first provisional tokens; no solid navy bands; no gold by default; dark mode disabled | Brief v3 §8 | Palette to be reviewed against owner references |
+| D-027 | ~~Invented light palette (graphite, stone)~~ Replaced in v3.1: tokens taken from the owner's brand guide, light-first, gold only as small accent, dark mode disabled | Brand guide; brief v3 §8 | Owner, in chat (6 Dec) |
 | D-028 | Personal mark: fine-line O + M (proposal) | Brief v3 §9 | **Needed** |
-| D-029 | Source Serif 4 added for headings (self-hosted) | Editorial typography (brief v3 §8 "strong typography") | Provisional |
+| D-029 | ~~Source Serif 4~~ Removed in v3.1: brand guide requires sans-serif only | Brand guide | — |
 | D-030 | Photographic hero driven by configuration; nothing shown until an authorised photograph is supplied | Brief v3 §3 | Photo needed |
 | D-031 | Positioning: "VP-Level Quality Engineering & AI Transformation Executive"; hero copy per brief v3 §6 | Brief v3 §5–6 | Copy approval needed |
 | D-032 | Two private previews: `review` (labels, open questions) and `clean` (visitor experience). Review notes are not rendered in clean or public builds; placeholder templates appear only in review | Brief v3 §12 | — |
 | D-033 | Home order per brief v3 §10; "Four pillars" replaced by "Areas of work" as a ruled list | Brief v3 §7, §10 | — |
+| D-034 | Owner rejected the v3.0 look (beige, stone, serif). No further global redesign without owner material | Owner, 6 Dec 2026 | Owner, in chat |
+| D-035 | No decorative gold anywhere (former gold accents use steel blue) | Owner, 6 Dec 2026 | Owner, in chat |
+| D-036 | Home hero: **Concept A**, continuity with the LinkedIn banner (Dubai photo on the left fading into white, name in uppercase, blue rule with a dot, dotted pattern, navy corner) | Owner chose A from three concepts, 6 Dec 2026 | Owner, in chat |
+| D-037 | Headings in Poppins (matched to the banner lettering), body in Inter; cool white and pale-blue backgrounds from the brand guide | Brand guide; banner | Provisional until the full page is reviewed |

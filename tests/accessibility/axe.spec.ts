@@ -12,7 +12,7 @@ for (const r of previewRoutes) {
 test('dark system preference does not switch the design', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('');
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(250, 248, 245)');
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(248, 250, 252)'); // brand guide off-white #F8FAFC
   const res = await new AxeBuilder({ page }).withTags(['wcag2aa']).analyze();
   expect(res.violations.map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
 });

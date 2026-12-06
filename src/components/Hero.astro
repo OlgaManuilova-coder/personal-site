@@ -20,8 +20,9 @@ const desktop = img(site.heroImage.desktop);
 const mobile = img(site.heroImage.mobile) ?? desktop;
 const photo = !!desktop;
 const portrait = site.features.portrait;
+const concept = typeof __HERO__ !== 'undefined' ? __HERO__ : 'a';
 ---
-<section class:list={['hero', { photo, portrait }]} aria-labelledby="hero-name">
+<section class:list={['hero', `c-${concept}`, { photo, portrait }]} aria-labelledby="hero-name">
   {photo && (
     <picture class="bg">
       <source media="(max-width: 760px)" srcset={mobile} />
@@ -34,7 +35,7 @@ const portrait = site.features.portrait;
         <p class="loc">{site.location} <DraftFlag status={d.status} /></p>
         <h1 id="hero-name">{site.name}</h1>
         <p class="title">{d.identity}</p>
-        <p class="spec">{d.specialization.replace(/ · /g, '\u00a0· ')}</p>
+        <p class="spec">{d.specialization.split(' · ').map((x: string) => x.replace(/ /g, '\u00a0')).join('\u00a0· ')}</p>
       </div>
       <div class="b">
         <div class="cred"><p>{d.credentials.replace('Nasdaq-listed', 'Nasdaq\u2011listed')}</p><p>{d.author}</p></div>
@@ -50,36 +51,64 @@ const portrait = site.features.portrait;
   </div>
 </section>
 <style>
-  .hero { position: relative; background: var(--bg); border-bottom: var(--border); }
+  /* Composition follows the owner's LinkedIn banner: Dubai photograph on the left fading into the light background,
+     name in uppercase navy, a blue rule ending in a dot, subtle dotted pattern, navy corner with a thin gold line. */
+  .hero { position: relative; background: var(--bg); border-bottom: var(--border); overflow: hidden; }
   .inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); padding-block: clamp(48px, 6vw, 88px) clamp(56px, 7vw, 96px); }
   .portrait .inner { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
   .copy { display: grid; gap: var(--space-6); align-content: start; }
   .a, .b { display: grid; gap: var(--space-4); align-content: start; }
-  /* Without a photograph or portrait: a two-column typographic composition (identity left, credentials right). */
   .hero:not(.photo):not(.portrait) .copy { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 80px); align-items: end; }
   .hero:not(.photo):not(.portrait) .copy > :global(.gaps) { grid-column: 1 / -1; }
   .loc { font-size: var(--fs-xs); letter-spacing: .18em; text-transform: uppercase; color: var(--c-mute); font-weight: 600; }
-  h1 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem); line-height: 1.02; letter-spacing: -.02em; }
-  .title { font-family: var(--font-serif); font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.15; color: var(--ink); font-weight: 500; max-width: 24ch; text-wrap: balance; }
-  .spec { font-size: var(--fs-sm); font-weight: 600; letter-spacing: .04em; color: var(--accent); }
-  .cred { display: grid; gap: 2px; padding-top: var(--space-4); border-top: 1px solid var(--ink); max-width: 60ch; }
+  h1 { font-size: clamp(2.3rem, 1.4rem + 3.4vw, 4rem); line-height: 1.02; letter-spacing: .01em; text-transform: uppercase; font-weight: 700; color: var(--c-navy); }
+  .a h1::after { content: ''; display: block; width: 160px; height: 3px; margin-top: 18px; background: linear-gradient(90deg, var(--c-blue) calc(100% - 12px), transparent calc(100% - 12px)); position: relative; }
+  .a h1 { position: relative; }
+  .a h1::before { content: ''; position: absolute; left: 156px; bottom: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--c-blue); }
+  .title { font-family: var(--font-head); font-size: clamp(1.4rem, 1.05rem + 1.4vw, 2.2rem); line-height: 1.2; color: var(--c-blue); font-weight: 600; max-width: 26ch; text-wrap: balance; }
+  .spec { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c-navy); }
+  .cred { display: grid; gap: 2px; padding-top: var(--space-4); border-top: 1px solid var(--c-steel); max-width: 60ch; position: relative; }
   .cred p { color: var(--ink); font-size: var(--fs-md); }
   .intro { color: var(--ink-soft); max-width: 54ch; text-wrap: balance; }
   .btn-row { margin-top: var(--space-2); }
   .pt { align-self: end; max-width: 420px; justify-self: end; width: 100%; }
-  /* Photographic variant (desktop): restrained light scrim on the text side only; architecture stays visible. */
-  .bg { position: absolute; inset: 0; }
-  .bg img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos-d); }
-  .photo .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(250 248 245 / .94) 0%, rgb(250 248 245 / .86) 38%, rgb(250 248 245 / .2) 62%, rgb(250 248 245 / 0) 75%); }
-  .photo .copy { max-width: 620px; }
-  .photo .inner { min-height: min(86vh, 820px); align-content: center; }
+
+  /* Photograph variant (desktop): photo panel on the left, fading into the page colour. */
+  .bg { position: absolute; inset: 0 auto 0 0; width: 44%; }
+  .bg img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos-d); display: block;
+    -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%); mask-image: linear-gradient(90deg, #000 55%, transparent 100%); }
+  .photo .inner { min-height: clamp(460px, 42vw, 600px); align-content: center; }
+  .photo .copy { margin-left: 40%; max-width: 680px; gap: var(--space-5); }
+  .photo .b { gap: var(--space-3); }
+  /* Banner details: dotted pattern and navy corner with a gold line */
+  .photo::before { content: ''; position: absolute; top: 28px; right: 40px; width: 120px; height: 56px; z-index: 0;
+    background-image: radial-gradient(var(--c-steel) 1.6px, transparent 1.7px); background-size: 16px 16px; opacity: .6; }
+  .photo::after { content: ''; position: absolute; right: 0; bottom: 0; width: 140px; height: 160px; z-index: 0;
+    background: linear-gradient(135deg, transparent 58%, var(--c-navy) 58%); }
+  @media (max-width: 1100px) { .photo .copy { margin-left: 34%; } .bg { width: 40%; } }
   @media (max-width: 900px) { .hero:not(.photo):not(.portrait) .copy { grid-template-columns: 1fr; } }
-  @media (max-width: 760px) {
-    .photo .bg { position: relative; display: block; aspect-ratio: var(--ratio-m, 4 / 3); }
-    .bg img { object-position: var(--pos-m); }
-    .photo .bg::after { display: none; }
-    .photo .inner { min-height: 0; padding-top: var(--space-6); }
+  @media (max-width: 860px) {
+    .bg { position: relative; inset: auto; width: 100%; display: block; aspect-ratio: 4 / 3; }
+    .bg img { object-position: var(--pos-m); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+    .photo .inner { min-height: 0; padding-top: var(--space-4); }
+    .photo .copy { margin-left: 0; }
+    .photo::before { display: none; }
+    .photo::after { width: 80px; height: 90px; }
     .portrait .inner { grid-template-columns: 1fr; }
     .pt { justify-self: start; max-width: 260px; order: -1; }
+  }
+  /* Concept B: full-width skyline band across the top, identity and credentials below on white. */
+  @media (min-width: 861px) {
+    .c-b .bg { inset: 0 0 auto 0; width: 100%; height: clamp(280px, 30vw, 420px); }
+    .c-b .bg img { object-position: 50% 62%; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+    .c-b.photo .inner { min-height: 0; align-content: start; padding-top: calc(clamp(280px, 30vw, 420px) - 24px); }
+    .c-b.photo .copy { margin-left: 0; max-width: none; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 80px); align-items: end; }
+    .c-b.photo::before, .c-b.photo::after { display: none; }
+    /* Concept C: text on white on the left, the photograph as a tall panel on the right. */
+    .c-c .bg { inset: 0 0 0 auto; width: 44%; }
+    .c-c .bg img { object-position: 58% 50%; -webkit-mask-image: linear-gradient(270deg, #000 82%, transparent 100%); mask-image: linear-gradient(270deg, #000 82%, transparent 100%); }
+    .c-c.photo .copy { margin-left: 0; max-width: 54%; }
+    .c-c.photo::before { left: auto; right: calc(44% + 32px); top: 28px; }
+    .c-c.photo::after { display: none; }
   }
 </style>

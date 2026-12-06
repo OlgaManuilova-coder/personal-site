@@ -8,7 +8,7 @@ owner decisions that unblock publication, in order.
 |---|---|---|
 | A1 | Approve the site identity for publication: name, "VP-Level Quality Engineering & AI Transformation Executive" (brief v3), "Dubai, UAE · Global" | `src/data/site.ts` |
 | A1b | Approve or replace the personal mark (fine-line O + M proposal) | `Mark.astro`, favicon |
-| A1c | Supply the hero photograph (original LinkedIn banner background: Sheikh Zayed Road, DIFC, Emirates Towers), desktop and mobile crops, with licence or ownership | `media/hero/` |
+| A1c | Hero photograph: the banner photo is in use as a stand-in (only 590×396 px, Downtown Dubai). Needed: the original high-resolution file (or a Sheikh Zayed Road / DIFC photo), at least 2400 px wide, and its licence or ownership | `media/hero/` |
 | A1d | Supply the approved portrait | `public/images/portrait.jpg` |
 | A2 | Approve or edit the hero copy (owner-proposed, now DRAFT), including the exact Freedom line and "Former Deutsche Bank" | `hero.yaml` |
 | A3 | ~~Official framework name~~ Decided 6 Dec: **Assured Autonomy** | D-002 |

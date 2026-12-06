@@ -16,7 +16,7 @@ test.describe('visitor journeys', () => {
     await page.goto('');
     await expect(page.locator('h1')).toHaveText('Olga Manuilova');
     await expect(page.locator('.hero .title')).toHaveText('VP-Level Quality Engineering & AI Transformation Executive');
-    expect((await page.locator('.hero .spec').innerText()).replace(/\u00a0/g, ' ')).toBe('AI-Native Banking · Agentic Engineering · AI Assurance');
+    expect(((await page.locator('.hero .spec').textContent()) ?? '').replace(/\u00a0/g, ' ')).toBe('AI-Native Banking · Agentic Engineering · AI Assurance');
     // Rendered with non-breaking hyphen and spaces for clean line breaks; the words must match brief v3 §6 exactly.
     const heroText = (await page.locator('.hero').innerText()).replace(/\u2011/g, '-').replace(/\u00a0/g, ' ');
     expect(heroText).toContain('Former VP of QA Engineering at Freedom Broker Global Markets, part of Nasdaq-listed Freedom Holding Corp.');
@@ -27,7 +27,9 @@ test.describe('visitor journeys', () => {
     const size = async (sel: string) => parseFloat(await page.locator(sel).evaluate((e) => getComputedStyle(e).fontSize));
     expect(await size('.hero .title')).toBeGreaterThan(1.6 * (await size('.hero .spec')));
     // No empty photo frame or monogram placeholder without an approved portrait or photograph
-    await expect(page.locator('.hero .ph, .hero .bg')).toHaveCount(0);
+    await expect(page.locator('.hero .ph')).toHaveCount(0);
+    // A photo is rendered only from a configured, visible image file; never an empty frame
+    for (const img of await page.locator('.hero .bg img').all()) expect(await img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
     // Executive record before the framework portfolio (brief v3 §10)
     const ids = await page.locator('main h2').evaluateAll((hs) => hs.map((h) => h.id));
     expect(ids.indexOf('track')).toBeLessThan(ids.indexOf('impact'));

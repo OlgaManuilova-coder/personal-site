@@ -13,3 +13,4 @@ media/hero/*.png
 media/hero/*.webp
 dist-clean/
 .pv-tmp/
+.concept-*/

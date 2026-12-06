@@ -1,10 +1,15 @@
-# Release report: v3.0 (visual identity and editorial refinement)
+# Release report: v3.1 (visual identity and editorial refinement)
+
+**v3.1 correction:** v3.0 used an invented palette (graphite, stone) and a serif font. Both are replaced by the owner's
+brand guide: deep navy #082B59, executive blue #174D86, steel #6E94C3, pale blue #E8F0F8, off-white #F8FAFC, white,
+gold #D6A24A as a small accent; sans-serif only.
+
 
 **Date:** 6 Dec 2026 · **Branch:** `phase-3` · **Status:** for owner review. **Not published.**
 
 ## Changes
-- Light-first provisional tokens (warm off-white, graphite, restrained blue); no solid navy bands, no gold by default,
-  automatic dark mode disabled; Source Serif 4 for headings (self-hosted).
+- Light-first tokens from the brand guide; no solid navy bands; gold only in short rules and connectors; automatic dark
+  mode disabled; Inter only.
 - Photographic hero implemented and configured (separate desktop and mobile crops and focal points; light scrim on the
   text side only; on mobile the photo sits above the text). No photograph is shown until an authorised one is supplied;
   meanwhile a two-column typographic hero, with no empty frame or OM placeholder. Fictional skyline removed.

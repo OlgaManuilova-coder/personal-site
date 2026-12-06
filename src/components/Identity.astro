@@ -25,9 +25,9 @@ const { variant = 'header', show = true } = Astro.props as { variant?: Variant; 
 )}
 <style>
   .id-header { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-height: 44px; }
-  .nm { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; letter-spacing: -.005em; white-space: nowrap; }
+  .nm { font-family: var(--font-head); font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; color: var(--c-navy); white-space: nowrap; }
   .id-footer { display: grid; gap: 6px; }
-  .id-footer .n { display: flex; align-items: center; gap: 12px; color: var(--ink); font-family: var(--font-serif); font-weight: 600; font-size: var(--fs-lg); }
+  .id-footer .n { display: flex; align-items: center; gap: 12px; color: var(--c-navy); font-weight: 700; font-size: var(--fs-lg); }
   .id-footer p { color: var(--ink-soft); font-size: var(--fs-sm); max-width: 40ch; }
   .loc { font-size: var(--fs-xs) !important; letter-spacing: .16em; text-transform: uppercase; color: var(--c-mute) !important; }
   .id-byline { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--ink-soft); }

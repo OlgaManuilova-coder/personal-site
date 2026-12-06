@@ -21,7 +21,7 @@ export const site = {
   },
   // Photographic hero (brief v3 §3). Files go in media/hero/ and are listed in src/data/media.ts with their own
   // status; nothing is shown until the owner supplies an authorised photograph. Separate crops for desktop and mobile.
-  heroImage: { desktop: 'hero-desktop', mobile: 'hero-mobile', alt: '', positionDesktop: '70% 50%', positionMobile: '50% 50%' },
+  heroImage: { desktop: 'hero-desktop', mobile: 'hero-mobile', alt: 'Downtown Dubai skyline at sunrise', positionDesktop: '55% 60%', positionMobile: '50% 40%' },
   features: {
     cvDownload: false, // an executive CV file is published only after the owner approves a public version
     portrait: false, // set true and add public/images/portrait.jpg once a photograph is approved

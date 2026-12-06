@@ -145,27 +145,27 @@ const jsonLd = live ? {
 )}
 <style>
   .holding { min-height: 50vh; display: grid; align-items: center; }
-  .row-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-5); flex-wrap: wrap; margin-bottom: var(--space-6); padding-bottom: var(--space-4); border-bottom: 1px solid var(--ink); }
-  .row-head a { font-size: var(--fs-sm); font-weight: 600; text-decoration: none; color: var(--ink); }
+  .row-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-5); flex-wrap: wrap; margin-bottom: var(--space-6); padding-bottom: var(--space-4); border-bottom: 1px solid var(--c-steel); position: relative; }
+  .row-head a { font-size: var(--fs-sm); font-weight: 600; text-decoration: none; color: var(--c-blue); }
   .row-head a:hover { text-decoration: underline; }
   .sub { font-family: var(--font-sans); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--c-mute); margin: var(--space-8) 0 var(--space-3); }
   .lead-in { max-width: 64ch; margin-bottom: var(--space-6); font-size: var(--fs-lg); }
   .lead-in :global(p) { color: var(--ink-soft); }
   .areas ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--space-5); }
   .areas li a { display: grid; gap: var(--space-2); padding: var(--space-4) 0; border-top: var(--border); text-decoration: none; color: inherit; height: 100%; align-content: start; }
-  .areas .t { font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 600; color: var(--ink); line-height: 1.25; }
+  .areas .t { font-size: var(--fs-lg); font-weight: 700; color: var(--ink); line-height: 1.25; }
   .areas .x { font-size: var(--fs-sm); color: var(--ink-soft); }
   .areas li a:hover .t { text-decoration: underline; text-underline-offset: 4px; }
   .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
   .f-meta { display: grid; gap: var(--space-3); position: sticky; top: 96px; }
-  .f-meta h3 { font-family: var(--font-serif); font-size: var(--fs-xl); font-weight: 600; }
+  .f-meta h3 { font-size: var(--fs-xl); font-weight: 700; }
   .f-meta h3 a { color: var(--ink); text-decoration: none; }
   .f-meta p { color: var(--ink-soft); }
   .fw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
   .fw-list, .pubs, .res { list-style: none; margin: 0; padding: 0; }
   .fw-list li { padding: var(--space-5) 0; border-top: var(--border); display: grid; gap: var(--space-2); }
   .fw-list li:first-child { border-top: 0; padding-top: 0; }
-  .fw-list h3, .pubs h3, .res h3 { font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 600; }
+  .fw-list h3, .pubs h3, .res h3 { font-size: var(--fs-lg); font-weight: 700; }
   .fw-list h3 a, .pubs h3 a, .res h3 a { color: var(--ink); text-decoration: none; }
   .fw-list h3 a:hover, .pubs h3 a:hover, .res h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .fw-list p { color: var(--ink-soft); } .fw-list .m { font-size: var(--fs-sm); color: var(--c-mute); }

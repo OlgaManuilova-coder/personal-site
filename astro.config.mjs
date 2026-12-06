@@ -30,5 +30,6 @@ export default defineConfig({
   build: { format: 'directory' },
   markdown: { rehypePlugins: [rehypeBaseLinks] },
   integrations: preview ? [] : [sitemap()],
-  vite: { define: { __PREVIEW__: JSON.stringify(preview), __PREVIEW_MODE__: JSON.stringify(mode) } },
+  // HERO_CONCEPT (a|b|c): hero composition under review; only the home hero changes.
+  vite: { define: { __PREVIEW__: JSON.stringify(preview), __PREVIEW_MODE__: JSON.stringify(mode), __HERO__: JSON.stringify(process.env.HERO_CONCEPT || 'a') } },
 });

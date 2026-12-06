@@ -1,26 +1,26 @@
-# Design system (v3, PROVISIONAL)
+# Design system (v3.1)
 
-Light-first editorial direction (brief v3 §8). **Not an approved brand palette**: to be reviewed against the owner's
-LinkedIn banner and photography. Automatic dark mode is disabled. Gold is no longer a default accent.
+Source: the owner's brand guide **"Olga Personal Brand Visual System"** (palette, typography, visual language).
+Light-first: off-white and pale-blue backgrounds, large deep-navy headings, steel and pale blue for structure, warm gold
+only as a small accent. Sans-serif only. No automatic dark mode.
 
 ## Tokens (`src/styles/tokens.css`)
-| Token | Value | Use |
+| Token | Value | Brand guide role |
 |---|---|---|
-| `--c-paper` | #FAF8F5 | Page background (warm off-white) |
-| `--c-white` | #FFFFFF | Cards, raised surfaces |
-| `--c-stone` | #F1EEE8 | Quiet feature band (replaces solid navy bands) |
-| `--c-line` | #E2DDD5 | Hairlines |
-| `--c-ink` | #1D2126 | Headings, primary button, section rules |
-| `--c-body` | #474C54 | Body text |
-| `--c-mute` | #5D626A | Labels, meta (AA on paper and stone) |
-| `--c-blue` | #2B4766 | Restrained structural accent (links, specialization line) |
-Legacy names (`--c-navy`, `--c-gold`, `--c-mist` …) are remapped to these values so components did not need rewriting.
+| `--c-navy` | #082B59 | Deep navy: titles, primary messages, strong structure, primary button |
+| `--c-blue` | #174D86 | Executive blue: professional title, links |
+| `--c-steel` | #6E94C3 | Steel blue: thin rules, separators, focus ring |
+| `--c-pale` | #E8F0F8 | Pale blue: feature bands, grouping |
+| `--c-paper` | #F8FAFC | Off-white: page background |
+| `--c-white` | #FFFFFF | Cards |
+| `--c-gold` | #D6A24A | Warm gold: short rules and connectors only |
+| `--c-body` | #34495F | Dark blue-grey body text (guide: "dark navy or dark blue-grey"); derived |
+| `--c-mute` | #4A5D75 | Labels and meta; derived, AA on off-white and pale blue |
+| `--c-line` | #D3DEEB | Hairlines; derived from pale and steel blue |
 
 ## Typography
-- Headings and the name: **Source Serif 4** (variable, self-hosted via `@fontsource-variable/source-serif-4`; added in v3
-  for an editorial voice, no third-party requests).
-- Body and interface: **Inter** (variable, self-hosted).
-- Scale: 13 px labels (tracked uppercase), 17 px body, serif display up to 68 px for the name.
+Inter (variable, self-hosted) for everything: bold deep-navy headlines, regular body in dark blue-grey. No serif or
+decorative fonts (brand guide). The serif tried in v3.0 was removed.
 
 ## Personal mark (PROPOSAL, D-028)
 A fine-line **O** and **M** on one baseline (`src/components/Mark.astro`, `public/favicon.svg`). No QA, AI, employer or
