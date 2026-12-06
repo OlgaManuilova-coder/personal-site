@@ -1,0 +1,5 @@
+---
+import { isDraft, PREVIEW, type Status } from '../utilities/publish';
+const { status } = Astro.props as { status: Status };
+---
+{PREVIEW && isDraft(status) && <span class="draft-flag">{status === 'DRAFT' ? 'Draft' : 'Needs approval'}</span>}

@@ -1,0 +1,36 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      # Private names to keep off the site, comma-separated; stored as a repository secret, never in git (D-013).
+      PRIVATE_DENYLIST: ${{ secrets.PRIVATE_DENYLIST }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Public build (type check, build, approved media only)
+        run: npm run build
+      - name: Content and link checks, public
+        run: npm run check:content
+      - name: Preview build and checks (never deployed)
+        run: npm run build:preview && npm run check:preview
+      - name: Functional, responsive, accessibility and publication tests
+        run: npm test
+      - name: Preview-only tests
+        run: TEST_PREVIEW=1 npx playwright test tests/preview.spec.ts
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-report, path: playwright-report, retention-days: 7 }

@@ -1,0 +1,37 @@
+---
+// Rendered only when at least one resource is visible in this build (no empty sections).
+import Base from '../../layouts/Base.astro';
+import DraftFlag from '../../components/DraftFlag.astro';
+import { visibleEntries } from '../../utilities/sections';
+import { render } from 'astro:content';
+import { u } from '../../utilities/url';
+export async function getStaticPaths() {
+  const items = await visibleEntries('resources');
+  return items.length ? [{ params: { slug: undefined }, props: { items } }] : [];
+}
+const { items } = Astro.props;
+const rendered = await Promise.all(items.map(async (r) => ({ r, Content: (await render(r)).Content })));
+---
+<Base title="Resources" description="Open editions, guides and overviews from Olga Manuilova's frameworks." section="resources">
+  <section class="band dark"><div class="wrap sec-head"><h1>Resources</h1><p class="lede">Open editions of the frameworks and material you can use. More playbooks and checklists will follow.</p></div></section>
+  <section class="band"><div class="wrap grid g2">
+    {rendered.map(({ r, Content }) => (
+      <article class="card" id={r.id}>
+        <p class="meta"><span class="tag">{r.data.category}</span> <span class="tag">{r.data.accessType}</span> <DraftFlag status={r.data.status} /></p>
+        <h2 class="h3">{r.data.title}</h2>
+        <p>{r.data.summary}</p>
+        <div class="body"><Content /></div>
+        <dl><dt>For</dt><dd>{r.data.targetAudience.join(', ')}</dd><dt>Format</dt><dd>{r.data.format}{r.data.difficulty ? ` · ${r.data.difficulty}` : ''}</dd></dl>
+        {r.data.externalUrl && <a class="btn primary" href={r.data.externalUrl} rel="noopener">Open on GitHub</a>}
+        {r.data.relatedFrameworks.map((f) => <a href={u(`/frameworks/${f}/`)}>About the framework →</a>)}
+      </article>
+    ))}
+  </div></section>
+</Base>
+<style>
+  .band.dark .lede { color: var(--c-mist); }
+  .h3 { font-size: var(--fs-lg); } .meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .body :global(p) { color: var(--ink-soft); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: var(--fs-sm); } dt { font-weight: 600; } dd { margin: 0; color: var(--ink-soft); }
+  .btn { align-self: flex-start; }
+</style>

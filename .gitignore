@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-preview/
+.astro/
+test-results/
+playwright-report/
+*.tmp.*
+.DS_Store
+media/videos/
+.denylist.local

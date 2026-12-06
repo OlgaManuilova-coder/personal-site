@@ -1,0 +1,12 @@
+// Video and download files live in /media (outside public/). scripts/copy-media.mjs copies a file
+// into the build only when its status is visible for that build, so unapproved media never ships.
+import type { Status } from '../utilities/publish';
+
+export type Media = { id: string; file: string; title: string; poster?: string; status: Status; source: string };
+
+export const media: Media[] = [
+  { id: 'aa-teaser', file: 'videos/assured-autonomy.mp4', poster: 'videos/assured-autonomy.jpg', title: 'Assured Autonomy in one minute', status: 'REVIEW', source: 'Video made for the LinkedIn post of 8 Dec 2026; awaiting owner approval for the website' },
+  { id: 'sdlc-learn', file: 'videos/agentic-sdlc-learn.mp4', poster: 'videos/agentic-sdlc-learn.jpg', title: 'Agentic SDLC, Learn edition', status: 'REVIEW', source: 'Owner-requested video with the name Olga Manuilova; awaiting owner approval for the website' },
+];
+
+export const mediaById = (id?: string) => media.find((m) => m.id === id);

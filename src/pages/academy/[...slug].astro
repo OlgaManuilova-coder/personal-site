@@ -1,0 +1,22 @@
+---
+// The Academy is a planned area. It appears only when a programme is approved, and never shows prices, dates or enrolment until then.
+import Base from '../../layouts/Base.astro';
+import DraftFlag from '../../components/DraftFlag.astro';
+import { visibleEntries } from '../../utilities/sections';
+import { u } from '../../utilities/url';
+export async function getStaticPaths() {
+  const items = await visibleEntries('academy');
+  return items.length ? [{ params: { slug: undefined }, props: { items } }] : [];
+}
+const { items } = Astro.props;
+---
+<Base title="Academy" description="Planned programmes on Agentic Quality Engineering, AI-native SDLC and AI assurance." section="academy">
+  <section class="band dark"><div class="wrap sec-head"><h1>Academy</h1><p class="lede">Programmes in preparation for engineering leaders and senior specialists. No dates, prices or enrolment yet.</p></div></section>
+  <section class="band"><div class="wrap grid g2">
+    {items.map((a) => (
+      <article class="card"><p><span class="tag">{a.data.enrollmentStatus}</span> <DraftFlag status={a.data.status} /></p><h2 class="h3">{a.data.title}</h2><p>{a.data.summary}</p><ul class="list">{a.data.topics.map((t) => <li>{t}</li>)}</ul></article>
+    ))}
+  </div></section>
+  <section class="band alt"><div class="wrap"><p>Interested in a programme for your team? <a href={u('/work-with-me/')}>Tell me what you need</a>.</p></div></section>
+</Base>
+<style>.band.dark .lede { color: var(--c-mist); } .h3 { font-size: var(--fs-lg); }</style>

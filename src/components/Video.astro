@@ -1,0 +1,24 @@
+---
+import { mediaById } from '../data/media';
+import { isVisible } from '../utilities/publish';
+import { u } from '../utilities/url';
+import DraftFlag from './DraftFlag.astro';
+import { existsSync } from 'node:fs';
+const { id } = Astro.props as { id?: string };
+const m = mediaById(id);
+// A file not yet committed (D-012) is not shown, so a fresh checkout still builds cleanly.
+const show = m && isVisible(m.status) && existsSync(`media/${m.file}`);
+---
+{show && m && (
+  <figure class="vid">
+    <video controls preload="none" playsinline poster={m.poster ? u(`/media/${m.poster}`) : undefined} width="1920" height="1080">
+      <source src={u(`/media/${m.file}`)} type="video/mp4" />
+    </video>
+    <figcaption class="muted">{m.title} <DraftFlag status={m.status} /></figcaption>
+  </figure>
+)}
+<style>
+  .vid { margin: 0; display: grid; gap: 8px; }
+  video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); background: var(--c-navy); }
+  figcaption { font-size: var(--fs-sm); }
+</style>

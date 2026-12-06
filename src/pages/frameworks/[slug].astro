@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import Video from '../../components/Video.astro';
+import DraftFlag from '../../components/DraftFlag.astro';
+import { visibleEntries } from '../../utilities/sections';
+import { u } from '../../utilities/url';
+import { site } from '../../data/site';
+export async function getStaticPaths() {
+  const fws = await visibleEntries('frameworks');
+  return fws.map((f) => ({ params: { slug: f.id }, props: { f, all: fws } }));
+}
+const { f, all } = Astro.props; const d = f.data;
+const related = all.filter((x) => d.related.includes(x.id));
+const jsonLd = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: d.title, description: d.summary, author: { '@type': 'Person', name: site.name } };
+---
+<Base title={d.title} description={d.tagline} section="frameworks" jsonLd={jsonLd} ogType="article">
+  <section class="band dark">
+    <div class="wrap sec-head">
+      <p class="crumb"><a href={u('/frameworks/')}>Frameworks</a> / {d.title}</p>
+      <h1>{d.title} <DraftFlag status={d.status} /></h1>
+      <p class="lede">{d.tagline}</p>
+      <p class="pub">{d.publication}</p>
+    </div>
+  </section>
+  {d.facts.length > 0 && <section class="band facts-band" aria-label="Key facts"><ul class="wrap facts">{d.facts.map((x) => <li><strong>{x.value}</strong><span>{x.label}</span></li>)}</ul></section>}
+  <section class="band">
+    <div class="wrap two">
+      <div class="prose">
+        <h2>What it is</h2><p>{d.summary}</p>
+        <h2>The problem</h2><p>{d.problem}</p>
+        <h2>Who it is for</h2><ul class="list">{d.audience.map((a) => <li>{a}</li>)}</ul>
+      </div>
+      <aside class="grid side">
+        <Video id={d.video} />
+        <div class="card"><h3>Principles</h3><ul class="list">{d.principles.map((p) => <li>{p}</li>)}</ul></div>
+      </aside>
+    </div>
+  </section>
+  <section class="band alt"><div class="wrap"><div class="sec-head"><span class="rule"></span><h2>Capabilities</h2></div><ul class="grid g2 caps">{d.capabilities.map((c) => <li class="card"><p>{c}</p></li>)}</ul></div></section>
+  {d.editions.length > 0 && (
+    <section class="band"><div class="wrap"><div class="sec-head"><span class="rule"></span><h2>Editions and access</h2></div>
+      <div class="grid g2">{d.editions.map((e) => (
+        <article class="card"><span class="tag">{e.access}</span><h3>{e.name}</h3><p>{e.description}</p>
+          {e.url ? <a href={e.url} rel="noopener">Open on GitHub →</a> : <a href={u('/work-with-me/')}>Ask for a demo →</a>}</article>
+      ))}</div></div></section>
+  )}
+  {related.length > 0 && (
+    <section class="band alt"><div class="wrap"><div class="sec-head"><span class="rule"></span><h2>Related frameworks</h2></div>
+      <div class="grid g2">{related.map((r) => <a class="card rel" href={u(`/frameworks/${r.id}/`)}><h3>{r.data.title}</h3><p>{r.data.tagline}</p></a>)}</div></div></section>
+  )}
+  <section class="band dark"><div class="wrap btn-row"><a class="btn primary" href={u('/work-with-me/')}>Discuss {d.title}</a><a class="btn ghost" href={u('/frameworks/')}>All frameworks</a></div></section>
+</Base>
+<style>
+  .crumb { font-size: var(--fs-sm); } .crumb a { color: var(--c-mist) !important; }
+  .band.dark .lede { color: var(--c-mist); }
+  .pub { color: var(--c-gold) !important; font-weight: 600; font-size: var(--fs-sm); }
+  .facts-band { padding-block: var(--space-6); border-bottom: var(--border); }
+  .facts { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--space-5); }
+  .facts li { display: grid; gap: 4px; } .facts strong { font-size: var(--fs-2xl); color: var(--accent); line-height: 1; } .facts span { color: var(--ink-soft); font-size: var(--fs-sm); }
+  .two { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+  .side { gap: var(--space-5); }
+  .caps { list-style: none; padding: 0; margin: 0; }
+  .rel { text-decoration: none; color: inherit; } .rel:hover { border-color: var(--accent); }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+</style>

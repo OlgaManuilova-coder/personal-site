@@ -1,0 +1,16 @@
+---
+// Legal pages stay unpublished until the owner approves them (status in src/data/legal.ts).
+import Base from '../../layouts/Base.astro';
+import DraftFlag from '../../components/DraftFlag.astro';
+import { legal } from '../../data/legal';
+import { privacyText } from '../../data/legal-text';
+import { isVisible } from '../../utilities/publish';
+export async function getStaticPaths() {
+  const l = legal.find((x) => x.href === '/privacy/')!;
+  return isVisible(l.status) ? [{ params: { slug: undefined }, props: { status: l.status } }] : [];
+}
+const { status } = Astro.props;
+---
+<Base title="Privacy" description="Privacy information for this website." section="">
+  <section class="band"><div class="wrap prose"><h1>Privacy <DraftFlag status={status} /></h1>{privacyText.map((t) => <p>{t}</p>)}<p class="muted">Last updated: to be set on approval.</p></div></section>
+</Base>

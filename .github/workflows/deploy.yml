@@ -1,0 +1,44 @@
+# Deploys the PUBLIC build to GitHub Pages. Manual only: the owner runs it after approving the release
+# and making the repository public (or enabling Pages on a plan that allows private Pages).
+name: Deploy to GitHub Pages
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type PUBLISH to confirm the release was approved'
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event.inputs.confirm == 'PUBLISH' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      PRIVATE_DENYLIST: ${{ secrets.PRIVATE_DENYLIST }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://olgamanuilova-coder.github.io' }}
+      BASE_PATH: ${{ vars.BASE_PATH != '' && vars.BASE_PATH || '/olga-manuilova' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build && npm run check:content && npm test
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../utilities/url';
+---
+<Base title="Page not found" description="The page you asked for does not exist." noindex>
+  <section class="band"><div class="wrap sec-head"><h1>Page not found</h1><p>The page may have moved. Try the home page or the frameworks.</p>
+    <div class="btn-row"><a class="btn primary" href={u('/')}>Home</a><a class="btn ghost" href={u('/frameworks/')}>Frameworks</a></div></div></section>
+</Base>

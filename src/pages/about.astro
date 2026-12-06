@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Portrait from '../components/Portrait.astro';
+import DraftFlag from '../components/DraftFlag.astro';
+import { site, career, education, story, principle, expertise, achievements } from '../data/site';
+import { visible, isVisible } from '../utilities/publish';
+import { u } from '../utilities/url';
+---
+<Base title="About" description="Career, background and approach of Olga Manuilova, Quality Engineering and AI transformation leader." section="about">
+  <section class="band dark">
+    <div class="wrap intro">
+      <div class="sec-head"><h1>About</h1>
+        <p class="lede">Twenty years in software quality, fourteen of them leading teams. Banking, brokerage, trading and enterprise platforms in Moscow, London, New York and Dubai. Now building frameworks for AI agents that deliver and test software under human control.</p></div>
+      <div class="pt"><Portrait /></div>
+    </div>
+  </section>
+  {isVisible(story.status) && (
+    <section class="band" aria-labelledby="st"><div class="wrap prose"><h2 id="st">My story <DraftFlag status={story.status} /></h2><p>{story.text}</p></div></section>
+  )}
+  <section class="band" aria-labelledby="cr">
+    <div class="wrap">
+      <div class="sec-head"><span class="rule"></span><h2 id="cr">Career</h2></div>
+      <ol class="timeline">
+        {visible(career).map((r) => (
+          <li><p class="period">{r.period}</p><div><h3>{r.role}</h3><p class="org">{r.org} · {r.place}</p><p class="muted">{r.note}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="band alt" aria-labelledby="ach">
+    <div class="wrap">
+      <div class="sec-head"><span class="rule"></span><h2 id="ach">Selected results</h2></div>
+      <ul class="grid g2 res">{visible(achievements).map((a) => <li class="card"><p>{a.text}</p></li>)}</ul>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="ap">
+    <div class="wrap">
+      <div class="sec-head"><span class="rule"></span><h2 id="ap">How I work</h2><p>{principle.text}</p></div>
+      <div class="grid g3">{visible(expertise).map((e) => <article class="card"><h3>{e.title}</h3><p>{e.text}</p></article>)}</div>
+    </div>
+  </section>
+  {isVisible(education.status) && (
+    <section class="band alt" aria-labelledby="ed">
+      <div class="wrap">
+        <div class="sec-head"><span class="rule"></span><h2 id="ed">Education and certification</h2></div>
+        <ul class="list"><li>{education.degree}, {education.school}, {education.year}</li>{education.certifications.map((c) => <li>{c}</li>)}</ul>
+      </div>
+    </section>
+  )}
+  <section class="band dark"><div class="wrap btn-row"><a class="btn primary" href={u('/frameworks/')}>See the frameworks</a><a class="btn ghost" href={site.contact.linkedin} rel="noopener">LinkedIn profile</a><a class="btn ghost" href={u('/work-with-me/')}>Work with me</a></div></section>
+</Base>
+<style>
+  .intro { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--space-7); align-items: center; }
+  .intro .lede { color: var(--c-mist); }
+  .pt { max-width: 300px; justify-self: end; width: 100%; }
+  .res { list-style: none; padding: 0; margin: 0; }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; }
+  .timeline li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-5); padding-block: var(--space-5); border-top: var(--border); }
+  .period { font-weight: var(--fw-semibold); color: var(--accent); font-size: var(--fs-sm); }
+  .org { font-weight: var(--fw-medium); margin: 4px 0; }
+  @media (max-width: 760px) { .intro { grid-template-columns: 1fr; } .pt { justify-self: start; max-width: 200px; } .timeline li { grid-template-columns: 1fr; gap: var(--space-2); } }
+</style>

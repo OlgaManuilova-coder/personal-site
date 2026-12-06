@@ -1,0 +1,53 @@
+---
+// Insights index (slug undefined) and one page per visible item. Nothing is generated when no item is visible.
+import Base from '../../layouts/Base.astro';
+import Video from '../../components/Video.astro';
+import DraftFlag from '../../components/DraftFlag.astro';
+import { visibleEntries } from '../../utilities/sections';
+import { render } from 'astro:content';
+import { u } from '../../utilities/url';
+import { site } from '../../data/site';
+export async function getStaticPaths() {
+  const items = (await visibleEntries('insights')).sort((a, b) => +b.data.publishedDate - +a.data.publishedDate);
+  if (!items.length) return [];
+  return [{ params: { slug: undefined }, props: { items, item: undefined } }, ...items.map((i) => ({ params: { slug: i.id }, props: { items, item: i } }))];
+}
+const { items, item } = Astro.props;
+const Content = item ? (await render(item)).Content : null;
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const jsonLd = item ? { '@context': 'https://schema.org', '@type': 'Article', headline: item.data.title, datePublished: item.data.publishedDate.toISOString().slice(0, 10), author: { '@type': 'Person', name: site.name } } : undefined;
+---
+{item && Content ? (
+  <Base title={item.data.title} description={item.data.summary} section="insights" jsonLd={jsonLd} ogType="article">
+    <section class="band dark"><div class="wrap sec-head">
+      <p class="crumb"><a href={u('/insights/')}>Insights</a> / {item.data.category}</p>
+      <h1>{item.data.title} <DraftFlag status={item.data.status} /></h1>
+      <p class="lede">{item.data.summary}</p>
+      <p class="pub">{item.data.contentType} · <time datetime={item.data.publishedDate.toISOString().slice(0, 10)}>{fmt(item.data.publishedDate)}</time></p>
+    </div></section>
+    <section class="band"><div class="wrap article">
+      <Video id={item.data.video} />
+      <div class="prose"><Content /></div>
+      {item.data.externalUrl && <p><a class="btn primary" href={item.data.externalUrl} rel="noopener">Read the full piece</a></p>}
+      {item.data.relatedFrameworks.map((f) => <p><a href={u(`/frameworks/${f}/`)}>Related framework →</a></p>)}
+    </div></section>
+  </Base>
+) : (
+  <Base title="Insights" description="Articles, videos and posts by Olga Manuilova on Quality Engineering, agentic AI and AI assurance." section="insights">
+    <section class="band dark"><div class="wrap sec-head"><h1>Insights</h1><p class="lede">Articles, videos and posts on Quality Engineering, agentic delivery and AI assurance.</p></div></section>
+    <section class="band"><div class="wrap grid g2">
+      {items.map((i) => (
+        <article class="card"><p><span class="tag">{i.data.category}</span> <DraftFlag status={i.data.status} /></p>
+          <h2 class="h3"><a href={u(`/insights/${i.id}/`)}>{i.data.title}</a></h2><p>{i.data.summary}</p>
+          <p class="muted small">{i.data.contentType} · {fmt(i.data.publishedDate)}</p></article>
+      ))}
+    </div></section>
+  </Base>
+)}
+<style>
+  .band.dark .lede { color: var(--c-mist); } .crumb { font-size: var(--fs-sm); } .crumb a { color: var(--c-mist) !important; }
+  .pub { color: var(--c-gold) !important; font-weight: 600; font-size: var(--fs-sm); }
+  .article { display: grid; gap: var(--space-6); max-width: 860px; }
+  .h3 { font-size: var(--fs-lg); } .h3 a { color: var(--ink); text-decoration: none; } .h3 a:hover { color: var(--accent); }
+  .small { font-size: var(--fs-sm); }
+</style>

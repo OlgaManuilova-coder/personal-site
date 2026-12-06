@@ -1,0 +1,36 @@
+---
+// How the three frameworks fit together, drawn in HTML so text stays readable at every width.
+import { u } from '../utilities/url';
+---
+<figure class="map" aria-labelledby="map-cap">
+  <a class="layer top" href={u('/frameworks/assured-autonomy/')}>
+    <strong>Assured Autonomy</strong>
+    <span>Assurance layer: re-checks evidence, scores controls, recommends a decision a person takes.</span>
+  </a>
+  <div class="flow" aria-hidden="true"><span>evidence package</span><span>evidence package</span></div>
+  <div class="layer core">
+    <strong>Agentic Core</strong>
+    <span>One specification of controls, implemented inside both delivery frameworks.</span>
+  </div>
+  <div class="pair">
+    <a class="layer" href={u('/frameworks/agentic-sdlc/')}><strong>Agentic SDLC</strong><span>Agents deliver software through seven gated stages.</span></a>
+    <a class="layer" href={u('/frameworks/agentic-qa/')}><strong>Agentic QA</strong><span>Agents test like a QE team, against business rules.</span></a>
+  </div>
+  <figcaption id="map-cap" class="muted">Agentic SDLC and Agentic QA do the work under control; both emit the same evidence package; Assured Autonomy assesses it.</figcaption>
+</figure>
+<style>
+  .map { margin: 0; display: grid; gap: 10px; }
+  .layer { display: grid; gap: 4px; padding: 18px 20px; border-radius: var(--radius); border: var(--border); background: var(--bg); color: var(--ink); text-decoration: none; }
+  a.layer:hover { border-color: var(--accent); }
+  .layer strong { font-size: var(--fs-lg); }
+  .layer span { color: var(--ink-soft); font-size: var(--fs-sm); }
+  .top { background: var(--c-navy); border-color: var(--c-navy); }
+  .top strong { color: #fff; } .top span { color: var(--c-mist); }
+  .core { background: var(--c-pale); border-color: var(--c-pale); }
+  .core strong { color: var(--c-navy); } .core span { color: var(--c-body); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .flow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; font-size: var(--fs-xs); color: var(--ink-soft); }
+  .flow span::before { content: '↑ '; color: var(--c-gold); font-weight: 700; }
+  figcaption { font-size: var(--fs-sm); margin-top: 6px; }
+  @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } .flow { grid-template-columns: 1fr; } .flow span + span { display: none; } }
+</style>

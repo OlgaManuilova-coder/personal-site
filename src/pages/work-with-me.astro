@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { u } from '../utilities/url';
+const ways = [
+  { t: 'Executive leadership roles', d: 'Head, Director or VP of Quality Engineering in banking, FinTech and regulated technology.' },
+  { t: 'Quality Engineering transformation', d: 'Operating model, automation-first strategy, quality gates, metrics and release governance.' },
+  { t: 'Agentic QA and AI-native SDLC adoption', d: 'Introducing AI agents into testing and delivery, with enforced gates and human decision points.' },
+  { t: 'AI assurance assessment', d: 'An evidence-based review of an AI or agentic system with Assured Autonomy, ending in a recommendation your people decide on.' },
+  { t: 'Framework demos', d: 'A live walk-through of the Enterprise editions of Agentic QA and Agentic SDLC.' },
+  { t: 'Speaking and workshops', d: 'Talks and sessions for engineering leaders on agentic quality and assurance.' },
+];
+---
+<Base title="Work With Me" description="Executive roles, advisory work, framework demos and AI assurance assessments with Olga Manuilova." section="work">
+  <section class="band dark"><div class="wrap sec-head"><h1>Work with me</h1><p class="lede">I work with organisations that need quality and trust to keep pace with AI-accelerated delivery.</p></div></section>
+  <section class="band"><div class="wrap grid g3">{ways.map((w) => <article class="card"><h2 class="h3">{w.t}</h2><p>{w.d}</p></article>)}</div></section>
+  <section class="band alt"><div class="wrap two">
+    <div class="sec-head"><span class="rule"></span><h2>How to get in touch</h2>
+      <p>The quickest way is a message on LinkedIn. Tell me about your organisation, the problem and the timing; I reply personally.</p></div>
+    <div class="btn-row"><a class="btn primary" href={site.contact.linkedin} rel="noopener">Message me on LinkedIn</a><a class="btn ghost dark-ghost" href={site.contact.github} rel="noopener">See my work on GitHub</a></div>
+  </div></section>
+  <section class="band"><div class="wrap prose"><h2>Before we talk</h2><ul class="list">
+    <li>The private editions are shown in a demo, not shared as files.</li>
+    <li>Assessments are advisory: they are not a certification or a statement of regulatory compliance.</li>
+    <li>Read about the <a href={u('/frameworks/')}>frameworks</a> first if you want to come with specific questions.</li></ul></div></section>
+</Base>
+<style>.band.dark .lede { color: var(--c-mist); } .h3 { font-size: var(--fs-lg); } .two { display: grid; gap: var(--space-5); } .dark-ghost { color: var(--accent); }</style>
