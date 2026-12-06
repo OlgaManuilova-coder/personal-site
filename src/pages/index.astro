@@ -6,7 +6,9 @@ import Hero from '../components/Hero.astro';
 import Metrics from '../components/Metrics.astro';
 import Achievements from '../components/Achievements.astro';
 import Evolution from '../components/Evolution.astro';
-import FrameworkMap from '../components/FrameworkMap.astro';
+import Video from '../components/Video.astro';
+import { mediaById } from '../data/media';
+import { existsSync } from 'node:fs';
 import DraftFlag from '../components/DraftFlag.astro';
 import { site } from '../data/site';
 import { isVisible } from '../utilities/publish';
@@ -30,6 +32,9 @@ const frameworks = (await visibleEntries('frameworks')).sort((a, b) => a.data.or
 const insights = (await visibleEntries('insights')).filter((i) => i.data.featured).sort((a, b) => +b.data.publishedDate - +a.data.publishedDate);
 const resources = (await visibleEntries('resources')).filter((r) => r.data.featured);
 const academy = await visibleEntries('academy');
+const vis = (id?: string) => { const m = mediaById(id); return m && isVisible(m.status) && existsSync(`media/${m.file}`) ? m : undefined; };
+const teaser = vis('aa-teaser');
+const thumb = (id?: string) => { const m = vis(id); return m?.poster ? u(`/media/${m.poster}`) : undefined; };
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const jsonLd = live ? {
   '@context': 'https://schema.org', '@type': 'Person', name: site.name, description: site.description,
@@ -48,18 +53,31 @@ const jsonLd = live ? {
 <Base title="Home" description={site.description} section="home" jsonLd={jsonLd}>
   <Hero hero={hero} />
 
+  {areas && (
+    <section class="band" aria-labelledby="areas">
+      <div class="wrap">
+        <div class="row-head"><h2 id="areas">{areas.e.data.title} <DraftFlag status={areas.e.data.status} /></h2></div>
+        <div class="areas"><ol>{areas.e.data.items.map((p) => (
+          <li><a href={p.href ? u(p.href) : undefined}><span class="t">{p.title}</span><span class="x">{p.text}</span></a></li>
+        ))}</ol></div>
+      </div>
+    </section>
+  )}
+
+  {teaser && (
+    <section class="band dark" aria-labelledby="watch">
+      <div class="wrap watch">
+        <div><h2 id="watch">{teaser.title}</h2>
+          {on.has('frameworks') && <p class="more"><a href={u('/frameworks/assured-autonomy/')}>Assured Autonomy →</a></p>}</div>
+        <Video id="aa-teaser" />
+      </div>
+    </section>
+  )}
+
   <section class="band" aria-labelledby="track">
     <div class="wrap">
       <div class="row-head"><h2 id="track">Track record</h2></div>
       <Metrics />
-      {areas && (
-        <div class="areas">
-          <h3 class="sub">{areas.e.data.title} <DraftFlag status={areas.e.data.status} /></h3>
-          <ol>{areas.e.data.items.map((p) => (
-            <li><a href={p.href ? u(p.href) : undefined}><span class="t">{p.title}</span><span class="x">{p.text}</span></a></li>
-          ))}</ol>
-        </div>
-      )}
     </div>
   </section>
 
@@ -97,12 +115,10 @@ const jsonLd = live ? {
       <div class="wrap">
         <div class="row-head"><h2 id="fw">{ip?.e.data.title ?? 'Frameworks'} {ip && <DraftFlag status={ip.e.data.status} />}</h2><a href={u('/frameworks/')}>All frameworks →</a></div>
         {ip && <div class="md lead-in"><ip.Body /></div>}
-        <div class="fw">
-          {frameworks.length === 3 && <FrameworkMap />}
-          <ol class="fw-list">{frameworks.map((f) => (
-            <li><h3><a href={u(`/frameworks/${f.id}/`)}>{f.data.title}</a> <DraftFlag status={f.data.status} /></h3><p>{f.data.tagline}</p><p class="m">{f.data.maturity}</p></li>
-          ))}</ol>
-        </div>
+        <ol class="fw-cards">{frameworks.map((f) => (
+          <li class="card"><h3><a href={u(`/frameworks/${f.id}/`)}>{f.data.title}</a> <DraftFlag status={f.data.status} /></h3><p>{f.data.tagline}</p><p class="m">{f.data.maturity}</p>
+            <a class="go" href={u(`/frameworks/${f.id}/`)} aria-label={`Explore ${f.data.title}`}>Explore {f.data.title} →</a></li>
+        ))}</ol>
       </div>
     </section>
   )}
@@ -111,9 +127,10 @@ const jsonLd = live ? {
     <section class="band" aria-labelledby="pub">
       <div class="wrap">
         <div class="row-head"><h2 id="pub">Publications and research</h2>{on.has('insights') && <a href={u('/insights/')}>All publications →</a>}</div>
-        <ol class="pubs">{insights.map((i) => (
-          <li><p class="kicker">{i.data.contentType} · {fmt(i.data.publishedDate)}</p><h3><a href={u(`/insights/${i.id}/`)}>{i.data.title}</a> <DraftFlag status={i.data.status} /></h3><p>{i.data.summary}</p></li>
-        ))}</ol>
+        <ol class="pubs">{insights.map((i) => { const th = thumb(i.data.video); return (
+          <li class="card">{th && <img class="th" src={th} alt="" width="640" height="360" loading="lazy" />}<p class="kicker">{i.data.contentType} · {fmt(i.data.publishedDate)}</p><h3><a href={u(`/insights/${i.id}/`)}>{i.data.title}</a> <DraftFlag status={i.data.status} /></h3><p>{i.data.summary}</p>
+            <a class="go" href={u(`/insights/${i.id}/`)}>Read more<span class="sr-only">: {i.data.title}</span> →</a></li>
+        ); })}</ol>
       </div>
     </section>
   )}
@@ -161,7 +178,14 @@ const jsonLd = live ? {
   .f-meta h3 { font-size: var(--fs-xl); font-weight: 700; }
   .f-meta h3 a { color: var(--ink); text-decoration: none; }
   .f-meta p { color: var(--ink-soft); }
-  .fw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+  .watch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+  .watch h2 { margin-bottom: var(--space-3); }
+  .fw-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .fw-cards li { gap: var(--space-3); }
+  .fw-cards .m { font-size: var(--fs-sm); color: var(--c-mute); flex: 1; }
+  .fw-cards h3 a, .pubs h3 a { text-decoration: none; }
+  .go { font-weight: 600; font-size: var(--fs-sm); text-decoration: none; color: var(--c-blue); min-height: 44px; display: inline-flex; align-items: center; }
+  .th { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: var(--space-2); }
   .fw-list, .pubs, .res { list-style: none; margin: 0; padding: 0; }
   .fw-list li { padding: var(--space-5) 0; border-top: var(--border); display: grid; gap: var(--space-2); }
   .fw-list li:first-child { border-top: 0; padding-top: 0; }
@@ -169,13 +193,14 @@ const jsonLd = live ? {
   .fw-list h3 a, .pubs h3 a, .res h3 a { color: var(--ink); text-decoration: none; }
   .fw-list h3 a:hover, .pubs h3 a:hover, .res h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .fw-list p { color: var(--ink-soft); } .fw-list .m { font-size: var(--fs-sm); color: var(--c-mute); }
-  .pubs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-6); }
+  .pubs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-5); }
+  .pubs li.card { border-top: var(--border); padding: var(--space-5); }
   .pubs li, .res li { display: grid; gap: var(--space-2); padding: var(--space-5) 0; border-top: var(--border); align-content: start; }
   .pubs p:last-child, .res p:last-child { color: var(--ink-soft); }
   .res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-6); }
   .engage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
   .engage .btn-row { margin-top: var(--space-5); }
   @media (max-width: 1000px) { .areas ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } .res { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 900px) { .feature, .fw, .engage { grid-template-columns: 1fr; } .f-meta { position: static; } }
+  @media (max-width: 900px) { .feature, .fw-cards, .watch, .engage { grid-template-columns: 1fr; } .f-meta { position: static; } }
   @media (max-width: 640px) { .areas ol, .pubs, .res { grid-template-columns: 1fr; } }
 </style>
