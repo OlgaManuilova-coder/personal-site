@@ -1,6 +1,6 @@
 ---
 title: Agentic QA, Learn edition
-status: APPROVED
+status: VERIFIED
 summary: The open reference implementation of Agentic QA, with a recorded live run, test suites and the agent definitions.
 category: Open-source edition
 targetAudience: [QA leads and engineers, Quality Engineering architects]

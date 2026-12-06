@@ -7,7 +7,7 @@ const preview = process.argv.includes('--preview');
 const src = readFileSync('src/data/media.ts', 'utf8');
 const items = [...src.matchAll(/\{\s*id:\s*'([^']+)',\s*file:\s*'([^']+)'(?:,\s*poster:\s*'([^']+)')?[^}]*status:\s*'([A-Z]+)'/g)]
   .map(([, id, file, poster, status]) => ({ id, file, poster, status }));
-const visible = (s) => s === 'APPROVED' || s === 'PUBLISHED' || (preview && (s === 'DRAFT' || s === 'REVIEW'));
+const visible = (s) => s === 'APPROVED' || s === 'PUBLISHED' || (preview && s !== 'ARCHIVED');
 let n = 0;
 for (const m of items) {
   if (!visible(m.status)) continue;

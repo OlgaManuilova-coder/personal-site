@@ -3,8 +3,10 @@
 Personal professional platform of Olga Manuilova (Astro static site, GitHub Pages). Read `README.md` and `docs/` first.
 
 ## Rules
-- Never invent facts. Every profile fact has a source; provisional copy stays `REVIEW` until the owner approves it.
-- Public build shows only `APPROVED` and `PUBLISHED`. Never change a status to `APPROVED` without the owner's words in chat.
+- Never invent facts, companies, roles, dates or stories. Every entry has `source` and `gaps`; content lives in `src/content/`, not in components.
+- Statuses: DRAFT, VERIFIED (matches a source), REVIEWED (owner read it), APPROVED (owner approved it for the website), PUBLISHED, ARCHIVED.
+  A CV or LinkedIn source is VERIFIED, never APPROVED. Never set APPROVED without the owner's explicit words in chat.
+- Public build shows only APPROVED and PUBLISHED; while `identityStatus` is not approved it is a holding page without the name.
 - Never publish proprietary detail of the private editions (Agentic QA Enterprise, Agentic SDLC Enterprise, Assured
   Autonomy method and toolkit), private repository names or links, e-mail addresses, phone numbers or client names.
 - Never claim certification or regulatory compliance; UAE mappings are "desk mapping".
@@ -12,5 +14,5 @@ Personal professional platform of Olga Manuilova (Astro static site, GitHub Page
   the owner and blocks the first public release.
 - Never push to main, never merge, never run the deploy workflow, never make the repository public, never buy a domain
   or change DNS. Changes go as pull requests; the owner merges.
-- Tests are never weakened. Run `npm run verify` after the last edit and before pushing.
+- Tests are never weakened. Run `npm run verify` after the last edit and before pushing; it regenerates `docs/CONTENT_INVENTORY.md`.
 - New pages use `u()` for every internal link, so the base path and a future custom domain keep working.

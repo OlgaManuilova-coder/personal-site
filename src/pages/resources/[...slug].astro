@@ -5,9 +5,11 @@ import DraftFlag from '../../components/DraftFlag.astro';
 import { visibleEntries } from '../../utilities/sections';
 import { render } from 'astro:content';
 import { u } from '../../utilities/url';
+import { enabledSections } from '../../utilities/sections';
+import Gaps from '../../components/Gaps.astro';
 export async function getStaticPaths() {
-  const items = await visibleEntries('resources');
-  return items.length ? [{ params: { slug: undefined }, props: { items } }] : [];
+  if (!(await enabledSections()).has('resources')) return [];
+  return [{ params: { slug: undefined }, props: { items: await visibleEntries('resources') } }];
 }
 const { items } = Astro.props;
 const rendered = await Promise.all(items.map(async (r) => ({ r, Content: (await render(r)).Content })));
@@ -24,6 +26,7 @@ const rendered = await Promise.all(items.map(async (r) => ({ r, Content: (await 
         <dl><dt>For</dt><dd>{r.data.targetAudience.join(', ')}</dd><dt>Format</dt><dd>{r.data.format}{r.data.difficulty ? ` · ${r.data.difficulty}` : ''}</dd></dl>
         {r.data.externalUrl && <a class="btn primary" href={r.data.externalUrl} rel="noopener">Open on GitHub</a>}
         {r.data.relatedFrameworks.map((f) => <a href={u(`/frameworks/${f}/`)}>About the framework →</a>)}
+        <Gaps gaps={r.data.gaps} />
       </article>
     ))}
   </div></section>

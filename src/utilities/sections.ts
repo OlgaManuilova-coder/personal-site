@@ -1,16 +1,25 @@
-// Which sections appear in navigation: a section with no visible content is hidden, not shown empty.
-import { getCollection } from 'astro:content';
-import { visible } from './publish';
+// Which sections exist in this build: a section with no visible content is not built and not linked.
+import { getCollection, type CollectionKey } from 'astro:content';
+import { visible, isVisible } from './publish';
+import { site } from '../data/site';
 
-export async function visibleEntries<C extends 'frameworks' | 'resources' | 'academy' | 'insights'>(c: C) {
+export async function visibleEntries<C extends CollectionKey>(c: C) {
   const all = await getCollection(c);
-  return visible(all.map((e) => ({ ...e, status: e.data.status }))).map(({ status: _s, ...e }) => e) as typeof all;
+  return visible(all.map((e: any) => ({ ...e, status: e.data.status }))).map(({ status: _s, ...e }: any) => e) as typeof all;
 }
 
+const has = async (c: CollectionKey, filter: (e: any) => boolean = () => true) => (await visibleEntries(c)).filter(filter).length > 0;
+
 export async function enabledSections(): Promise<Set<string>> {
-  const on = new Set(['home', 'about', 'frameworks', 'work']);
-  for (const c of ['resources', 'academy', 'insights'] as const) {
-    if ((await visibleEntries(c)).length > 0) on.add(c);
-  }
+  const on = new Set<string>();
+  if (!isVisible(site.identityStatus)) return on; // holding mode: nothing personal is linked
+  if (await has('hero')) on.add('home');
+  if (await has('profile', (e) => e.data.page === 'profile')) on.add('profile');
+  if (await has('career')) on.add('career');
+  if (await has('journey')) on.add('journey');
+  if (await has('banking')) on.add('banking');
+  if (await has('frameworks')) on.add('frameworks');
+  for (const c of ['insights', 'resources', 'academy', 'books'] as const) if (await has(c)) on.add(c);
+  if (await has('profile', (e) => e.data.page === 'work')) on.add('work');
   return on;
 }

@@ -1,22 +1,29 @@
-// Publication lifecycle. Public builds show only APPROVED and PUBLISHED content.
-// A preview build (PREVIEW=1, never deployed) also shows DRAFT and REVIEW, marked as such.
-export const STATUSES = ['DRAFT', 'REVIEW', 'APPROVED', 'PUBLISHED', 'ARCHIVED'] as const;
+// Publication lifecycle (v2 approval semantics, docs/CONTENT_MODEL.md):
+//   DRAFT     editorial draft: written for the site, not yet checked against a source or the owner
+//   VERIFIED  source verified: matches an owner document (CV v4, LinkedIn, a public repository), not yet reviewed for the website
+//   REVIEWED  owner reviewed: the owner has read it, publication not yet approved
+//   APPROVED  explicitly approved by the owner for website publication
+//   PUBLISHED approved and live
+//   ARCHIVED  never shown
+// The public build shows only APPROVED and PUBLISHED. A preview build (PREVIEW=1, never deployed) shows the rest, labelled.
+export const STATUSES = ['DRAFT', 'VERIFIED', 'REVIEWED', 'APPROVED', 'PUBLISHED', 'ARCHIVED'] as const;
 export type Status = (typeof STATUSES)[number];
 export const PREVIEW: boolean = typeof __PREVIEW__ !== 'undefined' && __PREVIEW__;
 
+export const isPublishable = (s: Status) => s === 'APPROVED' || s === 'PUBLISHED';
 export function isVisible(status: Status): boolean {
   if (status === 'ARCHIVED') return false;
-  if (status === 'APPROVED' || status === 'PUBLISHED') return true;
-  return PREVIEW;
+  return isPublishable(status) || PREVIEW;
 }
-
 export function visible<T extends { status: Status }>(items: T[]): T[] {
   return items.filter((i) => isVisible(i.status));
 }
-
-/** First visible variant: lets provisional copy show in preview while public builds fall back to approved text. */
+/** First visible variant. */
 export function pick<T extends { status: Status }>(variants: T[]): T | undefined {
   return variants.find((v) => isVisible(v.status));
 }
-
-export const isDraft = (s: Status) => s !== 'APPROVED' && s !== 'PUBLISHED';
+export const isDraft = (s: Status) => !isPublishable(s);
+export const statusLabel: Record<Status, string> = {
+  DRAFT: 'Editorial draft', VERIFIED: 'Source verified', REVIEWED: 'Owner reviewed',
+  APPROVED: 'Approved', PUBLISHED: 'Published', ARCHIVED: 'Archived',
+};

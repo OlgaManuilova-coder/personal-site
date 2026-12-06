@@ -1,59 +1,52 @@
-# Release report: Phase 1
+# Release report: v2.0 (executive repositioning)
 
-**Date:** 6 Dec 2026 · **Branch:** `phase-1` · **Status:** ready for owner review. **Not published.**
+**Date:** 6 Dec 2026 · **Branch:** `phase-2` (on top of `phase-1`) · **Status:** for owner review. **Not published.**
+
+## Outcome
+- Executive positioning, four pillars, Career & Impact (9 organizations), AI-Native Banking, richer framework pages,
+  My Journey and Books templates, grouped navigation, identity component, v2 approval semantics, content inventory.
+- **Nothing is approved for the website.** Everything from CV v4 / LinkedIn / public repositories is `VERIFIED`; written
+  copy is `DRAFT`. The public build is therefore a neutral holding page without the name (D-015). The full site is the
+  preview build (28 pages).
 
 ## Quality gates
-| Gate | Check | Result |
-|---|---|---|
-| 1 Build | `astro check` + `astro build` | 0 errors; 9 public pages, 15 preview pages |
-| 2 Content safety | `check-dist` public and preview | No e-mail, phone, private names, drafts or unapproved media in the public build |
-| 3 Links | `check-dist` + crawl test | All internal links resolve |
-| 4 Functional | Routes, journeys A–G, publication rules | Pass (desktop and mobile projects) |
-| 5 Responsive | 320–1920 px, mobile menu, tap targets | No horizontal overflow |
-| 6 Accessibility | axe, WCAG 2.2 AA rules, light and dark | 0 violations |
-| 7 Independent verification | Fresh reviewer agent, no build context | See below |
-
-Playwright (after fixes): 88 passed, 10 skipped by design (overflow widths and keyboard journey run on desktop only, preview test
-runs against the preview build: 2 passed there).
-
-## Lighthouse 12 (local, desktop default, public build)
-| Page | Performance | Accessibility | Best practices | SEO |
-|---|---|---|---|---|
-| Home | 100 | 100 | 100 | 100 |
-| About | 100 | 100 | 100 | 100 |
-| Assured Autonomy | 100 | 100 | 100 | 100 |
-Home: LCP 1.2 s, CLS 0, TBT 0 ms. Local measurement; repeat on the live address after deploy.
-
-## What the public build contains
-Home, About, Frameworks and the three framework pages, Resources (two open Learn editions), Work With Me, 404.
-Hidden until approved: Academy, Insights, Privacy, Terms, both videos, the Assured Autonomy PDF, provisional hero copy.
+| Gate | Result |
+|---|---|
+| Type and schema check (`astro check`) | 0 errors |
+| Public build integrity (`check-dist`) | 2 pages; no name, no unapproved text, no media, no private terms |
+| Preview build checks | 28 pages, 43 files; no e-mail, private terms or broken links |
+| Playwright | 167 passed, 10 skipped by design (mobile duplicates of desktop-only checks) |
+| Accessibility (axe, WCAG 2.2 AA) | 0 violations on 27 templates; dark mode on key pages |
+| Responsive | No overflow at 320–1920 px on 27 templates |
+| Visual | 18 baselines (9 pages × desktop, mobile) |
+| Content inventory | 77 entries, 50 open gaps → `CONTENT_INVENTORY.md` |
+| Guard scenario | Identity + Freedom case approved → only those publish; an injected unapproved sentence is caught |
 
 ## Independent verification
-A fresh agent with no build context re-ran every check (88 passed, 0 failed; preview 2 passed), mutation-tested the
-leakage guards (they fail closed), compared facts with CV v4, the public Learn repositories and the owner's public deck,
-and reviewed the deploy workflow. Verdict: **SHIP WITH FIXES**.
+A fresh agent without build context re-ran the checks, fact-checked every content file against CV v4 and tested the
+publication guard. Verdict: **SHIP WITH FIXES**. No invented employers, titles, dates or certifications; every number
+attached to the right employer.
 
 | ID | Finding | Action |
 |---|---|---|
-| F1 | APPROVED items not confirmed by the owner in chat | Approval basis documented (owner's own published materials); backlog item 0 asks for one confirmation before release |
-| F2 | Name "Assured Autonomy" differs from the spec | Open, owner decision D-002; blocks public release |
-| F3 | Private names stored in the deny-list in git | Fixed: deny-list moved to a git-ignored file and the `PRIVATE_DENYLIST` secret (D-013); single commit, no history |
-| F4 | Visual tests skipped in CI | Documented as a known gap |
-| F5 | 404 had a canonical and no noindex | Fixed |
-| F6 | robots.txt without Sitemap | Fixed; subpath limitation documented |
-| F7 | "Built QA functions from scratch twice" not supported by CV v4 | Fixed: OCRV only; "75" removed from body text |
-| F8 | About lacked results; footer gap | Fixed |
-| F9 | "AI-" / "native" line break | Fixed with a non-breaking hyphen |
-| F10 | JS/CSS/maps not scanned | Fixed: all text files scanned |
-| F11 | No privacy note while Pages logs IPs | Open, owner approval (backlog item 9) |
+| F1 | Factual page text hard-coded in components, outside approval | Fixed: moved to content entries (`career-intro`, `home-banking`, `home-cta`, `home-ip`); the framework map shows only when all three frameworks are visible |
+| F2 | Integrity check compared only a few fields | Fixed: every string and body sentence of unapproved entries is checked against visible text |
+| F3 | Freedom scope inflated to "the group" | Fixed: Freedom Broker Global Markets |
+| F4 | Two CV bullets merged (45–60% vs 20 min → seconds) | Fixed: two initiatives |
+| F5 | Virto items not in the CV | Removed; added as owner gaps |
+| F6 | Editorial overstatements (DB "years", IFC "stopped shipping", "first management role", "three countries", Arkadium "first month") | Fixed to CV wording |
+| F7 | Empty "Outcomes" heading | Fixed |
+| F8 | Employer wording in hero (Freedom Holding / Deutsche Bank) | Open, owner decision (backlog A2, B1, B4); meta description made neutral |
+| F9 | Media partner and client names | Arkadium partners removed; Virto client adoption moved to a gap |
+| F10 | Inventory lacked "proposed content structure" | Fixed |
+| F11 | Leadership principle needs owner confirmation | Gap added |
 
-After the fixes: `npm run verify` green (88 passed), preview tests 2 passed, deny-list mutation caught.
-
-## Known limits
-- No photograph; monogram placeholder.
+## Known limitations
+- No portrait; monogram placeholder. No personal story, book details or publications yet.
+- Undated 2005–2016 roles are shown as "dates to be confirmed"; their order is not asserted.
 - Visual baselines recorded on Linux Chrome; CI compares them only with `VISUAL=1`.
-- No manual screen-reader pass yet.
-- Repository not yet created on GitHub (this session cannot create repositories); code is ready to push.
+- No manual screen-reader pass yet. Lighthouse not re-run for v2 (public build is a holding page).
+- GitHub repository still to be created by the owner; code is committed locally on `phase-1` and `phase-2`.
 
-## Owner decisions needed before publishing
-See `CONTENT_BACKLOG.md` (16 items) and `DEPLOYMENT.md` (release steps).
+## Owner decisions
+See `CONTENT_BACKLOG.md` (A1–A5 before any release, B1–B12 facts, C1–C11 content).

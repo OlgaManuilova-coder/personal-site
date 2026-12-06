@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import DraftFlag from '../../components/DraftFlag.astro';
+import Gaps from '../../components/Gaps.astro';
+import { single } from '../../utilities/gate';
+import { visibleEntries, enabledSections } from '../../utilities/sections';
+import { render } from 'astro:content';
+import { site } from '../../data/site';
+import { u } from '../../utilities/url';
+import { isVisible } from '../../utilities/publish';
+export const getStaticPaths = () => single('work');
+const on = await enabledSections();
+const s = (await visibleEntries('profile')).filter((p) => p.data.page === 'work').sort((a, b) => a.data.order - b.data.order);
+const main = s[0];
+const Body = main ? (await render(main)).Content : null;
+const contact = isVisible(site.contact.contactStatus);
+---
+<Base title="Work With Me" description={`Executive roles, transformation programmes, AI assurance assessments and framework demonstrations with ${site.name}.`} section="work">
+  <section class="band dark"><div class="wrap sec-head"><p class="kicker">Work With Me</p><h1>Work with me</h1><p class="lede">For organisations that need engineering quality and trust to keep pace with AI-accelerated delivery.</p></div></section>
+  {main && (
+    <section class="band"><div class="wrap">
+      <div class="sec-head"><span class="rule"></span><h2>{main.data.title} <DraftFlag status={main.data.status} /></h2></div>
+      <ol class="ways">{main.data.items.map((w, i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{w.title}</h3><p>{w.text}</p></li>)}</ol>
+      {Body && <div class="md prose note"><Body /></div>}
+      <Gaps gaps={main.data.gaps} />
+    </div></section>
+  )}
+  <section class="band alt"><div class="wrap split">
+    <div class="sec-head"><span class="rule"></span><h2>How to get in touch</h2></div>
+    <div>{contact ? <><p>The quickest way is a message on LinkedIn: tell me about your organisation, the problem and the timing.</p>
+      <div class="btn-row more"><a class="btn primary" href={site.contact.linkedin} rel="noopener">Message me on LinkedIn</a><a class="btn ghost dg" href={site.contact.github} rel="noopener">See my work on GitHub</a></div></>
+      : <p>Contact details will appear here once approved.</p>}
+      {on.has('frameworks') && <p class="more">Read about the <a href={u('/frameworks/')}>frameworks</a> first if you want to come with specific questions.</p>}</div>
+  </div></section>
+</Base>
+<style>
+  .band.dark .lede { color: var(--c-mist); }
+  .ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-6) var(--space-5); }
+  .ways li { display: grid; gap: var(--space-2); align-content: start; border-top: var(--border); padding-top: var(--space-4); }
+  .ways .n { color: var(--c-gold-ink); font-weight: 700; font-size: var(--fs-sm); }
+  .ways p { color: var(--ink-soft); }
+  .note { margin-top: var(--space-6); font-size: var(--fs-sm); color: var(--ink-soft); }
+  .more { margin-top: var(--space-4); }
+  .dg { color: var(--accent); }
+</style>

@@ -1,0 +1,18 @@
+# Home hero. Owner-proposed provisional copy (v2 brief §2). Stays DRAFT until the owner approves it for the website.
+- id: executive
+  status: DRAFT
+  identity: VP-Level Technology Executive
+  focus: Quality Engineering, AI Transformation & AI-Native Banking
+  credentials: Former VP of QA Engineering at Freedom Holding Corp. (Nasdaq). Former Deutsche Bank. Author of Agentic QA, Agentic SDLC and Assured Autonomy.
+  statement: I build and transform engineering quality organizations for banking, financial technology and AI-native enterprises, connecting engineering strategy, governed autonomy and business risk.
+  supporting: Banking & FinTech · AI-Native Engineering · Agentic Transformation · AI Assurance
+  source: Owner brief v2.0 §1–2 (provisional copy). Freedom and Deutsche Bank facts per CV v4.
+  gaps:
+    - need: Exact wording of the Freedom employer line
+      evidence: 'CV v4: VP of QA Engineering, Freedom Broker Global Markets LTD, a UAE subsidiary of Freedom Holding Corp. (Nasdaq)'
+      missing: Whether "at Freedom Holding Corp." or "at Freedom Broker Global Markets (Freedom Holding Corp.)" is the accurate public attribution
+      owner: Choose the wording
+    - need: '"Former Deutsche Bank" attribution'
+      evidence: 'CV v4: Senior Software QA Engineer at Deutsche Bank (London), Global FX. LinkedIn About mentions "via Luxoft".'
+      missing: Employment form (direct or through a consultancy) and dates
+      owner: Confirm the form of engagement and dates

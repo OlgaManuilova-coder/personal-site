@@ -7,9 +7,12 @@ import { visibleEntries } from '../../utilities/sections';
 import { render } from 'astro:content';
 import { u } from '../../utilities/url';
 import { site } from '../../data/site';
+import { enabledSections } from '../../utilities/sections';
+import Identity from '../../components/Identity.astro';
+import Gaps from '../../components/Gaps.astro';
 export async function getStaticPaths() {
+  if (!(await enabledSections()).has('insights')) return [];
   const items = (await visibleEntries('insights')).sort((a, b) => +b.data.publishedDate - +a.data.publishedDate);
-  if (!items.length) return [];
   return [{ params: { slug: undefined }, props: { items, item: undefined } }, ...items.map((i) => ({ params: { slug: i.id }, props: { items, item: i } }))];
 }
 const { items, item } = Astro.props;
@@ -26,10 +29,12 @@ const jsonLd = item ? { '@context': 'https://schema.org', '@type': 'Article', he
       <p class="pub">{item.data.contentType} · <time datetime={item.data.publishedDate.toISOString().slice(0, 10)}>{fmt(item.data.publishedDate)}</time></p>
     </div></section>
     <section class="band"><div class="wrap article">
+      <Identity variant="byline" />
       <Video id={item.data.video} />
       <div class="prose"><Content /></div>
       {item.data.externalUrl && <p><a class="btn primary" href={item.data.externalUrl} rel="noopener">Read the full piece</a></p>}
       {item.data.relatedFrameworks.map((f) => <p><a href={u(`/frameworks/${f}/`)}>Related framework →</a></p>)}
+      <Gaps gaps={item.data.gaps} />
     </div></section>
   </Base>
 ) : (

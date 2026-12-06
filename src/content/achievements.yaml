@@ -1,0 +1,131 @@
+# Leadership achievements. Each names its career entry and the exact scope of any number.
+# VERIFIED = matches CV v4. None is approved for the website yet.
+- id: fbgm-scale
+  career: freedom
+  theme: scale
+  featured: true
+  text: Scaled the QA organization from 35 to 75 engineers across manual, automation and performance testing, on 62 concurrent projects.
+  scope: Freedom Broker Global Markets, Jun 2022 – Mar 2026
+  status: VERIFIED
+  source: CV v4, Freedom
+- id: fbgm-automation-first
+  career: freedom
+  theme: efficiency
+  featured: true
+  text: Rolled out an automation-first strategy with automated CI/CD quality gates within four months, reducing testing time and budget by 50%.
+  scope: Freedom Broker Global Markets; testing time and testing budget
+  status: VERIFIED
+  source: CV v4, Freedom
+- id: fbgm-rearchitecture
+  career: freedom
+  theme: efficiency
+  featured: true
+  text: Cut automation development and maintenance effort by 80% by re-architecting test automation across APIs and microservices.
+  scope: Freedom Broker Global Markets; automation development and maintenance effort
+  status: VERIFIED
+  source: CV v4, Freedom
+- id: fbgm-grading
+  career: freedom
+  theme: people
+  text: Introduced a grading framework that promoted 15 engineers to middle, senior and lead roles.
+  scope: Freedom Broker Global Markets QA organization
+  status: VERIFIED
+  source: CV v4, Freedom
+- id: fbgm-performance
+  career: freedom
+  theme: performance
+  text: Improved system performance under peak load by 30% by establishing performance, load and resilience testing for core banking and trading systems.
+  scope: Freedom Broker Global Markets; core banking and trading systems under peak load
+  status: VERIFIED
+  source: CV v4, Freedom
+- id: fbgm-ai-cost
+  career: freedom
+  theme: ai
+  text: Introduced AI-driven QA across the testing lifecycle, reducing testing costs by a further 30%.
+  scope: Freedom Broker Global Markets; testing costs, after the automation-first programme
+  status: VERIFIED
+  source: CV v4, Freedom
+- id: virto-ecosystem
+  career: virto
+  theme: ai
+  featured: true
+  text: Built an agentic QA ecosystem of 25 specialized AI agents and 69 reusable skills for test design, execution, defect investigation and verification.
+  scope: Virto Commerce engagement, Apr–Oct 2026. Project-specific; not the framework portfolio.
+  status: VERIFIED
+  source: CV v4, Virto Commerce
+- id: virto-zero-defects
+  career: virto
+  theme: quality
+  text: Zero production defects with independent reviewer agents, risk-based quality gates and human release decisions.
+  scope: To be confirmed by the owner (period, products, how measured)
+  status: VERIFIED
+  source: CV v4, Virto Commerce
+  gaps:
+    - { need: "Precise scope of \"zero production defects\"", evidence: "CV v4", missing: "Period, modules and measurement", owner: "Confirm scope or remove" }
+- id: virto-regression
+  career: virto
+  theme: efficiency
+  text: Up to 5× faster regression through agent-driven, risk-based test selection across 158 suites and 5,379 test cases.
+  scope: '"Up to": best case, to be confirmed by the owner'
+  status: VERIFIED
+  source: CV v4, Virto Commerce
+  gaps:
+    - { need: "Basis of \"up to 5×\"", evidence: "CV v4", missing: "Baseline and typical gain", owner: "Confirm the measurement" }
+- id: virto-coverage
+  career: virto
+  theme: quality
+  text: Nearly doubled automated regression coverage, from 197 to 380+ REST, GraphQL and E2E tests, through an agent-assisted migration to Playwright/TypeScript.
+  scope: Critical product modules, within six months
+  status: VERIFIED
+  source: CV v4, Virto Commerce
+- id: arkadium-security
+  career: arkadium
+  theme: quality
+  featured: true
+  text: Reduced production defects 4× within one month by introducing security testing practices.
+  scope: Arkadium web games and AdTech products
+  status: VERIFIED
+  source: CV v4, Arkadium
+- id: arkadium-automation
+  career: arkadium
+  theme: efficiency
+  text: Reached 65% automated coverage with Playwright in Azure DevOps CI/CD and reduced regression time by 45%.
+  scope: Arkadium
+  status: VERIFIED
+  source: CV v4, Arkadium
+- id: ocrv-build
+  career: ocrv
+  theme: people
+  featured: true
+  text: Built the QA function from the ground up, hiring 10 engineers within three months and forming specialized streams.
+  scope: OCRV, Dec 2018 – Apr 2021
+  status: VERIFIED
+  source: CV v4, OCRV
+- id: ocrv-vendors
+  career: ocrv
+  theme: governance
+  text: Established multi-vendor QA governance within two months, reducing post-release defects by 50% across 10+ Russian Railways enterprise systems.
+  scope: OCRV; internal teams, contractors and subcontractors
+  status: VERIFIED
+  source: CV v4, OCRV
+- id: ocrv-regression
+  career: ocrv
+  theme: efficiency
+  text: Embedded automated regression and risk-based gates in CI/CD, shortening regression cycles 3× and enabling a predictable bi-weekly release cadence.
+  scope: OCRV
+  status: VERIFIED
+  source: CV v4, OCRV
+- id: ifc-releases
+  career: ifc-honest-word
+  theme: governance
+  text: Delivered six months of delayed releases within one month and reduced overall project delays by 40%.
+  scope: IFC Honest Word financial services platform
+  status: VERIFIED
+  source: CV v4, IFC Honest Word
+- id: db-defects
+  career: deutsche-bank
+  theme: quality
+  text: Reduced critical defects by 20% in Global FX trade lifecycle applications.
+  scope: Deutsche Bank (London), Global FX; integration, reporting and reconciliation testing
+  status: VERIFIED
+  source: CV v4, Earlier career

@@ -1,5 +1,6 @@
 ---
-import { isDraft, PREVIEW, type Status } from '../utilities/publish';
+// Preview-only label showing how far an item is from publication. Never rendered in the public build.
+import { isDraft, PREVIEW, statusLabel, type Status } from '../utilities/publish';
 const { status } = Astro.props as { status: Status };
 ---
-{PREVIEW && isDraft(status) && <span class="draft-flag">{status === 'DRAFT' ? 'Draft' : 'Needs approval'}</span>}
+{PREVIEW && isDraft(status) && <span class={`draft-flag s-${status.toLowerCase()}`}>{statusLabel[status]}</span>}

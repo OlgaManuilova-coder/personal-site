@@ -1,0 +1,10 @@
+---
+import { visibleEntries } from '../utilities/sections';
+import DraftFlag from './DraftFlag.astro';
+const metrics = (await visibleEntries('metrics')).sort((a, b) => a.data.order - b.data.order);
+---
+{metrics.length > 0 && (
+  <ul class="facts-row" aria-label="Career at a glance">
+    {metrics.map((m) => <li title={m.data.scope}><strong>{m.data.value}</strong><span>{m.data.label} <DraftFlag status={m.data.status} /></span></li>)}
+  </ul>
+)}

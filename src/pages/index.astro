@@ -1,130 +1,171 @@
 ---
 import Base from '../layouts/Base.astro';
+import Identity from '../components/Identity.astro';
+import Metrics from '../components/Metrics.astro';
+import Achievements from '../components/Achievements.astro';
+import Evolution from '../components/Evolution.astro';
 import FrameworkMap from '../components/FrameworkMap.astro';
 import FrameworkCard from '../components/FrameworkCard.astro';
-import Portrait from '../components/Portrait.astro';
-import { site, hero, metrics, expertise, problems, principle, achievements } from '../data/site';
-import { pick, visible } from '../utilities/publish';
+import DraftFlag from '../components/DraftFlag.astro';
+import Gaps from '../components/Gaps.astro';
+import { site } from '../data/site';
+import { isVisible } from '../utilities/publish';
 import { visibleEntries, enabledSections } from '../utilities/sections';
 import { u } from '../utilities/url';
-import DraftFlag from '../components/DraftFlag.astro';
-const pos = pick(hero.positioning)!; const head = pick(hero.headline)!; const stmt = pick(hero.statement)!;
-const frameworks = (await visibleEntries('frameworks')).sort((a, b) => a.data.order - b.data.order);
-const resources = (await visibleEntries('resources')).filter((r) => r.data.featured);
-const insights = (await visibleEntries('insights')).filter((i) => i.data.featured);
+import { period } from '../utilities/dates';
+import { render } from 'astro:content';
+
 const on = await enabledSections();
-const jsonLd = { '@context': 'https://schema.org', '@type': 'Person', name: site.name, jobTitle: 'Quality Engineering leader', url: new URL(import.meta.env.BASE_URL, Astro.site).href, sameAs: [site.contact.linkedin, site.contact.github], knowsAbout: ['Quality Engineering', 'Agentic AI', 'AI assurance', 'Banking technology'] };
+const hero = (await visibleEntries('hero'))[0];
+const live = isVisible(site.identityStatus) && !!hero;
+const sections = (await visibleEntries('profile')).filter((p) => p.data.page === 'home').sort((a, b) => a.data.order - b.data.order);
+const pillars = sections.find((s) => s.data.layout === 'pillars');
+const ip = sections.find((s) => s.id === 'home-ip');
+const IpBody = ip ? (await render(ip)).Content : null;
+const evolution = (await visibleEntries('banking')).find((b) => b.data.kind === 'evolution');
+const bankingTeaser = sections.find((s) => s.id === 'home-banking');
+const BankingBody = bankingTeaser ? (await render(bankingTeaser)).Content : null;
+const cta = sections.find((s) => s.id === 'home-cta');
+const CtaBody = cta ? (await render(cta)).Content : null;
+const freedom = (await visibleEntries('career')).find((c) => c.id === 'freedom');
+const frameworks = (await visibleEntries('frameworks')).sort((a, b) => a.data.order - b.data.order);
+const insights = (await visibleEntries('insights')).filter((i) => i.data.featured);
+const jsonLd = live ? {
+  '@context': 'https://schema.org', '@type': 'Person', name: site.name,
+  description: site.description,
+  // Professional identity, not a current employment claim.
+  hasOccupation: { '@type': 'Occupation', name: 'Technology executive, Quality Engineering and AI transformation' },
+  homeLocation: { '@type': 'Place', name: 'Dubai, United Arab Emirates' },
+  knowsAbout: ['Engineering leadership', 'Quality Engineering', 'AI transformation', 'AI-native banking', 'Agentic engineering', 'AI assurance and governance', 'Banking and financial technology'],
+  url: new URL(import.meta.env.BASE_URL, Astro.site).href,
+  ...(isVisible(site.contact.contactStatus) ? { sameAs: [site.contact.linkedin, site.contact.github] } : {}),
+} : undefined;
 ---
+{!live ? (
+  <Base title="Website in preparation" description="This website is in preparation.">
+    <section class="band holding"><div class="wrap sec-head"><h1>Website in preparation</h1><p>This site is being prepared and is not yet published.</p></div></section>
+  </Base>
+) : (
 <Base title="Home" description={site.description} section="home" jsonLd={jsonLd}>
   <section class="band dark hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">{pos.text} <DraftFlag status={pos.status} /></p>
-        <h1>{head.text} <DraftFlag status={head.status} /></h1>
-        <p class="lede">{stmt.text} <DraftFlag status={stmt.status} /></p>
+        <p class="kicker">{hero!.data.identity} <DraftFlag status={hero!.data.status} /></p>
+        <h1>{site.name}</h1>
+        <p class="focus">{hero!.data.focus}</p>
+        <p class="cred">{hero!.data.credentials}</p>
+        <p class="lede">{hero!.data.statement}</p>
+        <p class="sup">{hero!.data.supporting}</p>
+        <p class="loc-m">{site.location}</p>
         <div class="btn-row">
-          <a class="btn primary" href={u('/frameworks/')}>Explore the frameworks</a>
-          <a class="btn ghost" href={u('/work-with-me/')}>Work with me</a>
+          {on.has('profile') && <a class="btn primary" href={u('/about/')}>Explore Executive Profile</a>}
+          {on.has('frameworks') && <a class="btn ghost" href={u('/frameworks/')}>Discover My Frameworks</a>}
         </div>
+        <Gaps gaps={hero!.data.gaps} />
       </div>
-      <div class="hero-portrait"><Portrait /></div>
+      <div class="hero-id"><Identity variant="hero" /></div>
     </div>
   </section>
 
-  <section class="band metrics-band" aria-label="Career at a glance">
-    <ul class="wrap metrics">
-      {visible(metrics).map((m) => <li><strong>{m.value}</strong><span>{m.label}</span></li>)}
-    </ul>
-  </section>
+  <section class="band metrics-band" aria-label="Career at a glance"><div class="wrap"><Metrics /></div></section>
 
-  <section class="band alt" aria-labelledby="exp">
-    <div class="wrap">
-      <div class="sec-head"><span class="rule"></span><h2 id="exp">Executive expertise</h2></div>
-      <div class="grid g3">{visible(expertise).map((e) => <article class="card"><h3>{e.title}</h3><p>{e.text}</p></article>)}</div>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="fw">
-    <div class="wrap">
-      <div class="sec-head"><span class="rule"></span><h2 id="fw">Three frameworks, one system</h2>
-        <p>Two delivery frameworks do the work under control. One assurance layer decides whether that control can be trusted.</p></div>
-      <div class="fw-grid">
-        <FrameworkMap />
-        <div class="grid">{frameworks.map((f) => <FrameworkCard entry={f} />)}</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band alt" aria-labelledby="pb">
-    <div class="wrap">
-      <div class="sec-head"><span class="rule"></span><h2 id="pb">The problems I solve</h2></div>
-      <div class="grid g3">{visible(problems).map((p) => <article class="card"><h3>{p.title}</h3><p>{p.text}</p></article>)}</div>
-    </div>
-  </section>
-
-  <section class="band dark" aria-labelledby="pr">
-    <div class="wrap principle">
-      <h2 id="pr" class="sr-only">Principle</h2>
-      <blockquote><p>{principle.text}</p></blockquote>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="ach">
-    <div class="wrap">
-      <div class="sec-head"><span class="rule"></span><h2 id="ach">Selected results</h2></div>
-      <ul class="grid g2 results">{visible(achievements).map((a) => <li class="card"><p>{a.text}</p></li>)}</ul>
-      <p class="more"><a href={u('/about/')}>Career and background →</a></p>
-    </div>
-  </section>
-
-  {(resources.length > 0 || insights.length > 0) && (
-    <section class="band alt" aria-labelledby="res">
+  {pillars && (
+    <section class="band" aria-labelledby="pil">
       <div class="wrap">
-        <div class="sec-head"><span class="rule"></span><h2 id="res">Resources and insights</h2></div>
-        <div class="grid g3">
-          {resources.map((r) => (
-            <article class="card"><span class="tag">{r.data.category}</span><h3>{r.data.title} <DraftFlag status={r.data.status} /></h3><p>{r.data.summary}</p>
-              {r.data.externalUrl ? <a href={r.data.externalUrl} rel="noopener">Open on GitHub →</a> : <span class="muted">{r.data.accessType}</span>}</article>
+        <div class="sec-head"><span class="rule"></span><h2 id="pil">{pillars.data.title} <DraftFlag status={pillars.data.status} /></h2></div>
+        <ol class="pillars">
+          {pillars.data.items.map((p, i) => (
+            <li><span class="pn">{String(i + 1).padStart(2, '0')}</span><h3>{p.href ? <a href={u(p.href)}>{p.title}</a> : p.title}</h3><p>{p.text}</p></li>
           ))}
-          {insights.map((i) => (
-            <article class="card"><span class="tag">{i.data.contentType}</span><h3><a href={u(`/insights/${i.id}/`)}>{i.data.title}</a> <DraftFlag status={i.data.status} /></h3><p>{i.data.summary}</p></article>
-          ))}
-        </div>
-        <div class="btn-row more">
-          {on.has('resources') && <a class="btn ghost" href={u('/resources/')}>All resources</a>}
-          {on.has('insights') && <a class="btn ghost" href={u('/insights/')}>All insights</a>}
-        </div>
+        </ol>
       </div>
     </section>
   )}
 
-  <section class="band dark" aria-labelledby="cta">
-    <div class="wrap cta">
-      <div class="sec-head"><h2 id="cta">Leading Quality Engineering through the AI shift?</h2>
-        <p>I take on executive roles, advisory work and framework assessments for banking, FinTech and regulated technology.</p></div>
-      <div class="btn-row"><a class="btn primary" href={u('/work-with-me/')}>Work with me</a><a class="btn ghost" href={site.contact.linkedin} rel="noopener">Message me on LinkedIn</a></div>
+  {evolution && on.has('banking') && (
+    <section class="band dark" aria-labelledby="anb">
+      <div class="wrap">
+        <div class="sec-head"><p class="kicker">Strategic direction</p><h2 id="anb">AI-Native Banking {bankingTeaser && <DraftFlag status={bankingTeaser.data.status} />}</h2>
+          {BankingBody && <div class="md"><BankingBody /></div>}</div>
+        <Evolution stages={evolution.data.topics} compact />
+        <div class="btn-row more"><a class="btn primary" href={u('/ai-native-banking/')}>Read AI-Native Banking</a></div>
+      </div>
+    </section>
+  )}
+
+  {freedom && (
+    <section class="band" aria-labelledby="case">
+      <div class="wrap split">
+        <div class="sec-head"><p class="kicker">Executive case · {freedom.data.role}</p><h2 id="case">{freedom.data.organization} <DraftFlag status={freedom.data.status} /></h2>
+          <p>{period(freedom.data)} · {freedom.data.location}</p>
+          <p>{freedom.data.summary}</p>
+          <p><a href={u('/career/freedom/')}>Read the transformation case →</a></p></div>
+        <div><Achievements career="freedom" featured /><p class="more"><a href={u('/career/')}>Career & Impact →</a></p></div>
+      </div>
+    </section>
+  )}
+
+  {frameworks.length > 0 && (
+    <section class="band alt" aria-labelledby="fw">
+      <div class="wrap">
+        <div class="sec-head"><p class="kicker">{ip?.data.kicker ?? 'Intellectual property'}</p><h2 id="fw">{ip?.data.title ?? 'Frameworks'} {ip && <DraftFlag status={ip.data.status} />}</h2>
+          {IpBody && <div class="md"><IpBody /></div>}</div>
+        <div class="fw-grid">{frameworks.length === 3 && <FrameworkMap />}<div class="grid">{frameworks.map((f) => <FrameworkCard entry={f} />)}</div></div>
+      </div>
+    </section>
+  )}
+
+  <section class="band" aria-labelledby="res">
+    <div class="wrap">
+      <div class="sec-head"><span class="rule"></span><h2 id="res">Selected results across the career</h2></div>
+      <Achievements featured showOrg />
     </div>
   </section>
+
+  {insights.length > 0 && (
+    <section class="band alt" aria-labelledby="ins">
+      <div class="wrap">
+        <div class="sec-head"><span class="rule"></span><h2 id="ins">Featured insights</h2></div>
+        <div class="grid g2">{insights.map((i) => (
+          <article class="card"><span class="tag">{i.data.contentType}</span><h3><a href={u(`/insights/${i.id}/`)}>{i.data.title}</a> <DraftFlag status={i.data.status} /></h3><p>{i.data.summary}</p></article>
+        ))}</div>
+      </div>
+    </section>
+  )}
+
+  {on.has('work') && cta && CtaBody && (
+    <section class="band dark" aria-labelledby="cta">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="cta">{cta.data.title} <DraftFlag status={cta.data.status} /></h2><div class="md"><CtaBody /></div></div>
+        <div class="btn-row"><a class="btn primary" href={u('/work-with-me/')}>Work with me</a>{on.has('profile') && <a class="btn ghost" href={u('/about/')}>Executive Profile</a>}</div>
+      </div>
+    </section>
+  )}
 </Base>
+)}
 <style>
-  .hero { padding-block: clamp(56px, 8vw, 120px); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .hero-copy { display: grid; gap: var(--space-5); }
-  .eyebrow { color: var(--c-gold) !important; font-weight: var(--fw-semibold); font-size: var(--fs-sm); letter-spacing: .02em; }
-  .hero .lede { color: var(--c-mist); }
-  .hero-portrait { max-width: 380px; justify-self: end; width: 100%; }
+  .holding { min-height: 50vh; display: grid; align-items: center; }
+  .hero { padding-block: clamp(56px, 8vw, 112px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero-copy { display: grid; gap: var(--space-4); }
+  .hero h1 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem); }
+  .focus { font-size: var(--fs-xl); color: #fff !important; font-weight: 600; line-height: var(--lh-snug); max-width: 30ch; }
+  .cred { color: var(--c-mist) !important; font-size: var(--fs-md); max-width: 62ch; border-left: 3px solid var(--c-gold); padding-left: var(--space-4); }
+  .hero .lede { color: var(--c-mist); font-size: var(--fs-md); }
+  .sup { font-size: var(--fs-sm); color: var(--c-mist) !important; font-weight: 600; letter-spacing: .01em; }
+  .loc-m { display: none; font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--c-gold) !important; font-weight: 600; }
+  .hero-id { max-width: 360px; justify-self: end; width: 100%; }
   .metrics-band { padding-block: var(--space-6); border-bottom: var(--border); }
-  .metrics { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
-  .metrics li { display: grid; gap: 4px; }
-  .metrics strong { font-size: var(--fs-2xl); color: var(--c-navy); line-height: 1; font-weight: 700; }
-  .metrics span { color: var(--ink-soft); font-size: var(--fs-sm); }
+  .pillars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
+  .pillars li { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-4); border-top: 3px solid var(--c-navy); }
+  .pn { font-size: var(--fs-sm); font-weight: 700; color: var(--c-gold-ink); }
+  .pillars h3 a { color: var(--ink); text-decoration: none; } .pillars h3 a:hover { color: var(--accent); }
+  .pillars p { color: var(--ink-soft); font-size: var(--fs-sm); }
   .fw-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-6); align-items: start; }
   .fw-grid > :global(.map) { position: sticky; top: 92px; }
-  .principle blockquote { margin: 0; border-left: 4px solid var(--c-gold); padding-left: var(--space-5); }
-  .principle p { font-size: var(--fs-xl); color: #fff !important; line-height: var(--lh-snug); font-weight: 600; max-width: 34ch; }
-  .results { list-style: none; padding: 0; margin: 0; }
   .more { margin-top: var(--space-5); }
-  .cta .sec-head { margin-bottom: var(--space-5); }
-  @media (prefers-color-scheme: dark) { .metrics strong { color: var(--accent); } }
-  @media (max-width: 900px) { .fw-grid > :global(.map) { position: static; } .hero-grid, .fw-grid { grid-template-columns: 1fr; } .hero-portrait { justify-self: start; max-width: 220px; } .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (prefers-color-scheme: dark) { .pillars li { border-top-color: var(--accent); } }
+  @media (max-width: 1000px) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .hero-grid, .fw-grid { grid-template-columns: 1fr; } .hero-id { display: none; } .loc-m { display: block; } .fw-grid > :global(.map) { position: static; } }
+  @media (max-width: 560px) { .pillars { grid-template-columns: 1fr; } }
 </style>

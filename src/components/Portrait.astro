@@ -4,7 +4,7 @@ import { u } from '../utilities/url';
 ---
 {site.features.portrait
   ? <img class="portrait" src={u('/images/portrait.jpg')} alt={`Portrait of ${site.name}`} width="560" height="680" />
-  : <div class="portrait ph" role="img" aria-label={`${site.name}, portrait to be added`}><span>{site.shortName}</span></div>}
+  : <div class="portrait ph" role="img" aria-label={`${site.name}, portrait to be added`}><span>{site.monogram}</span></div>}
 <style>
   .portrait { width: 100%; aspect-ratio: 14 / 17; object-fit: cover; border-radius: var(--radius); }
   .ph { display: grid; place-items: center; background: linear-gradient(160deg, #123a6e, #0a2c58); border: 1px solid rgb(255 255 255 / .12); }

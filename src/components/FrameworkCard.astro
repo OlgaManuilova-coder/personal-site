@@ -8,15 +8,14 @@ const d = entry.data;
   <h3><a href={u(`/frameworks/${entry.id}/`)}>{d.title}</a> <DraftFlag status={d.status} /></h3>
   <p>{d.tagline}</p>
   <dl>
-    <div><dt>Problem</dt><dd>{d.problem}</dd></div>
-    <div><dt>For</dt><dd>{d.audience.join(', ')}</dd></div>
-    <div><dt>Status</dt><dd>{d.publication}</dd></div>
+    <div><dt>Executive problem</dt><dd>{d.executiveProblem}</dd></div>
+    <div><dt>For</dt><dd>{d.users.join(', ')}</dd></div>
+    <div><dt>Maturity</dt><dd>{d.maturity}</dd></div>
   </dl>
   <a class="more" href={u(`/frameworks/${entry.id}/`)} aria-label={`Explore ${d.title}`}>Explore {d.title} →</a>
 </article>
 <style>
-  .fw h3 a { color: var(--ink); text-decoration: none; }
-  .fw h3 a:hover { color: var(--accent); }
+  .fw h3 a { color: var(--ink); text-decoration: none; } .fw h3 a:hover { color: var(--accent); }
   dl { margin: 0; display: grid; gap: var(--space-3); flex: 1; }
   dt { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--accent); }
   dd { margin: 2px 0 0; color: var(--ink-soft); font-size: var(--fs-sm); }

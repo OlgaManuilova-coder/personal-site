@@ -1,45 +1,65 @@
 ---
-import { nav, site } from '../data/site';
+// Grouped navigation: Profile ▾, AI-Native Banking, Frameworks, Knowledge ▾, Work With Me. Native <details>, no JavaScript.
+import { navGroups, site } from '../data/site';
 import { u } from '../utilities/url';
 import { enabledSections } from '../utilities/sections';
+import { isVisible } from '../utilities/publish';
+import Identity from './Identity.astro';
 const { current = '' } = Astro.props;
 const on = await enabledSections();
-const items = nav.filter((n) => on.has(n.section));
+const groups = navGroups
+  .map((g) => (g.items ? { ...g, items: g.items.filter((i) => on.has(i.section)) } : g))
+  .filter((g) => (g.items ? g.items.length > 0 : on.has(g.section!)));
+const isCurrent = (g: (typeof groups)[number]) => (g.items ? g.items.some((i) => i.section === current) : g.section === current);
 ---
 <header class="hdr">
   <div class="wrap bar">
-    <a class="brand" href={u('/')}>
-      <span class="mono" aria-hidden="true">{site.shortName}</span><span class="nm">{site.name}</span>
-    </a>
-    <nav aria-label="Main">
-      <ul class="links">
-        {items.filter((i) => i.section !== 'home').map((i) => (
-          <li><a href={u(i.href)} aria-current={current === i.section ? 'page' : undefined}>{i.label}</a></li>
-        ))}
-      </ul>
-      <details class="menu">
-        <summary>Menu</summary>
-        <ul>
-          {items.map((i) => (<li><a href={u(i.href)} aria-current={current === i.section ? 'page' : undefined}>{i.label}</a></li>))}
+    <Identity variant="header" show={isVisible(site.identityStatus)} />
+    {groups.length > 0 && (
+      <nav aria-label="Main">
+        <ul class="links">
+          {groups.map((g) => g.items ? (
+            <li><details class="dd"><summary class={isCurrent(g) ? 'cur' : ''}>{g.label}</summary>
+              <ul>{g.items.map((i) => <li><a href={u(i.href)} aria-current={i.section === current ? 'page' : undefined}>{i.label}</a></li>)}</ul>
+            </details></li>
+          ) : (
+            <li><a class="top" href={u(g.href!)} aria-current={g.section === current ? 'page' : undefined}>{g.label}</a></li>
+          ))}
         </ul>
-      </details>
-    </nav>
+        <details class="menu">
+          <summary>Menu</summary>
+          <div class="panel">
+            {groups.map((g) => g.items ? (
+              <div class="grp"><p class="gl">{g.label}</p><ul>{g.items.map((i) => <li><a href={u(i.href)} aria-current={i.section === current ? 'page' : undefined}>{i.label}</a></li>)}</ul></div>
+            ) : (
+              <div class="grp"><a class="solo" href={u(g.href!)} aria-current={g.section === current ? 'page' : undefined}>{g.label}</a></div>
+            ))}
+          </div>
+        </details>
+      </nav>
+    )}
   </div>
 </header>
 <style>
   .hdr { background: var(--bg); border-bottom: var(--border); position: sticky; top: 0; z-index: 20; }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-height: 68px; }
-  .brand { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; color: var(--ink); font-weight: var(--fw-bold); }
-  .mono { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: var(--c-navy); color: #fff; font-size: 14px; letter-spacing: .02em; }
-  .nm { font-size: var(--fs-md); white-space: nowrap; }
-  .links { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
-  .links a, .menu a { color: var(--ink-soft); text-decoration: none; font-size: var(--fs-sm); font-weight: var(--fw-medium); padding: 10px 2px; display: inline-block; }
-  .links a:hover, .menu a:hover { color: var(--ink); }
-  a[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--c-gold); }
+  .links { display: flex; align-items: center; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+  .top, summary { color: var(--ink-soft); text-decoration: none; font-size: var(--fs-sm); font-weight: var(--fw-medium); padding: 10px 2px; display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; }
+  .top:hover, summary:hover { color: var(--ink); }
+  summary { list-style: none; } summary::-webkit-details-marker { display: none; }
+  .dd summary::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); margin-left: 8px; }
+  .dd[open] summary::after { transform: rotate(-135deg) translateX(-2px); }
+  [aria-current='page'], .cur { color: var(--ink) !important; box-shadow: inset 0 -2px 0 var(--c-gold); }
+  .dd { position: relative; }
+  .dd ul { position: absolute; left: -12px; top: calc(100% + 6px); min-width: 210px; background: var(--bg); border: var(--border); border-radius: var(--radius); box-shadow: 0 10px 28px rgb(8 43 89 / .12); list-style: none; margin: 0; padding: 6px; }
+  .dd ul a, .panel a { display: block; padding: 10px 12px; border-radius: 6px; color: var(--ink); text-decoration: none; font-size: var(--fs-sm); }
+  .dd ul a:hover, .panel a:hover { background: var(--bg-alt); }
+  .dd ul a[aria-current='page'], .panel a[aria-current='page'] { box-shadow: inset 3px 0 0 var(--c-gold); }
   .menu { display: none; position: relative; }
-  .menu summary { list-style: none; cursor: pointer; min-height: 44px; min-width: 44px; display: grid; place-items: center; padding: 0 14px; border: var(--border); border-radius: var(--radius-sm); font-weight: var(--fw-semibold); font-size: var(--fs-sm); }
-  .menu summary::-webkit-details-marker { display: none; }
-  .menu ul { position: absolute; right: 0; top: calc(100% + 8px); background: var(--bg); border: var(--border); border-radius: var(--radius); box-shadow: 0 8px 24px rgb(8 43 89 / .12); list-style: none; margin: 0; padding: var(--space-2) var(--space-4); width: min(260px, calc(100vw - 32px)); }
-  .menu li a { display: block; padding: 12px 4px; }
-  @media (max-width: 960px) { .links { display: none; } .menu { display: block; } }
+  .menu summary { min-width: 44px; justify-content: center; padding: 0 14px; border: var(--border); border-radius: var(--radius-sm); font-weight: var(--fw-semibold); color: var(--ink); }
+  .panel { position: absolute; right: 0; top: calc(100% + 8px); background: var(--bg); border: var(--border); border-radius: var(--radius); box-shadow: 0 10px 28px rgb(8 43 89 / .14); padding: var(--space-3); width: min(300px, calc(100vw - 32px)); display: grid; gap: 4px; max-height: calc(100vh - 90px); overflow: auto; }
+  .gl { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); padding: 10px 12px 2px; }
+  .panel ul { list-style: none; margin: 0; padding: 0; }
+  .solo { font-weight: var(--fw-semibold); }
+  @media (max-width: 1080px) { .links { display: none; } .menu { display: block; } }
 </style>

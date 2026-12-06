@@ -52,3 +52,28 @@ p { margin: 0; text-wrap: pretty; }
 .wrap.sec-head { max-width: var(--container); }
 .wrap.sec-head > * { max-width: 760px; }
 .prose > :first-child { margin-top: 0; }
+.draft-flag.s-draft { color: #7a2e00; background: #ffe4d6; border-color: #f0a274; }
+.draft-flag.s-verified { color: #0b4a2c; background: #def5e8; border-color: #8fd1ad; }
+.draft-flag.s-reviewed { color: #123a6e; background: #e3edf9; border-color: #9cb9e0; }
+.draft-flag { vertical-align: middle; margin-left: 6px; letter-spacing: 0; text-transform: none; }
+/* Editorial layout helpers */
+.kicker { font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.band.dark .kicker { color: var(--c-gold); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.split > .sec-head { position: sticky; top: 96px; margin-bottom: 0; }
+.md > * + * { margin-top: var(--space-4); }
+.md ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-3); }
+.md li::marker { color: var(--c-gold); }
+.md strong { color: var(--ink); }
+.band.dark .md, .band.dark .md p, .band.dark .md li { color: var(--band-soft); }
+.band.dark .md strong { color: #fff; }
+.facts-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: var(--space-5); }
+.facts-row li { display: grid; gap: 4px; border-top: 2px solid var(--c-gold); padding-top: var(--space-3); }
+.facts-row strong { font-size: var(--fs-2xl); line-height: 1; color: var(--c-navy); font-weight: 700; }
+.facts-row span { color: var(--ink-soft); font-size: var(--fs-sm); }
+.band.dark .facts-row strong { color: #fff; } .band.dark .facts-row span { color: var(--band-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chips li { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--ink-soft); border: var(--border); border-radius: 999px; padding: 4px 12px; background: var(--bg); }
+.band.dark .chips li { color: var(--band-soft); border-color: rgb(255 255 255 / .2); background: transparent; }
+@media (prefers-color-scheme: dark) { .facts-row strong { color: var(--accent); } }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } .split > .sec-head { position: static; } }

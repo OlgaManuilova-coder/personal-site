@@ -1,0 +1,36 @@
+# Executive metrics. VERIFIED = matches CV v4; not yet approved for the website.
+- id: years
+  order: 1
+  value: '20'
+  label: years in software quality and engineering
+  scope: Aug 2005 to 2026, whole career
+  status: VERIFIED
+  source: CV v4 summary
+- id: leadership
+  order: 2
+  value: '14'
+  label: years building and leading QA organizations
+  scope: CV v4 summary statement
+  status: VERIFIED
+  source: CV v4 summary
+- id: engineers
+  order: 3
+  value: '75'
+  label: engineers led (grown from 35)
+  scope: Freedom Broker Global Markets, 2022–2026; manual, automation and performance testing
+  status: VERIFIED
+  source: CV v4, Freedom
+- id: projects
+  order: 4
+  value: '62'
+  label: concurrent projects
+  scope: Freedom Broker Global Markets, 2022–2026
+  status: VERIFIED
+  source: CV v4, Freedom
+- id: frameworks
+  order: 5
+  value: '3'
+  label: original engineering frameworks
+  scope: Agentic QA, Agentic SDLC, Assured Autonomy
+  status: VERIFIED
+  source: CV v4; public repositories

@@ -8,6 +8,7 @@
   --c-paper: #f8fafc;
   --c-white: #ffffff;
   --c-gold: #d6a24a;
+  --c-gold-ink: #8a5a0f; /* gold for small text on light backgrounds (AA contrast) */
   --c-ink: #0b1f3a;
   --c-body: #3a4d66;
   --c-line: #d3deeb;
@@ -48,6 +49,6 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0b1626; --bg-alt: #0f1d31; --ink: #e9f0f8; --ink-soft: #b4c4d8; --accent: #8fb4e3;
-    --line: #23344d; --band: #061a36; --band-soft: #a9bfdc;
+    --line: #23344d; --band: #061a36; --band-soft: #a9bfdc; --c-gold-ink: #e2b45f;
   }
 }

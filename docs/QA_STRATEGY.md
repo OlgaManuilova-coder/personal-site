@@ -1,18 +1,20 @@
-# QA strategy
+# QA strategy (v2)
+
+Two builds, two purposes. The **preview** build has every template and is where layout, journeys and accessibility are
+tested. The **public** build has only approved content and is tested for publication safety.
 
 | Layer | Tool | What it proves |
 |---|---|---|
-| Types and schemas | `astro check`, zod | Content matches its model; build fails otherwise |
-| Content leakage | `scripts/check-dist.mjs` | All text files (HTML, JS, CSS, maps, XML, JSON): no e-mail, phone, private names or repos (from `.denylist.local` or the `PRIVATE_DENYLIST` secret), unfinished markers or draft labels in the public build; no unapproved media |
-| Links | `check-dist.mjs` + crawl test | Every internal link and asset resolves |
-| Routes | `tests/functional/routes.spec.ts` | Public routes 200 with one `h1`, title, description, canonical; hidden routes 404 |
-| Journeys A–G | `journeys.spec.ts` | Recruiter, executive, framework, practitioner, contact, navigation, keyboard |
-| Responsive | `responsive.spec.ts` | No horizontal overflow at 320, 375, 390, 768, 1024, 1440, 1920 px; mobile menu; 44px targets |
-| Accessibility | `@axe-core/playwright` | WCAG 2.0/2.1/2.2 A and AA rules on every public page, light and dark |
-| Publication | `tests/content/publication.spec.ts` | Approved copy shown, drafts and unapproved videos absent |
-| Preview | `tests/preview.spec.ts` | Drafts appear labelled and `noindex` in the preview build |
-| Visual | `tests/visual` | Full-page baselines (desktop and mobile). Recorded on Linux Chrome; CI compares only with `VISUAL=1` (known gap: CI Chromium renders fonts differently; pin a browser before enabling) |
-| Performance | Lighthouse 12 (manual) | Scores recorded in `RELEASE_REPORT.md` |
+| Types and schemas | `astro check`, zod | Content matches its model |
+| Content integrity | `check-dist.mjs` (public) | No text of an unapproved entry; no name while the identity is unapproved |
+| Leakage | `check-dist.mjs` | No e-mail, phone, private terms (`.denylist.local` / `PRIVATE_DENYLIST`), unfinished markers, labels, unapproved media |
+| Links | `check-dist.mjs` + crawl | Every internal link resolves; Markdown links carry the base path |
+| Public safety | `tests/public` | Holding page without the name, no JSON-LD or social image; every other route 404; no videos |
+| Templates | `tests/functional/routes` | 27 preview routes: one `h1`, title, description, canonical, `noindex`; JSON-LD without job title |
+| Journeys A–I | `journeys.spec.ts` | Executive identity first; Profile → Career → Freedom; Deutsche Bank separate; no founder role; banking labels; framework structure; journey and books templates; keyboard; grouped navigation |
+| Responsive | `responsive.spec.ts` | No overflow at 320–1920 px on all 27 templates; mobile menu; 44px targets |
+| Accessibility | axe, WCAG 2.2 AA | All 27 templates, light; key pages dark |
+| Visual | `tests/visual` | 9 key pages, desktop and mobile baselines (Linux Chrome; CI only with `VISUAL=1`) |
+| Inventory | `npm run inventory` | Every entry and gap listed |
 
-Two Playwright projects: desktop 1440×900 and Pixel 7. Automated accessibility checks do not replace a manual
-screen-reader pass, which is recommended before the first public release.
+Automated accessibility checks do not replace a manual screen-reader pass before the first public release.

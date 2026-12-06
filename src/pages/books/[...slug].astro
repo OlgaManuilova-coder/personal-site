@@ -1,0 +1,44 @@
+---
+// Author section. Unpublished manuscripts stay outside the repository; only approved metadata and excerpts appear.
+import Base from '../../layouts/Base.astro';
+import DraftFlag from '../../components/DraftFlag.astro';
+import Gaps from '../../components/Gaps.astro';
+import Identity from '../../components/Identity.astro';
+import { single } from '../../utilities/gate';
+import { visibleEntries } from '../../utilities/sections';
+import { render } from 'astro:content';
+import { u } from '../../utilities/url';
+import { site } from '../../data/site';
+export const getStaticPaths = () => single('books');
+const books = await visibleEntries('books');
+const rendered = await Promise.all(books.map(async (b) => ({ b, Body: (await render(b)).Content })));
+---
+<Base title="Books" description={`Books by ${site.name}.`} section="books">
+  <section class="band dark"><div class="wrap sec-head"><p class="kicker">Author</p><h1>Books</h1><Identity variant="byline" /></div></section>
+  {rendered.map(({ b, Body }) => (
+    <section class="band"><div class="wrap book">
+      <div class="cover" role="img" aria-label={b.data.cover ? `Cover of ${b.data.title}` : 'Cover to come'}>
+        {b.data.cover ? <img src={u(b.data.cover)} alt="" width="400" height="600" /> : <span>{site.monogram}</span>}
+      </div>
+      <div class="txt">
+        <h2>{b.data.title} <DraftFlag status={b.data.status} /></h2>
+        {b.data.publicationStatus && <p class="tag">{b.data.publicationStatus}</p>}
+        <p class="lede">{b.data.description}</p>
+        {b.data.authorStatement && <blockquote class="as">{b.data.authorStatement}</blockquote>}
+        <div class="md prose"><Body /></div>
+        {b.data.essays.length > 0 && <><h3>Related essays</h3><ul class="list">{b.data.essays.map((e) => <li>{e.url ? <a href={e.url} rel="noopener">{e.title}</a> : e.title}</li>)}</ul></>}
+        {b.data.links.length > 0 && <div class="btn-row">{b.data.links.map((l) => <a class="btn primary" href={l.url} rel="noopener">{l.label}</a>)}</div>}
+        <Gaps gaps={b.data.gaps} />
+      </div>
+    </div></section>
+  ))}
+</Base>
+<style>
+  .band.dark :global(.id-byline) { color: var(--c-mist); }
+  .book { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+  .cover { aspect-ratio: 2 / 3; border-radius: 6px; background: linear-gradient(160deg, #123a6e, #082b59); display: grid; place-items: center; box-shadow: 0 12px 30px rgb(8 43 89 / .25); overflow: hidden; }
+  .cover span { color: rgb(255 255 255 / .85); font-size: 3rem; font-weight: 700; }
+  .txt { display: grid; gap: var(--space-4); max-width: 720px; }
+  .as { margin: 0; border-left: 3px solid var(--c-gold); padding-left: var(--space-4); font-style: italic; }
+  @media (max-width: 700px) { .book { grid-template-columns: 1fr; } .cover { max-width: 200px; } }
+</style>

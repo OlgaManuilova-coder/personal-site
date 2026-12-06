@@ -1,37 +1,35 @@
 ---
-import { nav, site } from '../data/site';
+import { navFlat, site } from '../data/site';
 import { u } from '../utilities/url';
 import { enabledSections } from '../utilities/sections';
 import { isVisible } from '../utilities/publish';
 import { legal } from '../data/legal';
+import Identity from './Identity.astro';
 const on = await enabledSections();
+const showId = isVisible(site.identityStatus);
+const showContact = showId && isVisible(site.contact.contactStatus);
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
-  <div class="wrap cols">
-    <div class="who">
-      <p class="n">{site.name}</p>
-      <p class="muted">Quality Engineering and AI assurance for banking, FinTech and regulated technology.</p>
+  {showId ? (
+    <div class="wrap cols">
+      <Identity variant="footer" />
+      <nav aria-label="Footer"><ul>{navFlat.filter((n) => on.has(n.section)).map((n) => <li><a href={u(n.href)}>{n.label}</a></li>)}</ul></nav>
+      <ul>
+        {showContact && <li><a href={site.contact.linkedin} rel="me noopener">LinkedIn</a></li>}
+        {showContact && <li><a href={site.contact.github} rel="me noopener">GitHub</a></li>}
+        {legal.filter((l) => isVisible(l.status)).map((l) => <li><a href={u(l.href)}>{l.label}</a></li>)}
+      </ul>
     </div>
-    <nav aria-label="Footer">
-      <ul>{nav.filter((n) => on.has(n.section)).map((n) => <li><a href={u(n.href)}>{n.label}</a></li>)}</ul>
-    </nav>
-    <ul class="ext">
-      <li><a href={site.contact.linkedin} rel="me noopener">LinkedIn</a></li>
-      <li><a href={site.contact.github} rel="me noopener">GitHub</a></li>
-      {legal.filter((l) => isVisible(l.status)).map((l) => <li><a href={u(l.href)}>{l.label}</a></li>)}
-    </ul>
-  </div>
-  <div class="wrap base"><p>© {year} {site.name}. Framework names and materials are the author's work.</p></div>
+  ) : null}
+  <div class="wrap base"><p>© {year}{showId ? ` ${site.name}. Framework names and materials are the author's work.` : ''}</p></div>
 </footer>
 <style>
   .ftr { background: var(--band); color: var(--band-soft); padding-block: var(--space-7) var(--space-5); }
-  .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--space-6); }
-  .n { color: #fff; font-weight: var(--fw-bold); font-size: var(--fs-lg); margin-bottom: var(--space-2); }
-  .ftr .muted { color: var(--band-soft); max-width: 36ch; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; align-content: start; }
-  a { color: #fff; text-decoration: none; display: inline-block; padding: 8px 0; font-size: var(--fs-sm); }
+  .cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: var(--space-6); align-items: start; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; align-content: start; }
+  a { color: #fff; text-decoration: none; display: inline-block; padding: 7px 0; font-size: var(--fs-sm); }
   a:hover { text-decoration: underline; }
   .base { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid rgb(255 255 255 / .15); font-size: var(--fs-xs); }
-  @media (max-width: 760px) { .cols { grid-template-columns: 1fr 1fr; } .who { grid-column: 1 / -1; } }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr 1fr; } .cols > :first-child { grid-column: 1 / -1; } }
 </style>

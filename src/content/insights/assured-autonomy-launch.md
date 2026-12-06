@@ -9,6 +9,6 @@ tags: [AI assurance, Agentic AI, Banking]
 video: aa-teaser
 relatedFrameworks: [assured-autonomy]
 featured: true
-source: Owner LinkedIn post scheduled for 8 Dec 2026; add externalUrl once it is live
+source: Owner LinkedIn post scheduled for 8 Dec 2026 (future-dated; publish only after it is live)
 ---
 A short summary of the post. The full text lives on LinkedIn; add its link here once it is published.

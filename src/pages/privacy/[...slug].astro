@@ -5,9 +5,10 @@ import DraftFlag from '../../components/DraftFlag.astro';
 import { legal } from '../../data/legal';
 import { privacyText } from '../../data/legal-text';
 import { isVisible } from '../../utilities/publish';
+import { site } from '../../data/site';
 export async function getStaticPaths() {
   const l = legal.find((x) => x.href === '/privacy/')!;
-  return isVisible(l.status) ? [{ params: { slug: undefined }, props: { status: l.status } }] : [];
+  return isVisible(l.status) && isVisible(site.identityStatus) ? [{ params: { slug: undefined }, props: { status: l.status } }] : [];
 }
 const { status } = Astro.props;
 ---

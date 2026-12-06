@@ -1,0 +1,19 @@
+---
+// Preview only: what the owner still needs to supply for this item. Never in the public build.
+import { PREVIEW } from '../utilities/publish';
+type Gap = { need: string; evidence?: string; missing?: string; owner: string };
+const { gaps = [] } = Astro.props as { gaps?: Gap[] };
+---
+{PREVIEW && gaps.length > 0 && (
+  <aside class="gaps" aria-label="Owner input needed">
+    <p class="gh">Owner input needed</p>
+    <ul>{gaps.map((g) => <li><strong>{g.need}.</strong>{" "}{g.evidence && <span>Have: {g.evidence.replace(/\.$/, '')}. </span>}{g.missing && <span>Missing: {g.missing.replace(/\.$/, '')}. </span>}<em>{g.owner}.</em></li>)}</ul>
+  </aside>
+)}
+<style>
+  .gaps { border: 1px dashed #d9a53b; background: #fffaf0; color: #4a3500; border-radius: var(--radius-sm); padding: 12px 16px; font-size: var(--fs-sm); margin-top: var(--space-4); }
+  .gh { font-weight: 700; font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; color: #7a4b00; }
+  ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+  .gaps, .gaps :global(*) { color: #4a3500 !important; }
+  .gaps .gh { color: #7a4b00 !important; }
+</style>

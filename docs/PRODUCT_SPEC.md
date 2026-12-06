@@ -24,3 +24,14 @@ Recruiters and hiring executives (journey A), executives and buyers (B, C), prac
 ## Not in Phase 1
 Photograph, personal story, playbooks, CV download, e-mail contact, paid products, analytics. Each needs owner input
 (see `CONTENT_BACKLOG.md`).
+
+## v2.0: Executive repositioning (Dec 2026)
+Source: owner brief "Executive Repositioning & Content Architecture Upgrade v2.0".
+- Positioning: VP-level technology executive (Quality Engineering & AI Transformation), Banking & FinTech, AI-native
+  engineering, agentic transformation, AI assurance; Dubai · Global. No implied current employment.
+- Four pillars: Executive Leadership & Transformation; AI-Native Banking & Regulated Technology; Engineering Frameworks &
+  Intellectual Property; Research, Thought Leadership & Education.
+- New: Career & Impact with a case per organization (Freedom, Virto, Arkadium, OCRV, IFC Honest Word, Deutsche Bank,
+  RURU, Grape City, Lime Trading); AI-Native Banking; My Journey; Books; grouped navigation; identity component.
+- Founder role removed from employment; frameworks presented as independent IP.
+- Approval semantics tightened (see `CONTENT_MODEL.md`): nothing is approved for the website yet.

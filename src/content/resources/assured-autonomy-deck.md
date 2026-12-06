@@ -1,6 +1,6 @@
 ---
 title: Assured Autonomy, executive overview
-status: REVIEW
+status: DRAFT
 summary: A nine-slide overview of Assured Autonomy for risk and technology leaders, including the UAE financial-services overlay.
 category: Presentation
 targetAudience: [CISOs and CROs, Technology risk leaders]

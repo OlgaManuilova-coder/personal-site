@@ -2,6 +2,7 @@
 // no unapproved media. Usage: node scripts/check-dist.mjs <dir> [--preview]
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
+import { loadContent, publishable } from './content-index.mjs';
 const dir = process.argv[2] || 'dist';
 const preview = process.argv.includes('--preview');
 const base = (process.env.BASE_PATH ?? '/olga-manuilova').replace(/\/$/, '');
@@ -32,6 +33,35 @@ for (const f of [...html, ...files.filter((f) => ['.xml', '.txt', '.json', '.js'
     // In style and script bundles, digit runs (unicode ranges) and the draft-flag class name are not content.
     if (isCode && (what === 'phone-like number' || what === 'draft label in public build')) continue;
     const m = visibleText.match(re); if (m) problems.push(`${f}: ${what}: "${m[0].slice(0, 60)}"`); }
+}
+// Content integrity (public build): no text from an unapproved entry, and no personal identity unless it is approved.
+if (!preview) {
+  const pages = html.map((f) => readFileSync(f, 'utf8').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"')).join('\n');
+  // Every string of an unapproved entry (front matter at any depth, and each sentence of its body) is searched for
+  // in the visible text of the public pages. Provenance fields are skipped.
+  const visibleText = html.map((f) => readFileSync(f, 'utf8').replace(/<(style|script)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ')
+    .replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'")).join(' ').replace(/\s+/g, ' ');
+  const skip = new Set(['status', 'source', 'gaps', 'id', 'career', 'page', 'layout', 'kind', 'theme', 'stage', 'start', 'end', 'href', 'url', 'externalUrl', 'video', 'cover', 'related', 'frameworks', 'relatedFrameworks']);
+  const strings = (v, out = []) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach((x) => strings(x, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!skip.has(k)) strings(x, out); return out; };
+  const plain = (md) => md.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`#>]/g, '').replace(/\s+/g, ' ');
+  // Text that the approved identity itself carries (positioning, supporting line, location, author line) is allowed.
+  const siteSrc = readFileSync('src/data/site.ts', 'utf8');
+  const idApproved = publishable(siteSrc.match(/identityStatus: '([A-Z]+)'/)?.[1]);
+  const idStrings = idApproved ? [...siteSrc.matchAll(/(?:positioning|supporting|authorLine|location): '([^']+)'/g)].map((m) => m[1]) : [];
+  // Short generic phrases ("Automation-first strategy") can occur in several entries; only distinctive text counts.
+  const distinctive = (v) => v.length >= 24 && v.split(' ').length >= 5 && !idStrings.some((i) => i.includes(v));
+  for (const e of loadContent()) {
+    if (publishable(e.data.status)) continue;
+    const fromData = strings(Object.fromEntries(Object.entries(e.data).filter(([k]) => !skip.has(k)))).map((s) => s.replace(/\s+/g, ' ').trim());
+    const fromBody = plain(e.body).split(/(?<=[.!?])\s+/).map((s) => s.trim());
+    for (const v of [...fromData, ...fromBody]) {
+      if (distinctive(v) && visibleText.includes(v)) { problems.push(`unapproved ${e.collection}/${e.id} (${e.data.status}) appears in the public build: "${v.slice(0, 50)}"`); break; }
+    }
+  }
+  const siteTs = readFileSync('src/data/site.ts', 'utf8');
+  const idStatus = siteTs.match(/identityStatus: '([A-Z]+)'/)?.[1];
+  const name = siteTs.match(/name: '([^']+)'/)?.[1];
+  if (!publishable(idStatus) && name && pages.includes(name)) problems.push(`identity is ${idStatus}, but "${name}" appears in the public build`);
 }
 // internal links
 const exists = (urlPath) => {

@@ -1,0 +1,77 @@
+---
+// Executive Profile (route /about/ kept from Phase 1).
+import Base from '../../layouts/Base.astro';
+import Identity from '../../components/Identity.astro';
+import Metrics from '../../components/Metrics.astro';
+import Achievements from '../../components/Achievements.astro';
+import DraftFlag from '../../components/DraftFlag.astro';
+import Gaps from '../../components/Gaps.astro';
+import { site } from '../../data/site';
+import { single } from '../../utilities/gate';
+import { visibleEntries, enabledSections } from '../../utilities/sections';
+import { render } from 'astro:content';
+import { u } from '../../utilities/url';
+import { period, stageLabel } from '../../utilities/dates';
+export const getStaticPaths = () => single('profile');
+const on = await enabledSections();
+const sections = (await visibleEntries('profile')).filter((p) => p.data.page === 'profile').sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(sections.map(async (s) => ({ s, Body: (await render(s)).Content })));
+const career = (await visibleEntries('career')).filter((c) => c.data.stage !== 'engineering').sort((a, b) => b.data.start.localeCompare(a.data.start));
+---
+<Base title="Executive Profile" description={`Executive profile of ${site.name}: technology leadership, banking and FinTech, engineering transformation, AI-native operating models and framework authorship.`} section="profile">
+  <section class="band dark">
+    <div class="wrap intro">
+      <div class="sec-head"><p class="kicker">Executive Profile</p><h1>{site.name}</h1><p class="lede">{site.positioning}</p><p class="sup">{site.supporting}</p></div>
+      <Identity variant="hero" />
+    </div>
+  </section>
+  <section class="band metrics-band" aria-label="Career at a glance"><div class="wrap"><Metrics /></div></section>
+  {rendered.map(({ s, Body }, i) => (
+    <section class:list={['band', { alt: i % 2 === 1 }]} aria-labelledby={s.id}>
+      <div class="wrap split">
+        <div class="sec-head"><span class="rule"></span><h2 id={s.id}>{s.data.title} <DraftFlag status={s.data.status} /></h2></div>
+        <div>
+          {s.data.layout === 'quote' ? <blockquote class="q"><Body /></blockquote> : <div class="md prose"><Body /></div>}
+          {s.data.items.length > 0 && <dl class="items">{s.data.items.map((it) => <div><dt>{it.title}</dt><dd>{it.text}</dd></div>)}</dl>}
+          <Gaps gaps={s.data.gaps} />
+        </div>
+      </div>
+    </section>
+  ))}
+  {career.length > 0 && (
+    <section class="band" aria-labelledby="lead">
+      <div class="wrap split">
+        <div class="sec-head"><span class="rule"></span><h2 id="lead">Organizational leadership</h2><p>Leadership roles, most recent first. Full detail in Career & Impact.</p></div>
+        <ol class="roles">{career.map((c) => (
+          <li><p class="p">{period(c.data)}</p><div><h3><a href={u(`/career/${c.id}/`)}>{c.data.role}</a></h3><p class="o">{c.data.organization}{c.data.location ? ` · ${c.data.location}` : ''}</p><p class="muted">{c.data.summary}</p></div></li>
+        ))}</ol>
+      </div>
+    </section>
+  )}
+  <section class="band alt" aria-labelledby="impact">
+    <div class="wrap"><div class="sec-head"><span class="rule"></span><h2 id="impact">Business impact</h2></div><Achievements featured showOrg /></div>
+  </section>
+  <section class="band dark"><div class="wrap btn-row">
+    {on.has('career') && <a class="btn primary" href={u('/career/')}>Career & Impact</a>}
+    {on.has('journey') && <a class="btn ghost" href={u('/my-journey/')}>My Journey</a>}
+    {on.has('frameworks') && <a class="btn ghost" href={u('/frameworks/')}>Frameworks</a>}
+  </div></section>
+</Base>
+<style>
+  .intro { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-7); align-items: center; }
+  .intro .lede { color: #fff; font-weight: 600; }
+  .intro .sup { color: var(--c-mist); font-size: var(--fs-sm); }
+  .intro :global(.id-hero) { max-width: 300px; justify-self: end; width: 100%; }
+  .metrics-band { padding-block: var(--space-6); border-bottom: var(--border); }
+  .q { margin: 0; border-left: 4px solid var(--c-gold); padding-left: var(--space-5); }
+  .q :global(p) { font-size: var(--fs-xl); line-height: var(--lh-snug); font-weight: 600; color: var(--ink); }
+  .items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-5); margin: var(--space-5) 0 0; }
+  .items dt { font-weight: 700; color: var(--ink); } .items dd { margin: 4px 0 0; color: var(--ink-soft); font-size: var(--fs-sm); }
+  .roles { list-style: none; margin: 0; padding: 0; }
+  .roles li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-4); border-top: var(--border); }
+  .roles .p { font-size: var(--fs-sm); font-weight: 600; color: var(--accent); }
+  .roles h3 a { color: var(--ink); text-decoration: none; } .roles h3 a:hover { color: var(--accent); }
+  .roles .o { font-weight: 500; margin: 2px 0 4px; }
+  @media (max-width: 900px) { .intro { grid-template-columns: 1fr; } .intro :global(.id-hero) { display: none; } }
+  @media (max-width: 640px) { .roles li { grid-template-columns: 1fr; gap: 4px; } }
+</style>

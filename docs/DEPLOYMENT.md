@@ -5,6 +5,10 @@ GitHub Pages, from the repository `olga-manuilova`. Address: `https://olgamanuil
 The repository is **private**. On a free plan GitHub Pages needs a public repository; making it public is the owner's
 decision (it contains no private material: `npm run check:content` scans the build).
 
+## What gets deployed
+Only APPROVED and PUBLISHED content. While the identity is not approved, the public build is a neutral holding page;
+deploying it publishes nothing personal. Approve content first (see `CONTENT_BACKLOG.md`).
+
 ## Release steps (owner)
 0. Add the repository secret `PRIVATE_DENYLIST` (Settings → Secrets and variables → Actions): the private names to
    keep off the site, comma-separated. The checks warn if it is missing.

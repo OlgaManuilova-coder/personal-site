@@ -1,0 +1,27 @@
+---
+import { visibleEntries } from '../utilities/sections';
+import DraftFlag from './DraftFlag.astro';
+import Gaps from './Gaps.astro';
+const { career, featured = false, showOrg = false } = Astro.props as { career?: string; featured?: boolean; showOrg?: boolean };
+const all = await visibleEntries('achievements');
+const careers = await visibleEntries('career');
+const items = all.filter((a) => (!career || a.data.career === career) && (!featured || a.data.featured));
+const org = (id: string) => careers.find((c) => c.id === id)?.data.organization;
+---
+{items.length > 0 && (
+  <ul class="ach">
+    {items.map((a) => (
+      <li>
+        <p>{a.data.text} <DraftFlag status={a.data.status} /></p>
+        {showOrg && org(a.data.career) && <p class="org">{org(a.data.career)}</p>}
+        <Gaps gaps={a.data.gaps} />
+      </li>
+    ))}
+  </ul>
+)}
+<style>
+  .ach { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 var(--space-6); }
+  .ach li { padding: var(--space-4) 0; border-top: var(--border); display: grid; gap: 4px; }
+  .ach li p:first-child { color: var(--ink); }
+  .org { font-size: var(--fs-xs); font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+</style>

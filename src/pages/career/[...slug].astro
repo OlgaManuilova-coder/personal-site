@@ -1,0 +1,147 @@
+---
+// Career & Impact: the index (/career/) and one transformation case per organization (/career/<id>/).
+import Base from '../../layouts/Base.astro';
+import Achievements from '../../components/Achievements.astro';
+import DraftFlag from '../../components/DraftFlag.astro';
+import Gaps from '../../components/Gaps.astro';
+import { site } from '../../data/site';
+import { visibleEntries, enabledSections } from '../../utilities/sections';
+import { render } from 'astro:content';
+import { u } from '../../utilities/url';
+import { period, stageLabel } from '../../utilities/dates';
+import { PREVIEW } from '../../utilities/publish';
+export async function getStaticPaths() {
+  if (!(await enabledSections()).has('career')) return [];
+  const items = (await visibleEntries('career')).sort((a, b) => (b.data.datesVerified ? 1 : 0) - (a.data.datesVerified ? 1 : 0) || b.data.start.localeCompare(a.data.start));
+  return [{ params: { slug: undefined }, props: { items, item: undefined } }, ...items.map((i) => ({ params: { slug: i.id }, props: { items, item: i } }))];
+}
+const { items, item } = Astro.props;
+const on = await enabledSections();
+const frameworks = await visibleEntries('frameworks');
+const ipSection = (await visibleEntries('profile')).find((p) => p.id === 'home-ip');
+const IpBody = ipSection ? (await render(ipSection)).Content : null;
+const intro = (await visibleEntries('profile')).find((p) => p.id === 'career-intro');
+const IntroBody = intro ? (await render(intro)).Content : null;
+const outcomes = item ? (await visibleEntries('achievements')).filter((a) => a.data.career === item.id) : [];
+const Body = item ? (await render(item)).Content : null;
+const stages = (['executive', 'leadership', 'engineering'] as const).map((s) => ({ s, list: items.filter((i) => i.data.stage === s) })).filter((g) => g.list.length);
+const d = item?.data;
+const fwTitle = (id: string) => frameworks.find((f) => f.id === id)?.data.title;
+---
+{item && d && Body ? (
+  <Base title={`${d.role}, ${d.organization}`} description={`${d.role} at ${d.organization}: ${d.summary}`} section="career" ogType="article">
+    <section class="band dark">
+      <div class="wrap sec-head">
+        <p class="crumb"><a href={u('/career/')}>Career & Impact</a> / {d.organization}</p>
+        <p class="kicker">{stageLabel[d.stage]}</p>
+        <h1>{d.organization} <DraftFlag status={d.status} /></h1>
+        <p class="role">{d.role}</p>
+        <p class="meta">{period(d)}{d.location ? ` · ${d.location}` : ''}{d.engagement ? ` · ${d.engagement}` : ''} · {d.industry}</p>
+        <p class="lede">{d.summary}</p>
+      </div>
+    </section>
+    {d.scale.length > 0 && <section class="band scale" aria-label="Scale"><div class="wrap"><ul class="scale-list">{d.scale.map((x) => <li>{x}</li>)}</ul></div></section>}
+    <section class="band">
+      <div class="wrap split">
+        <div class="sec-head"><span class="rule"></span><h2>Context and mandate</h2></div>
+        <div class="md prose">
+          {d.orgNote && <p class="muted">{d.orgNote}</p>}
+          {d.context && <p>{d.context}</p>}
+          {d.mandate && <p><strong>Mandate.</strong>{" "}{d.mandate}</p>}
+          {d.complexity.length > 0 && <><h3>Product and engineering complexity</h3><ul>{d.complexity.map((x) => <li>{x}</li>)}</ul></>}
+          {d.responsibilities.length > 0 && <><h3>Strategic responsibilities</h3><ul>{d.responsibilities.map((x) => <li>{x}</li>)}</ul></>}
+        </div>
+      </div>
+    </section>
+    <section class="band alt">
+      <div class="wrap split">
+        <div class="sec-head"><span class="rule"></span><h2>The transformation</h2></div>
+        <div class="md prose"><Body /></div>
+      </div>
+    </section>
+    {d.initiatives.length > 0 && (
+      <section class="band"><div class="wrap">
+        <div class="sec-head"><span class="rule"></span><h2>Initiatives</h2></div>
+        <ol class="init">{d.initiatives.map((x, i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{x.title}</h3><p>{x.text}</p></li>)}</ol>
+      </div></section>
+    )}
+    {(d.operatingModel || d.governance.length > 0 || d.leadership.length > 0) && (
+      <section class="band dark"><div class="wrap grid g3 om">
+        {d.operatingModel && <div><h2 class="h3">Operating model</h2><p>{d.operatingModel}</p></div>}
+        {d.governance.length > 0 && <div><h2 class="h3">Governance</h2><ul class="list">{d.governance.map((x) => <li>{x}</li>)}</ul></div>}
+        {d.leadership.length > 0 && <div><h2 class="h3">Leadership impact</h2><ul class="list">{d.leadership.map((x) => <li>{x}</li>)}</ul></div>}
+      </div></section>
+    )}
+    {outcomes.length > 0 && (
+      <section class="band"><div class="wrap split">
+        <div class="sec-head"><span class="rule"></span><h2>Outcomes</h2><p>Each figure states its scope.</p></div>
+        <div><Achievements career={item.id} /></div>
+      </div></section>
+    )}
+    <section class="band alt"><div class="wrap grid g2">
+      {d.domains.length > 0 && <div><h2 class="h3">Domain expertise</h2><ul class="chips">{d.domains.map((x) => <li>{x}</li>)}</ul></div>}
+      {d.technology.length > 0 && <div><h2 class="h3">Technology</h2><ul class="chips">{d.technology.map((x) => <li>{x}</li>)}</ul></div>}
+      {d.frameworks.filter(fwTitle).length > 0 && <div><h2 class="h3">Related frameworks</h2><p>{d.frameworks.filter(fwTitle).map((f, i) => <>{i > 0 && ', '}<a href={u(`/frameworks/${f}/`)}>{fwTitle(f)}</a></>)}</p></div>}
+      <div><h2 class="h3">Confidentiality</h2><p class="muted">{d.confidentiality}</p>{PREVIEW && <p class="muted small">Source: {d.source}</p>}</div>
+    </div>
+    <div class="wrap"><Gaps gaps={d.gaps} /></div></section>
+  </Base>
+) : (
+  <Base title="Career & Impact" description={`Career and impact of ${site.name}: roles, transformation cases and outcomes.`} section="career">
+    <section class="band dark"><div class="wrap sec-head"><p class="kicker">Career & Impact</p><h1>{intro?.data.title ?? 'Career & Impact'} {intro && <DraftFlag status={intro.data.status} />}</h1>
+      {IntroBody && <div class="md lede"><IntroBody /></div>}</div></section>
+    {stages.map(({ s, list }) => (
+      <section class:list={['band', { alt: s === 'leadership' }]} aria-labelledby={`st-${s}`}>
+        <div class="wrap">
+          <div class="sec-head"><span class="rule"></span><h2 id={`st-${s}`}>{stageLabel[s]}</h2></div>
+          <ol class="tl">{list.map((c) => (
+            <li>
+              <div class="when"><p>{period(c.data)}</p>{c.data.location && <p class="muted">{c.data.location}</p>}</div>
+              <div class="what">
+                <h3><a href={u(`/career/${c.id}/`)}>{c.data.organization}</a> <DraftFlag status={c.data.status} /></h3>
+                <p class="role">{c.data.role}{c.data.engagement ? ` · ${c.data.engagement}` : ''}</p>
+                <p class="muted">{c.data.industry}</p>
+                <p>{c.data.summary}</p>
+                {c.data.scale.length > 0 && <ul class="chips">{c.data.scale.map((x) => <li>{x}</li>)}</ul>}
+                <a class="go" href={u(`/career/${c.id}/`)}>{c.data.caseStudy ? 'Read the case →' : 'Details →'}</a>
+              </div>
+            </li>
+          ))}</ol>
+        </div>
+      </section>
+    ))}
+    {on.has('frameworks') && ipSection && IpBody && (
+      <section class="band dark" aria-labelledby="ip"><div class="wrap split">
+        <div class="sec-head"><p class="kicker">Independent work, separate from employment</p><h2 id="ip">{ipSection.data.title} <DraftFlag status={ipSection.data.status} /></h2></div>
+        <div><div class="md"><IpBody /></div>
+          <p class="more"><a class="btn primary" href={u('/frameworks/')}>Discover the frameworks</a></p></div>
+      </div></section>
+    )}
+  </Base>
+)}
+<style>
+  .crumb { font-size: var(--fs-sm); } .crumb a { color: var(--c-mist) !important; }
+  .role { font-size: var(--fs-lg); font-weight: 600; color: #fff !important; }
+  .meta { color: var(--c-gold) !important; font-weight: 600; font-size: var(--fs-sm); }
+  .band.dark .lede { color: var(--c-mist); }
+  .scale { padding-block: var(--space-5); border-bottom: var(--border); }
+  .scale-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-4); }
+  .scale-list li { border-left: 3px solid var(--c-gold); padding-left: var(--space-3); font-weight: 600; color: var(--ink); }
+  .init { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-6) var(--space-5); }
+  .init li { display: grid; gap: var(--space-2); align-content: start; }
+  .init .n { color: var(--c-gold-ink); font-weight: 700; font-size: var(--fs-sm); }
+  .init p { color: var(--ink-soft); }
+  .om h2 { color: #fff; margin-bottom: var(--space-3); }
+  .h3 { font-size: var(--fs-lg); margin-bottom: var(--space-3); }
+  .small { font-size: var(--fs-xs); margin-top: 6px; }
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl > li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-5); padding-block: var(--space-6); border-top: var(--border); }
+  .when p:first-child { font-weight: 700; color: var(--accent); font-size: var(--fs-sm); }
+  .when .muted { font-size: var(--fs-sm); }
+  .what { display: grid; gap: var(--space-2); max-width: 760px; }
+  .what h3 a { color: var(--ink); text-decoration: none; } .what h3 a:hover { color: var(--accent); }
+  .what .role { color: var(--ink) !important; font-size: var(--fs-md); }
+  .go { font-weight: 600; font-size: var(--fs-sm); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .more { margin-top: var(--space-5); }
+  @media (max-width: 760px) { .tl > li { grid-template-columns: 1fr; gap: var(--space-2); } }
+</style>

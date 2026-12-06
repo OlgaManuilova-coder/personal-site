@@ -1,21 +1,44 @@
-# Content backlog: owner input and approvals
+# Content backlog (v2)
 
-| # | Item | Status | Needed from the owner |
+The full list of open gaps per entry is generated in `CONTENT_INVENTORY.md` (`npm run inventory`). This page lists the
+owner decisions that unblock publication, in order.
+
+## A. Decisions before any public release
+| # | Decision | Where |
+|---|---|---|
+| A1 | Approve the site identity for publication: name, "VP-Level Technology Executive \| Quality Engineering & AI Transformation", "Dubai · Global" | `src/data/site.ts` |
+| A2 | Approve or edit the hero copy (owner-proposed, now DRAFT), including the exact Freedom line and "Former Deutsche Bank" | `hero.yaml` |
+| A3 | Official framework name: Assured Autonomy (CV v4, deck, video) or Assurance Autonomy (earlier briefs) | D-002 |
+| A4 | Which contact routes to publish (LinkedIn, GitHub) | `site.contact` |
+| A5 | Privacy and Terms text | `src/data/legal-text.ts` |
+
+## B. Facts to confirm (source verified, approval needed)
+| # | Item | Evidence | Missing |
 |---|---|---|---|
-| 0 | **Before the first public release:** confirm all APPROVED facts (they repeat your LinkedIn, CV v4 and public repositories) | Open | One confirmation, or list of corrections |
-| 1 | Hero copy from the spec ("Executive Quality Engineering & AI Transformation Leader", "Engineering Quality, Governance and Trust for the AI-Native Enterprise", statement) | REVIEW | Approve or edit. Until then the LinkedIn headline and About are used |
-| 2 | Photograph | Missing | A professional portrait (JPEG, ≥1200px tall) and approval to publish |
-| 3 | Personal story (where born, path into QE, why agents) | DRAFT | Text or notes |
-| 4 | Assured Autonomy teaser video on the site | REVIEW | Approve for the website |
-| 5 | Agentic SDLC Learn video on the site | REVIEW | Approve for the website |
-| 6 | Assured Autonomy executive overview PDF | REVIEW | Export from the deck and approve |
-| 7 | Insights: LinkedIn post of 8 Dec 2026 | DRAFT | Approve after it is live; give its link |
-| 8 | Academy programmes (4) | DRAFT | Decide whether to show "planned" programmes at all |
-| 9 | Privacy and Terms text | REVIEW | Approve before release: GitHub Pages logs visitor IP addresses, so a short privacy note is advisable (not legal advice) |
-| 10 | Playbooks and checklists list | Missing | Which ones, and free or paid |
-| 11 | CV download | Off | Yes/no, and which version |
-| 12 | Contact: e-mail or form | Off | Only LinkedIn now; decide if an e-mail is published |
-| 13 | Company name at Freedom: CV says "Freedom Broker Global Markets", LinkedIn About says "Freedom Finance Global (Nasdaq: FRHC)" | Open | Which wording |
-| 14 | Deutsche Bank "via Luxoft" (LinkedIn) is not on the site | Open | Add or keep as is |
-| 15 | Framework name: spec says "Assurance Autonomy" (route `/frameworks/assurance-autonomy/`); site uses "Assured Autonomy" (`/frameworks/assured-autonomy/`), as in your deck and videos | Decision D-002, **blocks public release** | Confirm which name |
-| 16 | Founder location "Dubai, UAE" for Agentic Quality Frameworks | APPROVED (CV v4) | Confirm it is still right |
+| B1 | Freedom employer name in public copy | CV: Freedom Broker Global Markets LTD; LinkedIn: Freedom Finance Global | One form |
+| B2 | Freedom location | CV: Dubai; licence: ADGM (Abu Dhabi) | Confirmation |
+| B3 | Freedom: payments and distributed organization | Not in CV | Scope |
+| B4 | Deutsche Bank: dates, Moscow and London stages, form of engagement (LinkedIn: "via Luxoft") | CV: London, Global FX | Dates, form |
+| B5 | Dates and order of Grape City, RURU, Lime Trading, Deutsche Bank (2005–2016) | CV groups them | Dates |
+| B6 | Lime Trading responsibilities | Title only | Everything else |
+| B7 | CFT as a career entry | Named in brief; not in CV | Role, dates, scope |
+| B8 | Virto: zero production defects, up to 5× regression, ~5× developer time | CV v4 | Scope and measurement; client consent to a website case |
+| B9 | Arkadium: on site in New York or remote | CV: New York | Confirmation |
+| B10 | Framework metrics (16 agents, 288 / 451 / 900+ tests, 50 controls, 21 UAE requirements, 20/20 scenarios) | CV v4, repositories | Approval to publish |
+| B11 | UAE regulatory mapping wording ("desk mapping", no compliance claim) | CV v4 | Approval |
+| B12 | Insight dated 8 Dec 2026 (LinkedIn post) | Scheduled, not live | Link once live |
+
+## C. Owner content to supply
+| # | Content | Page |
+|---|---|---|
+| C1 | Professional portrait | Identity, Home, Profile |
+| C2 | Biography edits in your voice; leadership philosophy beyond one sentence | Executive Profile |
+| C3 | Freedom transformation story in your words (starting point, decisions, obstacles) | `/career/freedom/` |
+| C4 | Virto: original delivery challenges | `/career/virto/` |
+| C5 | My Journey chapters (11), including which personal topics may be published | `/my-journey/` |
+| C6 | Book: title, description, status, cover, essays, excerpts | `/books/` |
+| C7 | Publications, talks, interviews (titles and links) | Insights, Profile |
+| C8 | Public executive CV (without contact details) | Profile |
+| C9 | Engagement types you actually offer | Work With Me |
+| C10 | Playbooks, checklists and their access (free or paid) | Resources |
+| C11 | Whether to show planned Academy programmes and AI-native banking offerings at all | Academy, AI-Native Banking |

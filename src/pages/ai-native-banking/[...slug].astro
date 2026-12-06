@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import Evolution from '../../components/Evolution.astro';
+import DraftFlag from '../../components/DraftFlag.astro';
+import Gaps from '../../components/Gaps.astro';
+import { single } from '../../utilities/gate';
+import { visibleEntries, enabledSections } from '../../utilities/sections';
+import { render } from 'astro:content';
+import { u } from '../../utilities/url';
+export const getStaticPaths = () => single('banking');
+const on = await enabledSections();
+const all = (await visibleEntries('banking')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(all.map(async (s) => ({ s, Body: (await render(s)).Content })));
+const intro = rendered.find((r) => r.s.data.kind === 'intro');
+const rest = rendered.filter((r) => r.s.data.kind !== 'intro');
+const fws = await visibleEntries('frameworks');
+const kindLabel: Record<string, string> = {
+  evolution: 'Context', experience: 'Historical professional experience', implemented: 'Implemented framework capability',
+  research: 'Original architectural research', proposed: 'Proposed banking adaptation', future: 'Possible future offering',
+};
+const title = intro?.s.data.title ?? 'AI-Native Banking';
+---
+<Base title="AI-Native Banking" description="AI-Native Banking: engineering trust into the next generation of financial services. Banking experience, governed AI agents and evidence-driven assurance." section="banking" ogType="article">
+  <section class="band dark">
+    <div class="wrap sec-head"><p class="kicker">Strategic direction</p><h1>{title} {intro && <DraftFlag status={intro.s.data.status} />}</h1>
+      {intro && <div class="md lede"><intro.Body /></div>}</div>
+  </section>
+  {rest.map(({ s, Body }, i) => (
+    <section class:list={['band', { alt: i % 2 === 0 && s.data.kind !== 'evolution' }, { evo: s.data.kind === 'evolution' }]} aria-labelledby={s.id}>
+      <div class:list={['wrap', { split: s.data.kind !== 'evolution' }]}>
+        <div class="sec-head">
+          <p class:list={['kind', `k-${s.data.kind}`]}>{kindLabel[s.data.kind]}</p>
+          <h2 id={s.id}>{s.data.title} <DraftFlag status={s.data.status} /></h2>
+        </div>
+        <div>
+          {s.data.kind === 'evolution' ? <Evolution stages={s.data.topics} /> : <div class="md prose"><Body /></div>}
+          {s.data.kind !== 'evolution' && s.data.topics.length > 0 && <ul class="chips topics">{s.data.topics.map((t) => <li>{t}</li>)}</ul>}
+          {s.data.frameworks.length > 0 && <p class="fwl">{s.data.frameworks.map((f) => fws.find((x) => x.id === f)).filter(Boolean).map((f, j) => <>{j > 0 && ' · '}<a href={u(`/frameworks/${f!.id}/`)}>{f!.data.title}</a></>)}</p>}
+          <Gaps gaps={s.data.gaps} />
+        </div>
+      </div>
+    </section>
+  ))}
+  <section class="band dark"><div class="wrap">
+    <p class="note">Nothing on this page claims that an AI-native banking model has been implemented in a bank, or that any regulator has approved or certified it.</p>
+    <div class="btn-row">{on.has('frameworks') && <a class="btn primary" href={u('/frameworks/')}>The frameworks</a>}{on.has('career') && <a class="btn ghost" href={u('/career/freedom/')}>Banking leadership case</a>}</div>
+  </div></section>
+</Base>
+<style>
+  .band.dark .lede, .band.dark .md :global(p) { color: var(--c-mist); }
+  .evo { padding-block: var(--space-7); }
+  .kind { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; display: inline-block; padding: 3px 10px; border-radius: 4px; justify-self: start; }
+  .k-evolution { background: var(--c-pale); color: var(--c-navy); }
+  .k-experience { background: #e3edf9; color: #123a6e; }
+  .k-implemented { background: #def5e8; color: #0b4a2c; }
+  .k-research { background: #efe7fb; color: #3d2470; }
+  .k-proposed { background: #fff1d6; color: #6b4200; }
+  .k-future { background: #eef0f3; color: #3a4d66; }
+  .topics { margin-top: var(--space-5); }
+  .fwl { margin-top: var(--space-4); font-weight: 600; }
+  .note { color: var(--c-mist) !important; max-width: 70ch; margin-bottom: var(--space-5); font-size: var(--fs-sm); }
+</style>

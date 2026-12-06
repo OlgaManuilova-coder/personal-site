@@ -1,6 +1,6 @@
 ---
 title: Agentic SDLC, Learn edition, in two minutes
-status: REVIEW
+status: DRAFT
 summary: The principle, the seven gates, the guardrails and a real run from the public repository.
 contentType: Video
 publishedDate: 2026-12-04

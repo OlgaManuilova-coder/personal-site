@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import FrameworkMap from '../../components/FrameworkMap.astro';
+import FrameworkCard from '../../components/FrameworkCard.astro';
+import Identity from '../../components/Identity.astro';
+import Video from '../../components/Video.astro';
+import DraftFlag from '../../components/DraftFlag.astro';
+import Gaps from '../../components/Gaps.astro';
+import { visibleEntries, enabledSections } from '../../utilities/sections';
+import { u } from '../../utilities/url';
+import { site } from '../../data/site';
+import { PREVIEW } from '../../utilities/publish';
+import { render } from 'astro:content';
+export async function getStaticPaths() {
+  if (!(await enabledSections()).has('frameworks')) return [];
+  const all = (await visibleEntries('frameworks')).sort((a, b) => a.data.order - b.data.order);
+  return [{ params: { slug: undefined }, props: { all, f: undefined } }, ...all.map((f) => ({ params: { slug: f.id }, props: { all, f } }))];
+}
+const { all, f } = Astro.props;
+const on = await enabledSections();
+const ip = (await visibleEntries('profile')).find((p) => p.id === 'home-ip');
+const IpBody = ip ? (await render(ip)).Content : null;
+const insights = await visibleEntries('insights');
+const d = f?.data;
+const related = d ? all.filter((x) => d.related.includes(x.id)) : [];
+const pubs = d ? insights.filter((i) => i.data.relatedFrameworks.includes(f!.id)) : [];
+const jsonLd = d ? { '@context': 'https://schema.org', '@type': 'CreativeWork', name: d.title, description: d.summary, author: { '@type': 'Person', name: site.name } } : undefined;
+---
+{f && d ? (
+  <Base title={d.title} description={d.tagline} section="frameworks" jsonLd={jsonLd} ogType="article">
+    <section class="band dark"><div class="wrap sec-head">
+      <p class="crumb"><a href={u('/frameworks/')}>Frameworks</a> / {d.title}</p>
+      <h1>{d.title} <DraftFlag status={d.status} /></h1>
+      <p class="lede">{d.tagline}</p>
+      <Identity variant="byline" />
+      {PREVIEW && d.nameNote && <p class="note">{d.nameNote}</p>}
+    </div></section>
+    {d.evidence.length > 0 && <section class="band facts-band" aria-label="Verification evidence"><div class="wrap"><ul class="facts-row">{d.evidence.map((x) => <li><strong>{x.value}</strong><span>{x.label}</span></li>)}</ul></div></section>}
+    <section class="band"><div class="wrap split">
+      <div class="sec-head"><span class="rule"></span><h2>The executive problem</h2></div>
+      <div class="prose md"><p class="big">{d.executiveProblem}</p><h3>Strategic relevance</h3><p>{d.strategicRelevance}</p><h3>What it is</h3><p>{d.summary}</p></div>
+    </div></section>
+    <section class="band alt"><div class="wrap grid g2">
+      <div><h2 class="h3">Business value</h2><ul class="list">{d.businessValue.map((x) => <li>{x}</li>)}</ul></div>
+      <div><h2 class="h3">Who uses it</h2><ul class="list">{d.users.map((x) => <li>{x}</li>)}</ul></div>
+    </div></section>
+    <section class="band"><div class="wrap split">
+      <div class="sec-head"><span class="rule"></span><h2>Operating model and architecture</h2></div>
+      <div><p class="prose">{d.operatingModel}</p>
+        {d.architecture.length > 0 && <ol class="arch">{d.architecture.map((a) => <li><strong>{a.title}</strong><span>{a.text}</span></li>)}</ol>}
+      </div>
+    </div></section>
+    <section class="band dark"><div class="wrap grid g2">
+      <div><h2 class="h3">Governance</h2><ul class="list">{d.governance.map((x) => <li>{x}</li>)}</ul></div>
+      <div><h2 class="h3">Technical capabilities</h2><ul class="list">{d.capabilities.map((x) => <li>{x}</li>)}</ul></div>
+    </div></section>
+    <section class="band"><div class="wrap grid g2">
+      <div><h2 class="h3">Implementation maturity</h2><p>{d.maturity}</p>
+        {d.applications.length > 0 && <><h2 class="h3 mt">Industry applications</h2><ul class="chips">{d.applications.map((x) => <li>{x}</li>)}</ul></>}</div>
+      <Video id={d.video} />
+    </div></section>
+    <section class="band alt"><div class="wrap grid g3">
+      <article class="card"><span class="tag">Public edition</span>{d.publicEdition ? <><p>{d.publicEdition.text}</p>{d.publicEdition.url && <a href={d.publicEdition.url} rel="noopener">Open on GitHub →</a>}</> : <p>No public edition.</p>}</article>
+      <article class="card"><span class="tag">Proprietary</span><p>{d.proprietary}</p></article>
+      <article class="card"><span class="tag">Enquiry</span><p>{d.enquiry}</p>{on.has('work') && <a href={u('/work-with-me/')}>Ask for a demonstration →</a>}</article>
+    </div></section>
+    {(related.length > 0 || pubs.length > 0) && (
+      <section class="band"><div class="wrap grid g2">
+        {related.length > 0 && <div><h2 class="h3">Related frameworks</h2><ul class="list">{related.map((r) => <li><a href={u(`/frameworks/${r.id}/`)}>{r.data.title}</a>: {r.data.tagline}</li>)}</ul></div>}
+        {pubs.length > 0 && <div><h2 class="h3">Related publications</h2><ul class="list">{pubs.map((p) => <li><a href={u(`/insights/${p.id}/`)}>{p.data.title}</a></li>)}</ul></div>}
+      </div></section>
+    )}
+    <section class="band"><div class="wrap"><Gaps gaps={d.gaps} /></div></section>
+  </Base>
+) : (
+  <Base title="Frameworks" description="Agentic QA, Agentic SDLC and Assured Autonomy: original frameworks by Olga Manuilova for governed AI delivery, testing and assurance." section="frameworks">
+    <section class="band dark"><div class="wrap sec-head"><p class="kicker">Intellectual property</p><h1>{ip?.data.title ?? 'Frameworks'} {ip && <DraftFlag status={ip.data.status} />}</h1>
+      {IpBody && <div class="md lede"><IpBody /></div>}<Identity variant="byline" /></div></section>
+    <section class="band"><div class="wrap two">{all.length === 3 && <FrameworkMap />}<div class="grid">{all.map((x) => <FrameworkCard entry={x} />)}</div></div></section>
+    <section class="band alt"><div class="wrap prose"><h2>What is public and what is not</h2>
+      <p>The Learn editions of Agentic QA and Agentic SDLC are open on GitHub for learning and evaluation. The enterprise editions and the Assured Autonomy method and toolkit are private and shown in a demonstration or an assessment.</p></div></section>
+  </Base>
+)}
+<style>
+  .crumb { font-size: var(--fs-sm); } .crumb a { color: var(--c-mist) !important; }
+  .band.dark .lede { color: var(--c-mist); }
+  .band.dark :global(.id-byline) { color: var(--c-mist); }
+  .note { color: var(--c-gold) !important; font-size: var(--fs-sm); }
+  .facts-band { padding-block: var(--space-6); border-bottom: var(--border); }
+  .big { font-size: var(--fs-lg); color: var(--ink); font-weight: 500; }
+  .h3 { font-size: var(--fs-lg); margin-bottom: var(--space-3); } .mt { margin-top: var(--space-6); }
+  .band.dark .h3 { color: #fff; }
+  .band.dark .list li { color: var(--c-mist); }
+  .arch { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; counter-reset: a; }
+  .arch li { display: grid; gap: 4px; padding: 16px; border-radius: var(--radius); background: var(--c-pale); color: var(--c-body); font-size: var(--fs-sm); }
+  .arch strong { color: var(--c-navy); font-size: var(--fs-md); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-6); align-items: start; }
+  .two > :global(.map) { position: sticky; top: 92px; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } .two > :global(.map) { position: static; } }
+</style>
