@@ -9,6 +9,8 @@ playwright-report/
 media/videos/
 .denylist.local
 media/hero/*.jpg
+!media/hero/dubai-banner.jpg
+!media/hero/dubai-banner-mobile.jpg
 media/hero/*.png
 media/hero/*.webp
 dist-clean/

@@ -42,3 +42,5 @@
 | D-039 | Employer shown as **Deutsche Bank** (engagement through Luxoft is not mentioned) | Owner, 6 Dec 2026 | Owner, in chat |
 | D-040 | Roles without per-role dates (2005–2016) show no dates to visitors; the review build flags them | No per-role dates in CV v3/v4 | — |
 | D-041 | Repository is `personal-site`; base path `/personal-site` | Owner created the repository, 6 Dec 2026 | Owner |
+| D-042 | Online preview on GitHub Pages: the clean build (unapproved content, noindex, no review notes) may be deployed for the owner's own reading; link not shared | Owner, 6 Dec 2026 | Owner, in chat |
+| D-043 | Hero images (owner-generated, rights confirmed) are committed; videos and portrait stay out of git | Repository is public | — |
